@@ -5,10 +5,10 @@ import resource
 import time
 
 from .data import grade
-from .runtime import GIB, save, verified_model
+from .runtime import GIB, save, sha256, verified_model
 
 
-def run(run_dir, cases, modes, settings, prompts):
+def run(run_dir, cases, modes, settings, prompts, adapter=None):
     startup = time.perf_counter()
     import mlx.core as mx
     from mlx_lm import load, stream_generate
@@ -18,10 +18,24 @@ def run(run_dir, cases, modes, settings, prompts):
     mx.set_cache_limit(128 * 1024 ** 2)
     model_path = verified_model()
     load_start = time.perf_counter()
-    model, tokenizer = load(model_path, trust_remote_code=False)
+    if adapter:
+        from pathlib import Path
+        adapter_path = Path(adapter["path"])
+        for name, digest in adapter["hashes"].items():
+            if sha256(adapter_path / name) != digest:
+                raise ValueError("Frozen adapter artifact changed")
+    model, tokenizer = load(model_path, trust_remote_code=False, adapter_path=adapter["path"] if adapter else None)
+    adapter_check = None
+    if adapter:
+        from mlx.utils import tree_flatten
+        weights = mx.load(str(adapter_path / "adapters.safetensors"))
+        loaded = {key: value for key, value in tree_flatten(model.parameters()) if key.rsplit(".", 1)[-1] in {"lora_a", "lora_b", "m"}}
+        if set(weights) != set(loaded) or not all(bool(mx.all(value == loaded[key]).item()) for key, value in weights.items()):
+            raise ValueError("Inference adapter tensor restoration is incomplete")
+        adapter_check = {"tensors_exact": True, "parameters": sum(value.size for value in weights.values())}
     load_seconds = time.perf_counter() - load_start
     startup_seconds = time.perf_counter() - startup
-    save(run_dir / "load.json", {"load_seconds": load_seconds, "worker_startup_seconds": startup_seconds})
+    save(run_dir / "load.json", {"load_seconds": load_seconds, "worker_startup_seconds": startup_seconds, "adapter_check": adapter_check})
     with (run_dir / "responses.jsonl").open("w") as output:
         index = 0
         for case in cases:
@@ -42,8 +56,13 @@ def run(run_dir, cases, modes, settings, prompts):
                     last = response
                 elapsed = time.perf_counter() - start
                 text = "".join(parts)
+                if case["answer_kind"] == "actions":
+                    from .evaluation_data import grade_case
+                    grading = grade_case(text, case)
+                else:
+                    grading = grade(text, case)
                 result = {"id": case["id"], "family": case["family"], "mode": mode, "response": text,
-                    "grade": grade(text, case), "ttft_seconds": first, "response_seconds": elapsed,
+                    "grade": grading, "ttft_seconds": first, "response_seconds": elapsed,
                     "first_request_in_process": index == 0,
                     "startup_inclusive_ttft_seconds": startup_seconds + first if index == 0 and first is not None else None,
                     "generation_tokens": last.generation_tokens if last else 0,

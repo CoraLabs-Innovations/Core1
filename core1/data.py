@@ -71,6 +71,8 @@ def grade(text, record):
             raise ValueError("Expected string answer and nonempty explanation")
         if record["answer_kind"] == "fraction":
             correct = Fraction(answer["answer"]) == Fraction(record["expected"])
+        elif record["answer_kind"] == "exact":
+            correct = answer["answer"].strip() == record["expected"]
         else:
             correct = answer["answer"].strip().casefold() == record["expected"].casefold()
         return {"correct": correct, "format_valid": True, "explanation_review": "ungraded"}

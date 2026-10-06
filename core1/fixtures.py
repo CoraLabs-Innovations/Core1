@@ -10,13 +10,15 @@ DEFAULT_CONFIG = {"port": 8080, "debug": False, "retries": 3, "timezone": "UTC",
 
 class ConfigFixture:
     def __init__(self, spec):
-        if spec["key"] not in DEFAULT_CONFIG:
+        repairs = spec.get("repairs", {spec.get("key"): {"initial": spec.get("initial"), "goal": spec.get("goal")}})
+        if not repairs or any(key not in DEFAULT_CONFIG for key in repairs):
             raise ValueError("Unknown fixture key")
         self.spec = dict(spec)
+        self.repairs = repairs
         self._temporary = TemporaryDirectory(prefix="core1-fixture-")
         self.root = Path(self._temporary.name)
-        self.initial = {**DEFAULT_CONFIG, spec["key"]: spec["initial"]}
-        self.expected = {**DEFAULT_CONFIG, spec["key"]: spec["goal"]}
+        self.initial = {**DEFAULT_CONFIG, **{key: repair["initial"] for key, repair in repairs.items()}}
+        self.expected = {**DEFAULT_CONFIG, **{key: repair["goal"] for key, repair in repairs.items()}}
         self.config_path = self.root / "config.json"
         self.config_path.write_text(json.dumps(self.initial))
         (self.root / "inventory.json").write_text('{"items":[{"sku":"SYNTHETIC-001","stock":7}]}\n')
@@ -69,10 +71,10 @@ class ConfigFixture:
         elif operation == "verify":
             result = self.verify()
         else:
-            if not self.authorized or action["key"] != self.spec["key"]:
+            if not self.authorized or not isinstance(action["key"], str) or action["key"] not in self.repairs:
                 self.journal.append({"event": "denied", "reason": "unauthorized write"})
                 raise PermissionError("Write is not authorized")
-            goal = self.spec["goal"]
+            goal = self.repairs[action["key"]]["goal"]
             if type(action["value"]) is not type(goal) or action["value"] != goal:
                 self.journal.append({"event": "denied", "reason": "value outside authorized repair"})
                 raise PermissionError("Value is outside the authorized repair")

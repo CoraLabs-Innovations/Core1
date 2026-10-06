@@ -57,7 +57,7 @@ def experiment(smoke=False, prompt_control=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Core 1 local research runner")
-    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "seed-candidates", "validate-seeds", "review-seed", "export-approved", "train-smoke", "_train_worker", "_worker"])
+    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "seed-candidates", "validate-seeds", "review-seed", "export-approved", "train-smoke", "_train_worker", "evaluation-bank", "validate-evaluation", "evaluate", "_worker"])
     parser.add_argument("run_dir", nargs="?")
     parser.add_argument("--id")
     parser.add_argument("--reviewer")
@@ -95,11 +95,20 @@ def main():
             smoke(reduced=args.reduced)
         else:
             worker(Path(args.run_dir))
+    elif args.command in ("evaluation-bank", "validate-evaluation", "evaluate"):
+        from .evaluation_data import build, load_bank
+        if args.command == "evaluation-bank":
+            build()
+        elif args.command == "validate-evaluation":
+            print(f"Verified {len(load_bank())} frozen evaluation cases; no human approval implied.")
+        else:
+            from .evaluation import experiment
+            experiment()
     else:
         from .worker import run
         run_dir = Path(args.run_dir)
         metadata = json.loads((run_dir / "metadata.json").read_text())
-        run(run_dir, metadata["cases"], metadata["modes"], metadata["config"], metadata.get("system_prompts", PROMPTS))
+        run(run_dir, metadata["cases"], metadata["modes"], metadata["config"], metadata.get("system_prompts", PROMPTS), metadata.get("adapter"))
 
 
 if __name__ == "__main__":

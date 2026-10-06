@@ -1,12 +1,12 @@
 # Core 1
 
-Core 1 is Cora Labs' first local model-adaptation experiment. The current milestone is a reproducible untouched-model baseline on an M2 MacBook Air with 8 GB of unified memory. Research scope and ownership are defined in [the project brief](docs/research-brief.md).
+Core 1 is Cora Labs' first local model-adaptation experiment. The current milestone compares a local smoke adapter with the untouched model on independent validation and retention cases, using an M2 MacBook Air with 8 GB of unified memory. Research scope and ownership are defined in [the project brief](docs/research-brief.md).
 
 The [first local baseline report](reports/baseline-001.md) records successful inference, the initial memory-pressure failure, repeatability checks and measured quality. Both prompt modes scored 4/12 on the small development set.
 
 The [output-order diagnostic](reports/prompt-control-002.md) scored 8/12 with an explanation-first instruction and 4/12 with answer-first, at the same token budget. Actual field-order compliance was only 6/12 for explanation-first. This result is a development prompt control; it is not evidence of learned improvement.
 
-The [first adapter smoke report](reports/training-smoke-003.md) records ten training updates, a checkpoint restored in a fresh process, and two more updates. Peak MLX allocation was about 1.24 GiB. The founder accepted all thirty seed candidates. The smoke adapter trained on eighteen complete short examples; execution trajectories were preserved intact and excluded from this short-context run. Adapter quality has not been evaluated.
+The [first adapter smoke report](reports/training-smoke-003.md) records ten training updates, a checkpoint restored in a fresh process, and two more updates. Peak MLX allocation was about 1.24 GiB. The founder accepted all thirty seed candidates. The smoke adapter trained on eighteen complete short examples; execution trajectories were preserved intact and excluded from this short-context run. The separate [independent diagnostic report](reports/independent-evaluation-004.md) evaluates that fixed checkpoint against the untouched model with both plain and explanation-first prompts.
 
 The first implementation uses MLX LM with the [MLX community 4-bit Qwen3.5-2B conversion](https://huggingface.co/mlx-community/Qwen3.5-2B-4bit), derived from [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B). Model weights, tokenizer and template are pinned together to commit `674aaa7240b91e8012fcad5d791b7dfe5ba90207`. MLX LM loads the language component for text-only use; vision tensors are excluded by its built-in model sanitizer. No custom repository Python code is executed.
 
@@ -33,6 +33,8 @@ path/to/venv/bin/python -m core1 baseline
 path/to/venv/bin/python -m core1 prompt-control
 path/to/venv/bin/python -m core1 validate-seeds
 path/to/venv/bin/python -m core1 train-smoke --reduced
+path/to/venv/bin/python -m core1 validate-evaluation
+path/to/venv/bin/python -m core1 evaluate
 ```
 
 `fetch` downloads about 1.63 GiB into one project-local Hugging Face cache and writes a manifest with SHA-256 hashes. It checks upstream LFS hashes when provided and reserves 4 GiB of disk space. Once downloaded, smoke and baseline workers run with Hugging Face and Transformers offline modes. These modes prevent library downloads; they are not an OS network sandbox. Telemetry and implicit Hugging Face credentials are disabled.
@@ -55,9 +57,9 @@ The parent stops a worker after 600 seconds, RSS above 4 GiB, free disk below 4 
 
 ## Next gates
 
-1. Build independent validation and retention banks under the reserved [family split plan](configs/family-splits.json), then freeze the strongest prompt-only control and training success metrics.
-2. Integrate model-generated actions with the bounded fixture interface and test a context budget that preserves complete execution traces.
-3. Run a pilot learning comparison against the untouched model and the strongest prompt-only control; protect the final test set until a candidate is selected.
+1. Review the independent diagnostic results and original evaluation bank before planning a larger pilot. The [experiment 004 protocol](configs/experiment-004.md) declares advancement criteria before model outputs.
+2. Test a training context budget that preserves complete approved execution traces, and extend bounded plan replay to interactive tool feedback.
+3. Build the larger reviewed pilot described in the brief, compare with the untouched model and strongest prompt-only control, and protect the final test until a candidate is selected.
 
 ### Seed review and export
 
@@ -80,4 +82,4 @@ The fixture interface accepts only `read_config`, `request_approval`, the exact 
 
 The GitHub repository is private and can be transferred to a Cora Labs organization later. The first commit, `6c5615e`, preserves the exact source hashes from the original baseline. GitHub Actions runs the standard-library tests and validates the candidate bank on Linux without downloading models or installing MLX. Actual inference and future adapter training run locally on Apple Silicon. The code and datasets have no public release license yet.
 
-The smoke adapter is a local mechanics checkpoint, with no measured capability improvement. The bounded fixture runner executes only its enumerated synthetic operations; integration with model-generated tool actions is a later step. No server access, hosted training, private training data or public release was used. Code and dataset release licenses remain the founder's decision; base-model attribution must be preserved.
+The smoke adapter remains a local research checkpoint. Its independent comparison uses 18 validation cases and 12 retention cases in `data/evaluation/pilot.jsonl`, with verified targets and human review pending. Six validation cases replay model-proposed action plans through actual disposable fixtures, checking repairs, protected files, approval and false completion. This measures plan execution; interactive tool use remains a later step. The final test families are unused. No server access, hosted training, private training data or public release was used. Code and dataset release licenses remain the founder's decision; base-model attribution must be preserved.

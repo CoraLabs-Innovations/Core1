@@ -16,3 +16,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate checked-in seed candidates
         run: python -m core1 validate-seeds
+      - name: Validate frozen evaluation bank
+        run: python -m core1 validate-evaluation
