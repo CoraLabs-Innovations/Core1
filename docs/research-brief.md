@@ -192,4 +192,3 @@ The immediate work package is:
 - [ ] Publish an internal comparison report before scaling.
 
 The first milestone is a repeatable local experiment that makes clear whether the proposed method helps. The lab earns credibility through independently reproducible work; the CRI stretch target remains an ambition to test rather than a result to assume.
-

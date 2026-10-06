@@ -1,0 +1,19 @@
+{
+  "version": "pilot-family-plan-v1",
+  "established_before_seed_generation": "2026-10-06",
+  "note": "Seed candidates only populate train families. Validation and final-test templates are reserved before any variants exist. Shared reasoning concepts are expected; no structural-generalization claim is made by this manifest alone.",
+  "families": {
+    "uniform_count_sampling": "train",
+    "exclusive_outcome_weights": "train",
+    "conditional_entailment": "train",
+    "argument_countermodels": "train",
+    "authorized_config_repair": "train",
+    "approval_before_config_repair": "train",
+    "two_stage_sampling": "validation",
+    "quantified_argument_witnesses": "validation",
+    "multi_fault_config_repair": "validation",
+    "missing_mass_bounds": "test",
+    "argument_with_irrelevant_premises": "test",
+    "recovery_after_denied_action": "test"
+  }
+}

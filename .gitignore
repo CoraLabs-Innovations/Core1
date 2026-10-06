@@ -3,6 +3,15 @@ path/
 __pycache__/
 *.pyc
 .DS_Store
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.egg-info/
+build/
+dist/
 artifacts/*
 !artifacts/.gitkeep
 runs/

@@ -36,42 +36,9 @@ def experiment(smoke=False, prompt_control=False):
         "dependency_lock_sha256": sha256(ROOT / "requirements.lock.txt"),
         "model_manifest_sha256": sha256(ROOT / "artifacts/model-manifest.json")})
     print(f"Run: {run_dir}", flush=True)
-    started = time.monotonic()
-    pressure_since = None
-    samples = []
-    failure = None
-    with (run_dir / "worker.log").open("w") as log:
-        process = subprocess.Popen([sys.executable, "-m", "core1", "_worker", str(run_dir)], cwd=ROOT, env=environment(offline=True), stdout=log, stderr=subprocess.STDOUT)
-        try:
-            while process.poll() is None:
-                now = time.monotonic()
-                swap = swap_mib()
-                rss_text = subprocess.run(["ps", "-o", "rss=", "-p", str(process.pid)], capture_output=True, text=True, check=False).stdout.strip()
-                rss = int(rss_text) * 1024 / GIB if rss_text else 0
-                free = shutil.disk_usage(ROOT).free / GIB
-                samples.append({"elapsed_seconds": now - started, "swap_used_mib": swap, "worker_rss_gib": rss, "free_disk_gib": free})
-                pressure_since = (pressure_since or now) if swap - machine["swap_used_mib"] > settings["swap_growth_limit_mib"] else None
-                failure = resource_failure(settings, now - started, rss, free, now - pressure_since if pressure_since is not None else None)
-                if failure:
-                    break
-                time.sleep(1)
-        except BaseException:
-            failure = "Monitor interrupted or failed"
-            raise
-        finally:
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
-            save(run_dir / "resources.json", samples)
-            metadata = json.loads((run_dir / "metadata.json").read_text())
-            metadata.update({"finished_at": timestamp(), "status": "failed" if failure or process.returncode else "worker_finished", "failure": failure, "worker_exit_code": process.returncode})
-            save(run_dir / "metadata.json", metadata)
-    if failure or process.returncode:
-        raise RuntimeError(f"{failure or 'Worker failed'}. See {run_dir / 'worker.log'}")
+    from .supervisor import monitor
+    started, samples = monitor([sys.executable, "-m", "core1", "_worker", str(run_dir)], run_dir, settings, machine)
+    metadata = json.loads((run_dir / "metadata.json").read_text())
     results = [json.loads(line) for line in (run_dir / "responses.jsonl").read_text().splitlines()]
     if len(results) != len(cases) * len(modes):
         metadata.update({"status": "failed", "failure": "Incomplete responses"})
@@ -90,8 +57,13 @@ def experiment(smoke=False, prompt_control=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Core 1 local research runner")
-    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "_worker"])
+    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "seed-candidates", "validate-seeds", "review-seed", "export-approved", "train-smoke", "_train_worker", "_worker"])
     parser.add_argument("run_dir", nargs="?")
+    parser.add_argument("--id")
+    parser.add_argument("--reviewer")
+    parser.add_argument("--decision", choices=["accept", "reject"])
+    parser.add_argument("--note")
+    parser.add_argument("--reduced", action="store_true")
     args = parser.parse_args()
     if args.command == "doctor":
         print(json.dumps(doctor(), indent=2))
@@ -103,6 +75,26 @@ def main():
         print(f"Wrote 12 development probes to {path}")
     elif args.command in ("smoke", "baseline", "prompt-control"):
         experiment(smoke=args.command == "smoke", prompt_control=args.command == "prompt-control")
+    elif args.command in ("seed-candidates", "validate-seeds", "review-seed", "export-approved"):
+        from .seed_data import build, export_approved, load_candidates, record_review, validate_candidates
+        if args.command == "seed-candidates":
+            build()
+        elif args.command == "validate-seeds":
+            rows = load_candidates()
+            validate_candidates(rows)
+            print(f"Verified {len(rows)} candidates; this check does not grant human approval.")
+        elif args.command == "review-seed":
+            if not all((args.id, args.reviewer, args.decision, args.note)):
+                parser.error("review-seed requires --id, --reviewer, --decision and --note")
+            record_review(args.id, args.reviewer, args.decision, args.note)
+        else:
+            export_approved()
+    elif args.command in ("train-smoke", "_train_worker"):
+        from .training import smoke, worker
+        if args.command == "train-smoke":
+            smoke(reduced=args.reduced)
+        else:
+            worker(Path(args.run_dir))
     else:
         from .worker import run
         run_dir = Path(args.run_dir)
