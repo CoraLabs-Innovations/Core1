@@ -7,11 +7,8 @@ import time
 from .data import grade
 from .runtime import GIB, save, verified_model
 
-PLAIN = 'Return only valid JSON with exactly two string fields: "answer" and "explanation". Give a concise explanation.'
-CHECKED = PLAIN + " Check the stated assumptions, probability bounds, and relevant equations before choosing the answer. Use exact arithmetic. Do not invent assumptions."
 
-
-def run(run_dir, cases, modes, settings):
+def run(run_dir, cases, modes, settings, prompts):
     startup = time.perf_counter()
     import mlx.core as mx
     from mlx_lm import load, stream_generate
@@ -31,7 +28,7 @@ def run(run_dir, cases, modes, settings):
             for mode in modes:
                 mx.random.seed(settings["seed"])
                 prompt = tokenizer.apply_chat_template([
-                    {"role": "system", "content": PLAIN if mode == "plain" else CHECKED},
+                    {"role": "system", "content": prompts[mode]},
                     {"role": "user", "content": case["prompt"]},
                 ], tokenize=False, add_generation_prompt=True, enable_thinking=settings["enable_thinking"])
                 start = time.perf_counter()

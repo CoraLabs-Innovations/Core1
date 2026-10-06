@@ -9,10 +9,11 @@ import sys
 import time
 
 from .data import probes
+from .prompts import PROMPTS
 from .runtime import GIB, ROOT, config, doctor, environment, fetch, resource_failure, save, sha256, swap_mib, timestamp, verify_dependencies
 
 
-def experiment(smoke):
+def experiment(smoke=False, prompt_control=False):
     settings = config()
     if smoke:
         settings["max_tokens"] = 64
@@ -23,11 +24,14 @@ def experiment(smoke):
     if any(version is None for version in machine["packages"].values()):
         raise RuntimeError("Missing runtime dependencies; install requirements.lock.txt")
     cases = probes()[:1] if smoke else probes()
-    modes = ["plain"] if smoke else ["plain", "checked"]
-    name = timestamp().replace(":", "-") + ("-smoke" if smoke else "-baseline")
+    modes = ["plain"] if smoke else ["answer_first", "explanation_first"] if prompt_control else ["plain", "checked"]
+    kind = "smoke" if smoke else "prompt-control" if prompt_control else "baseline"
+    spec = ROOT / "configs" / ("experiment-002.md" if prompt_control else "experiment-001.md")
+    name = timestamp().replace(":", "-") + "-" + kind
     run_dir = ROOT / "runs" / name
     run_dir.mkdir(parents=True)
-    save(run_dir / "metadata.json", {"started_at": timestamp(), "status": "running", "kind": "smoke" if smoke else "development_baseline", "config": settings, "hardware_before": machine, "cases": cases, "modes": modes,
+    save(run_dir / "metadata.json", {"started_at": timestamp(), "status": "running", "kind": kind, "config": settings, "hardware_before": machine, "cases": cases, "modes": modes,
+        "system_prompts": {mode: PROMPTS[mode] for mode in modes}, "specification_sha256": sha256(spec),
         "source_hashes": {str(path.relative_to(ROOT)): sha256(path) for path in sorted((ROOT / "core1").glob("*.py"))},
         "dependency_lock_sha256": sha256(ROOT / "requirements.lock.txt"),
         "model_manifest_sha256": sha256(ROOT / "artifacts/model-manifest.json")})
@@ -86,7 +90,7 @@ def experiment(smoke):
 
 def main():
     parser = argparse.ArgumentParser(description="Core 1 local research runner")
-    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "_worker"])
+    parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "_worker"])
     parser.add_argument("run_dir", nargs="?")
     args = parser.parse_args()
     if args.command == "doctor":
@@ -97,13 +101,13 @@ def main():
         path = ROOT / "data/development/probes.jsonl"
         path.write_text("".join(json.dumps(case) + "\n" for case in probes()))
         print(f"Wrote 12 development probes to {path}")
-    elif args.command in ("smoke", "baseline"):
-        experiment(args.command == "smoke")
+    elif args.command in ("smoke", "baseline", "prompt-control"):
+        experiment(smoke=args.command == "smoke", prompt_control=args.command == "prompt-control")
     else:
         from .worker import run
         run_dir = Path(args.run_dir)
         metadata = json.loads((run_dir / "metadata.json").read_text())
-        run(run_dir, metadata["cases"], metadata["modes"], metadata["config"])
+        run(run_dir, metadata["cases"], metadata["modes"], metadata["config"], metadata.get("system_prompts", PROMPTS))
 
 
 if __name__ == "__main__":

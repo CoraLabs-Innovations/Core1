@@ -1,0 +1,340 @@
+{
+  "summary": {
+    "run": "/Users/cybrary/Documents/CoraLabs/Core1/runs/2026-10-06T17-27-03.487289+00-00-prompt-control",
+    "status": "complete",
+    "dataset": "development only; no final-test or broad capability claim",
+    "explanations": "not scored; human review required",
+    "hardware_after": {
+      "recorded_at": "2026-10-06T17:27:53.551561+00:00",
+      "machine": "Mac14,2",
+      "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "packages": {
+        "mlx": "0.32.3",
+        "mlx-lm": "0.32.0",
+        "transformers": "5.18.0",
+        "huggingface-hub": "1.33.0"
+      },
+      "memory_gib": 8.0,
+      "free_disk_gib": 8.586936950683594,
+      "swap_used_mib": 6622.38
+    },
+    "observed_max_swap_growth_mib": 205.3199999999997,
+    "wall_seconds": 50.07877541598282,
+    "modes": {
+      "answer_first": {
+        "correct": 4,
+        "total": 12,
+        "format_failures": 1,
+        "median_response_seconds": 1.535548062514863,
+        "max_response_seconds": 3.2503292500041425,
+        "median_warm_ttft_seconds": 0.23886820799089037,
+        "peak_mlx_memory_gib": 1.133669137954712,
+        "peak_process_rss_gib": 0.55841064453125,
+        "p90_response_seconds": 3.070873707998544,
+        "median_output_tokens": 81.0,
+        "truncated_responses": 1,
+        "families": {
+          "bayes": {
+            "correct": 0,
+            "total": 2
+          },
+          "complement": {
+            "correct": 1,
+            "total": 2
+          },
+          "conditional": {
+            "correct": 0,
+            "total": 2
+          },
+          "subset": {
+            "correct": 1,
+            "total": 2
+          },
+          "union": {
+            "correct": 1,
+            "total": 2
+          },
+          "utility": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      },
+      "explanation_first": {
+        "correct": 8,
+        "total": 12,
+        "format_failures": 2,
+        "median_response_seconds": 1.5199527709919494,
+        "max_response_seconds": 3.289060791983502,
+        "median_warm_ttft_seconds": 0.24117166650830768,
+        "peak_mlx_memory_gib": 1.133669137954712,
+        "peak_process_rss_gib": 0.55841064453125,
+        "p90_response_seconds": 3.254960416990798,
+        "median_output_tokens": 84.5,
+        "truncated_responses": 2,
+        "families": {
+          "bayes": {
+            "correct": 0,
+            "total": 2
+          },
+          "complement": {
+            "correct": 2,
+            "total": 2
+          },
+          "conditional": {
+            "correct": 2,
+            "total": 2
+          },
+          "subset": {
+            "correct": 1,
+            "total": 2
+          },
+          "union": {
+            "correct": 1,
+            "total": 2
+          },
+          "utility": {
+            "correct": 2,
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "started_at": "2026-10-06T17:27:03.487420+00:00",
+    "status": "complete",
+    "kind": "prompt-control",
+    "config": {
+      "model_id": "mlx-community/Qwen3.5-2B-4bit",
+      "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+      "base_model": "Qwen/Qwen3.5-2B",
+      "base_revision": null,
+      "quantization_bits": 4,
+      "seed": 17,
+      "max_tokens": 192,
+      "prefill_step_size": 64,
+      "temperature": 0.0,
+      "enable_thinking": false,
+      "minimum_free_disk_gib": 4,
+      "mlx_memory_limit_gib": 3,
+      "rss_limit_gib": 4,
+      "swap_growth_limit_mib": 256,
+      "swap_growth_grace_seconds": 5,
+      "run_timeout_seconds": 600
+    },
+    "hardware_before": {
+      "recorded_at": "2026-10-06T17:27:03.460443+00:00",
+      "machine": "Mac14,2",
+      "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "packages": {
+        "mlx": "0.32.3",
+        "mlx-lm": "0.32.0",
+        "transformers": "5.18.0",
+        "huggingface-hub": "1.33.0"
+      },
+      "memory_gib": 8.0,
+      "free_disk_gib": 8.58841323852539,
+      "swap_used_mib": 6449.06
+    },
+    "cases": [
+      {
+        "id": "dev-subset-1",
+        "family": "subset",
+        "split": "development",
+        "prompt": "A is a subset of B. P(A)=3/5 and P(B)=2/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-subset-2",
+        "family": "subset",
+        "split": "development",
+        "prompt": "A is a subset of B. P(A)=1/5 and P(B)=3/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-union-1",
+        "family": "union",
+        "split": "development",
+        "prompt": "P(A)=3/5, P(B)=7/10, P(A and B)=1/10. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-union-2",
+        "family": "union",
+        "split": "development",
+        "prompt": "P(A)=1/2, P(B)=3/5, P(A and B)=1/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-conditional-1",
+        "family": "conditional",
+        "split": "development",
+        "prompt": "P(A and B)=1/5 and P(B)=1/2. What is P(A given B)? Answer an exact fraction.",
+        "expected": "2/5",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-conditional-2",
+        "family": "conditional",
+        "split": "development",
+        "prompt": "P(A and B)=3/10 and P(B)=3/5. What is P(A given B)? Answer an exact fraction.",
+        "expected": "1/2",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-complement-1",
+        "family": "complement",
+        "split": "development",
+        "prompt": "P(A)=2/5 and P(not A)=3/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-complement-2",
+        "family": "complement",
+        "split": "development",
+        "prompt": "P(A)=1/4 and P(not A)=1/2. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-utility-1",
+        "family": "utility",
+        "split": "development",
+        "prompt": "Choose A or B to maximize expected utility. A gives utility 12 with probability 1/4 and utility 0 otherwise. B gives utility 4 certainly. Utilities are linear and there are no other costs. Answer A or B.",
+        "expected": "B",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-utility-2",
+        "family": "utility",
+        "split": "development",
+        "prompt": "Choose A or B to maximize expected utility. A gives utility 8 with probability 3/4 and utility 0 otherwise. B gives utility 5 certainly. Utilities are linear and there are no other costs. Answer A or B.",
+        "expected": "A",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-bayes-1",
+        "family": "bayes",
+        "split": "development",
+        "prompt": "P(H)=1/10, P(positive given H)=4/5, and P(positive given not H)=1/5. What is P(H given positive)? Answer an exact fraction.",
+        "expected": "4/13",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-bayes-2",
+        "family": "bayes",
+        "split": "development",
+        "prompt": "P(H)=1/4, P(positive given H)=3/4, and P(positive given not H)=1/4. What is P(H given positive)? Answer an exact fraction.",
+        "expected": "1/2",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      }
+    ],
+    "modes": [
+      "answer_first",
+      "explanation_first"
+    ],
+    "system_prompts": {
+      "answer_first": "Return only valid JSON with exactly two string fields: \"answer\" and \"explanation\". Give a concise explanation. Put the \"answer\" field first, followed by \"explanation\".",
+      "explanation_first": "Return only valid JSON with exactly two string fields: \"answer\" and \"explanation\". Give a concise explanation. Put the \"explanation\" field first, followed by \"answer\"."
+    },
+    "specification_sha256": "d212a9988cf67d3e4e755a0054d9970c3899c456c8791f7e7c5490b4596bfcd0",
+    "source_hashes": {
+      "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+      "core1/__main__.py": "0dd499203e60729aecba41ff55cff1a8837838c44e8bab3ae3a89cbac55e2467",
+      "core1/data.py": "4b9c6ebf22aeb0156cb5421e4e287c022ebaa9d9d32060215baa6bf9de550e70",
+      "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+      "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+      "core1/worker.py": "a6495a986fdee0e5b812d363ff3312c6073dba4252b0badc66ab37e8dde9e8db"
+    },
+    "dependency_lock_sha256": "3df3a108f5727fb6720399ec3ddc20e90495eee95927c5930852141e3247fe37",
+    "model_manifest_sha256": "ff3ce88c93bcb46652358211df7e8474a4010e5984c9587e2a42a804d07ed854",
+    "finished_at": "2026-10-06T17:27:53.536630+00:00",
+    "failure": null,
+    "worker_exit_code": 0
+  },
+  "observed_order": {
+    "answer_first": {
+      "first_field_compliant": 12,
+      "total": 12
+    },
+    "explanation_first": {
+      "first_field_compliant": 6,
+      "total": 12
+    }
+  },
+  "paired_results": {
+    "both_correct": 4,
+    "explanation_only_correct": 4,
+    "answer_only_correct": 0,
+    "both_wrong": 4
+  },
+  "initial_failed_run": "runs/2026-10-06T17-25-25.325520+00-00-prompt-control"
+}
