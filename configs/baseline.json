@@ -1,0 +1,18 @@
+{
+  "model_id": "mlx-community/Qwen3.5-2B-4bit",
+  "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "base_revision": null,
+  "quantization_bits": 4,
+  "seed": 17,
+  "max_tokens": 192,
+  "prefill_step_size": 64,
+  "temperature": 0.0,
+  "enable_thinking": false,
+  "minimum_free_disk_gib": 4,
+  "mlx_memory_limit_gib": 3,
+  "rss_limit_gib": 4,
+  "swap_growth_limit_mib": 256,
+  "swap_growth_grace_seconds": 5,
+  "run_timeout_seconds": 600
+}

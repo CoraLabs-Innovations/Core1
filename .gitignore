@@ -1,0 +1,11 @@
+.venv/
+path/
+__pycache__/
+*.pyc
+.DS_Store
+artifacts/*
+!artifacts/.gitkeep
+runs/
+data/train/
+data/validation/
+data/test/

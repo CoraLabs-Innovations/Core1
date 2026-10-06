@@ -1,0 +1,140 @@
+{
+  "summary": {
+    "run": "/Users/cybrary/Documents/CoraLabs/Core1/runs/2026-10-06T16-42-17.749826+00-00-baseline",
+    "status": "complete",
+    "dataset": "development only; no final-test or broad capability claim",
+    "explanations": "not scored; human review required",
+    "hardware_after": {
+      "recorded_at": "2026-10-06T16:43:09.874973+00:00",
+      "machine": "Mac14,2",
+      "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "packages": {
+        "mlx": "0.32.3",
+        "mlx-lm": "0.32.0",
+        "transformers": "5.18.0",
+        "huggingface-hub": "1.33.0"
+      },
+      "memory_gib": 8.0,
+      "free_disk_gib": 8.617164611816406,
+      "swap_used_mib": 6478.75
+    },
+    "observed_max_swap_growth_mib": 0,
+    "wall_seconds": 52.16620583299664,
+    "modes": {
+      "plain": {
+        "correct": 4,
+        "total": 12,
+        "format_failures": 1,
+        "median_response_seconds": 1.5041098750079982,
+        "max_response_seconds": 3.4018617080000695,
+        "median_warm_ttft_seconds": 0.23798295899177901,
+        "peak_mlx_memory_gib": 1.133669175207615,
+        "peak_process_rss_gib": 0.58306884765625,
+        "p90_response_seconds": 2.758410915994318,
+        "median_output_tokens": 76.5,
+        "truncated_responses": 1,
+        "families": {
+          "bayes": {
+            "correct": 0,
+            "total": 2
+          },
+          "complement": {
+            "correct": 1,
+            "total": 2
+          },
+          "conditional": {
+            "correct": 0,
+            "total": 2
+          },
+          "subset": {
+            "correct": 1,
+            "total": 2
+          },
+          "union": {
+            "correct": 1,
+            "total": 2
+          },
+          "utility": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      },
+      "checked": {
+        "correct": 4,
+        "total": 12,
+        "format_failures": 1,
+        "median_response_seconds": 1.7573341874813195,
+        "max_response_seconds": 3.558418915985385,
+        "median_warm_ttft_seconds": 0.2942643545102328,
+        "peak_mlx_memory_gib": 1.133669175207615,
+        "peak_process_rss_gib": 0.58306884765625,
+        "p90_response_seconds": 2.926534124999307,
+        "median_output_tokens": 91.0,
+        "truncated_responses": 1,
+        "families": {
+          "bayes": {
+            "correct": 0,
+            "total": 2
+          },
+          "complement": {
+            "correct": 1,
+            "total": 2
+          },
+          "conditional": {
+            "correct": 0,
+            "total": 2
+          },
+          "subset": {
+            "correct": 1,
+            "total": 2
+          },
+          "union": {
+            "correct": 1,
+            "total": 2
+          },
+          "utility": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "identical_short_response": true,
+    "successful_smoke_runs": [
+      "runs/2026-10-06T16-41-55.794045+00-00-smoke",
+      "runs/2026-10-06T16-43-47.280842+00-00-smoke"
+    ],
+    "initial_failed_run": "runs/2026-10-06T16-40-36.898024+00-00-smoke"
+  },
+  "config": {
+    "model_id": "mlx-community/Qwen3.5-2B-4bit",
+    "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+    "base_model": "Qwen/Qwen3.5-2B",
+    "base_revision": null,
+    "quantization_bits": 4,
+    "seed": 17,
+    "max_tokens": 192,
+    "prefill_step_size": 64,
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "minimum_free_disk_gib": 4,
+    "mlx_memory_limit_gib": 3,
+    "rss_limit_gib": 4,
+    "swap_growth_limit_mib": 256,
+    "swap_growth_grace_seconds": 5,
+    "run_timeout_seconds": 600
+  },
+  "source_hashes": {
+    "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+    "core1/__main__.py": "c4d9bf16fa2447577c00f166b220a27350154da13f6916555975110bf660ae96",
+    "core1/data.py": "4b9c6ebf22aeb0156cb5421e4e287c022ebaa9d9d32060215baa6bf9de550e70",
+    "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+    "core1/worker.py": "559bdb1fa85f532a7df23937a8a2da8f4b8a6b2b3f5b3d646e027e9fc2b2061c"
+  },
+  "dependency_lock_sha256": "3df3a108f5727fb6720399ec3ddc20e90495eee95927c5930852141e3247fe37",
+  "model_manifest_sha256": "ff3ce88c93bcb46652358211df7e8474a4010e5984c9587e2a42a804d07ed854"
+}
