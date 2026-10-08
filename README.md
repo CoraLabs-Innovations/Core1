@@ -80,7 +80,7 @@ The fixture interface accepts only `read_config`, `request_approval`, the exact 
 
 ### Repository checks
 
-The GitHub repository is private and can be transferred to a Cora Labs organization later. The first commit, `6c5615e`, preserves the exact source hashes from the original baseline. GitHub Actions runs the standard-library tests and validates the seed and evaluation banks on Linux without downloading models or installing MLX. Actual inference and future adapter training run locally on Apple Silicon. The code and datasets have no public release license yet.
+The GitHub repository is private and belongs to the [CoraLabs-Innovations organization](https://github.com/CoraLabs-Innovations/Core1). The first commit, `6c5615e`, preserves the exact source hashes from the original baseline. GitHub Actions runs the standard-library tests and validates the seed and evaluation banks on Linux without downloading models or installing MLX. Actual inference and future adapter training run locally on Apple Silicon. The code and datasets have no public release license yet.
 
 The smoke adapter remains a local research checkpoint. Its diagnostic comparison and declared continuation use 18 validation cases and 12 retention cases in `data/evaluation/pilot.jsonl`, with verified targets and human review pending. Six validation cases replay model-proposed action plans through actual disposable fixtures, checking repairs, protected files, approval and false completion. This measures plan execution; interactive tool use remains a later step. The final test families are unused. No server access, hosted training, private training data or public release was used. Code and dataset release licenses remain the founder's decision; base-model attribution must be preserved.
 
