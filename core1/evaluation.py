@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .evaluation_data import BANK, load_bank
 from .prompts import PROMPTS
+from .readiness import retention_readiness
 from .runtime import ROOT, config, doctor, save, sha256, timestamp, verify_dependencies
 from .supervisor import monitor
 
@@ -36,6 +37,8 @@ def categories(cases):
 
 def paired(before, after, cases):
     group = categories(cases)
+    if len(group) != len(cases) or any(len(rows) != len(group) or len({row['id'] for row in rows}) != len(rows) for rows in (before, after)):
+        raise ValueError("Paired evaluation requires exactly one response per case")
     old, new = {row["id"]: row for row in before}, {row["id"]: row for row in after}
     if set(old) != set(new) or set(old) != set(group):
         raise ValueError("Paired cases differ")
@@ -85,7 +88,12 @@ def summarize(all_rows, cases):
                    "weights_plain_prompt": paired(all_rows["base_plain"], all_rows["adapter_plain"], cases),
                    "prompt_on_base": paired(all_rows["base_plain"], all_rows["base_explanation_first"], cases),
                    "prompt_on_adapter": paired(all_rows["adapter_plain"], all_rows["adapter_explanation_first"], cases)}
-    return {"arms": arms, "comparisons": comparisons, "advancement_gate": advancement(comparisons["weights_strong_prompt"], arms["base_explanation_first"], arms["adapter_explanation_first"])}
+    gate = advancement(comparisons["weights_strong_prompt"], arms["base_explanation_first"], arms["adapter_explanation_first"])
+    readiness = retention_readiness(all_rows["base_explanation_first"], cases)
+    gate["checks"]["retention_control_informative"] = readiness["evaluable"]
+    gate["passed"] = all(gate["checks"].values())
+    gate["policy"] = "v2-retention-floor; historical reports retain their original v1 policy"
+    return {"arms": arms, "comparisons": comparisons, "advancement_gate": gate, "retention_readiness": readiness}
 
 
 def experiment():
@@ -99,6 +107,7 @@ def experiment():
                 "arms": [{"name": f"{variant}_{mode}", "variant": variant, "mode": mode} for variant in ("base", "adapter") for mode in ("plain", "explanation_first")],
                 "system_prompts": {mode: PROMPTS[mode] for mode in ("plain", "explanation_first")},
                 "specification_sha256": sha256(ROOT / "configs/experiment-004.md"), "bank_sha256": sha256(BANK),
+                "assessment_policy_sha256": sha256(ROOT / "configs/experiment-006.md"),
                 "dependency_lock_sha256": sha256(ROOT / "requirements.lock.txt"), "model_manifest_sha256": sha256(ROOT / "artifacts/model-manifest.json"),
                 "source_hashes": {str(path.relative_to(ROOT)): sha256(path) for path in sorted((ROOT / "core1").glob("*.py"))}}
     save(run_dir / "metadata.json", metadata)
@@ -138,8 +147,7 @@ def experiment():
         report = {"status": "complete", "run": str(run_dir), "wall_seconds": time.monotonic() - started, "frozen_metadata": metadata, "attempts": attempts,
                   "limitations": ["small original synthetic bank; human review pending", "no final test used", "explanations ungraded", "execution measures plan replay, not interactive tool use", "single arm order and uncontrolled OS caches/system workload", "only twelve smoke training updates; execution trajectories were excluded"], **summarize(all_rows, cases)}
         save(run_dir / "summary.json", report)
-        save(ROOT / "reports/independent-evaluation-004.json", report)
-        write_report(report)
+        write_report(report, run_dir / "report.md")
         metadata.update({"status": "complete", "finished_at": timestamp()})
         save(run_dir / "metadata.json", metadata)
         print(json.dumps({"arms": {arm: {key: f"{value['correct']}/{value['total']}" for key, value in results["categories"].items()} for arm, results in report["arms"].items()}, "advancement_gate": report["advancement_gate"]}, indent=2))
@@ -149,7 +157,7 @@ def experiment():
         raise
 
 
-def write_report(report):
+def write_report(report, destination):
     gate = report["advancement_gate"]["passed"]
     lines = ["# Independent evaluation 004", "", "The fixed twelve-update smoke adapter " + ("met" if gate else "did not meet") + " the preregistered diagnostic advancement gate. This small bank does not establish broad capability improvement.", "", "| Model / prompt | Reasoning | Execution plans | Retention | Format failures | Truncated | Median response |", "|---|---:|---:|---:|---:|---:|---:|"]
     for arm, values in report["arms"].items():
@@ -159,8 +167,9 @@ def write_report(report):
     lines.extend(["", "The primary comparison uses explanation-first for both models, chosen on development data before this bank was generated. The plain arms measure prompt effects separately. Every arm used greedy decoding, seed 17, thinking disabled, a 192-token output cap and prefill steps of 64. Cases and artifact/source hashes were frozen before the first response. All model runs were local and offline.", ""])
     for category, values in report["comparisons"]["weights_strong_prompt"].items():
         lines.append(f"- {category.capitalize()}: {len(values['wins'])} paired wins, {len(values['losses'])} paired losses; net {values['delta_correct']:+} correct cases.")
+    lines.extend(["", "Current assessment also requires an informative retention control: at least half the retention cases correct and at least one correct case in every retention family. This added policy is declared in experiment 006; historical reports keep their original assessment."])
     lines.extend(["", "The advancement gate requires at least two additional correct reasoning cases, zero retention losses, zero execution losses and no increase in format failures. " + ("A larger reviewed pilot may now be planned; this is not a public quality claim." if gate else "Do not scale this checkpoint on the basis of this run. The next useful work is a reviewed pilot dataset and a training design that preserves complete execution traces."), "", "## Verification and limits", "", "Targets were verified by enumerating physical draws, exhaustive predicate assignments over an explicitly three-object domain, actual disposable config repair and deterministic retention transforms. The 18 validation cases use reserved families; the 12 retention cases use separate families. They do not repeat training or development prompts/families. Human review remains pending. No final-test cases were generated or evaluated.", "", "Execution answers contain proposed action sequences, replayed through the bounded fixture runner. Verification checks the actual goal, protected file hashes, unrelated fields, approval state and final verification. Requesting approval never grants it. This is plan replay rather than interactive tool use. The smoke adapter trained on complete short reasoning examples and excluded all longer execution trajectories.", "", "The adapter's recorded hash, base-model manifest, dependency lock and configuration were checked. Every adapter tensor was compared exactly after inference loading. Explanations are ungraded. Malformed and truncated answers count as wrong; their separate counts identify output-budget effects.", "", "The fixed arm order, uncontrolled OS caches and other running applications limit timing interpretation. MLX allocation peaks, process RSS, load/startup time, token counts and system-swap samples are retained separately in the JSON report/local runs. System swap is not model-specific.", ""])
     failed = [attempt for attempt in report["attempts"] if attempt["status"] == "failed"]
     lines.append(f"There were {len(failed)} failed attempts retained locally. " + ("Each swap-guard stop was retried once with identical settings under the preregistered policy." if failed else "Every arm completed on its first attempt."))
     lines.extend(["", "Full family scores, paired case IDs, timing/resource summaries and reproducibility hashes: [JSON report](independent-evaluation-004.json). Protocol: [experiment 004](../configs/experiment-004.md). Raw outputs and checkpoints remain in ignored local artifact/run directories.", ""])
-    (ROOT / "reports/independent-evaluation-004.md").write_text("\n".join(lines))
+    Path(destination).write_text("\n".join(lines).replace("(independent-evaluation-004.json)", "(summary.json)").replace("(../configs/experiment-004.md)", f"({ROOT / 'configs/experiment-004.md'})"))

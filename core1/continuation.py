@@ -110,8 +110,7 @@ def run(prior):
         report = {'status': 'complete', 'scope': 'assembled diagnostic continuation; experiment 004 remains incomplete', 'run': str(run_dir), 'wall_seconds': time.monotonic() - started,
                   'frozen_metadata': metadata, 'attempts': attempts, 'repeated_base_controls': duplicate_controls, **summarize(all_rows, original['cases'])}
         save(run_dir / 'summary.json', report)
-        save(ROOT / 'reports/evaluation-continuation-005.json', report)
-        write_report(report)
+        write_report(report, run_dir / 'report.md')
         metadata.update({'status': 'complete', 'finished_at': timestamp()})
         save(run_dir / 'metadata.json', metadata)
         print(json.dumps({'scores': {name: {category: f'{value["correct"]}/{value["total"]}' for category, value in arm['categories'].items()} for name, arm in report['arms'].items()}, 'gate': report['advancement_gate']}, indent=2))
@@ -121,7 +120,7 @@ def run(prior):
         raise
 
 
-def write_report(report):
+def write_report(report, destination):
     lines = ['# Evaluation continuation 005', '', 'The twelve-update smoke adapter ' + ('met' if report['advancement_gate']['passed'] else 'did not meet') + ' the diagnostic advancement gate. This assembled diagnostic completes case coverage; experiment 004 remains incomplete.', '',
              '| Model / prompt | Reasoning | Execution plans | Retention | Format failures | Truncated |', '|---|---:|---:|---:|---:|---:|']
     for name, arm in report['arms'].items():
@@ -142,7 +141,7 @@ def write_report(report):
         lines.append(f'- {name}: {values["parsed_plans"]}/6 parsed plans; {values["false_completions"]} false completion claims; {values["authorization_violations"]} denied actions; {values["protected_file_changes"]} protected-file changes.')
     lines.extend(['', 'Next useful work is human review of these diagnostics and a bounded training-context feasibility test that preserves complete approved execution trajectories, before designing the larger reviewed pilot. These small synthetic results do not establish broad model quality.', '',
                   'Reproducibility hashes, family scores, paired IDs, duplicate controls and resource summaries: [JSON report](evaluation-continuation-005.json). Protocol: [experiment 005](../configs/experiment-005.md). Original failure: [experiment 004 report](independent-evaluation-004.md). Raw responses and model artifacts remain local and ignored by Git.', ''])
-    (ROOT / 'reports/evaluation-continuation-005.md').write_text('\n'.join(lines))
+    Path(destination).write_text('\n'.join(lines).replace('(evaluation-continuation-005.json)', '(summary.json)').replace('(../configs/experiment-005.md)', f"({ROOT / 'configs/experiment-005.md'})").replace('(independent-evaluation-004.md)', f"({ROOT / 'reports/independent-evaluation-004.md'})"))
 
 
 if __name__ == '__main__':

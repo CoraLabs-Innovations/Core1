@@ -1,0 +1,11 @@
+# Experiment 007: retention response-protocol diagnostic
+
+Declared October 8, 2026, after inspecting the failed retention controls in experiments 004/005. This is validation-driven protocol diagnosis, not a new untouched test set and not evidence of learned improvement.
+
+Use the same twelve original retention cases and exact targets from the frozen evaluation bank. Compare the untouched pinned model with (a) the original plain two-field JSON prompt and (b) a bare-answer instruction. Keep user prompts unchanged, including references to an answer field; the bare-answer system instruction explicitly explains that the answer field should be represented by the bare answer. No explanations, JSON, Markdown or answer extraction in the bare condition. Grade its entire trimmed response against the original target; never rescue a correct answer from explanatory text. JSON keeps the strict two-string-field checker. All truncated generations count as wrong, even when their partial text happens to match a target.
+
+Order: JSON control then bare-answer control, each in its own worker, twelve cases per worker. No prompt cache shared between requests. Seed 17, greedy decoding, thinking disabled, cap 192 tokens, prefill 64. Freeze prompts, cases, source hashes, settings, dependency/model manifests and the protocol before launch. The adapter is not loaded or trained.
+
+Primary measures: per-family and total exact accuracy, paired case wins/losses, format failures and truncation. A usable retention control must score at least 6/12 and at least one correct case in each of arithmetic, strings and lists. This threshold determines whether further retention evaluation is meaningful; it is not a capability claim. If neither control qualifies, record the failure and review the checkpoint/protocol before scaling training. Do not tune repeatedly within this experiment. Final-test cases remain unused.
+
+Maintain all existing memory/disk/swap/time guards. Preserve one system-swap baseline across both workers; any resource stop leaves the diagnostic incomplete without an automatic retry. Check disk before launching a worker. Timings are descriptive because system workload and process order are uncontrolled. Keep immutable per-run outputs; publish a new report without replacing earlier experiments.

@@ -2,6 +2,7 @@
 
 import json
 from fractions import Fraction
+from .responses import strict_json
 
 GENERATOR_VERSION = "development-v1"
 FAMILIES = {"subset", "union", "conditional", "complement", "utility", "bayes"}
@@ -64,7 +65,7 @@ def validate(records):
 def grade(text, record):
     """Score only a strictly structured final answer; explanations remain ungraded."""
     try:
-        answer = json.loads(text)
+        answer = strict_json(text)
         if not isinstance(answer, dict) or set(answer) != {"answer", "explanation"}:
             raise ValueError("Expected exactly answer and explanation")
         if not isinstance(answer["answer"], str) or not isinstance(answer["explanation"], str) or not answer["explanation"].strip():

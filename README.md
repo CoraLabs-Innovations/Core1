@@ -12,6 +12,8 @@ The first implementation uses MLX LM with the [MLX community 4-bit Qwen3.5-2B co
 
 The conversion card's body names Qwen3.5-2B while its YAML metadata names Qwen3.5-2B-Base. It does not identify the original upstream revision. This experiment pins the actual conversion artifacts; upstream provenance must be resolved before publishing an adapted model.
 
+The [October 8 code review](reports/review-2026-10-08.md) fixes assistant/tool-call supervision, completion-aware grading, duplicate-case handling, retention readiness, checkpoint binding and report preservation. All thirty approved transcripts fit the next 384-token preparation cap. The complete-trajectory training test and retention-protocol diagnostic are implemented; model runs await sufficient local disk headroom.
+
 ## Run locally
 
 From this directory, the existing isolated environment is available at `path/to/venv`. Keep it there because its executable scripts contain absolute paths. For a clean machine, use Python 3.14.7 on Apple Silicon macOS and create a fresh environment:
@@ -57,9 +59,9 @@ The parent stops a worker after 600 seconds, RSS above 4 GiB, free disk below 4 
 
 ## Next gates
 
-1. Review the independent diagnostic results and original evaluation bank before planning a larger pilot. The [experiment 004 protocol](configs/experiment-004.md) declares advancement criteria before model outputs; [experiment 005](configs/experiment-005.md) records the resource-limited continuation without changing those criteria.
-2. Test a training context budget that preserves complete approved execution traces, and extend bounded plan replay to interactive tool feedback.
-3. Build the larger reviewed pilot described in the brief, compare with the untouched model and strongest prompt-only control, and protect the final test until a candidate is selected.
+1. Restore local disk headroom and run the [retention-protocol diagnostic](configs/experiment-007.md). A usable control must solve at least half the retention cases and at least one in each family.
+2. Run the prepared [complete-trajectory feasibility test](configs/experiment-006.md), including checkpoint restoration and four actual execution-record updates. Preparation alone does not establish training memory feasibility.
+3. Review those results before building the larger pilot or extending plan replay to interactive tool feedback. Keep the final test protected until a candidate is selected.
 
 ### Seed review and export
 
@@ -85,3 +87,5 @@ The GitHub repository is private and belongs to the [CoraLabs-Innovations organi
 The smoke adapter remains a local research checkpoint. Its diagnostic comparison and declared continuation use 18 validation cases and 12 retention cases in `data/evaluation/pilot.jsonl`, with verified targets and human review pending. Six validation cases replay model-proposed action plans through actual disposable fixtures, checking repairs, protected files, approval and false completion. This measures plan execution; interactive tool use remains a later step. The final test families are unused. No server access, hosted training, private training data or public release was used. Code and dataset release licenses remain the founder's decision; base-model attribution must be preserved.
 
 The continuation command accepts the original stopped run directory: `path/to/venv/bin/python -m core1.continuation /absolute/path/to/stopped-run`. It verifies the original source, input and artifact hashes, preserves completed responses, and repeats matching base controls for the remaining cases. The original experiment remains marked incomplete; continuation results document the changed process layout.
+
+New commands: `path/to/venv/bin/python -m core1.trajectory prepare`, followed by `path/to/venv/bin/python -m core1.trajectory train /absolute/path/to/prepared-run`; and `path/to/venv/bin/python -m core1.protocol_diagnostic`. New evaluation reports stay inside unique local run directories. Historical experiments retain their committed reports and source versions; new runs apply the retention-readiness policy declared in experiment 006.

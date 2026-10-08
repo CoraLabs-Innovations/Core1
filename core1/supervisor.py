@@ -12,6 +12,15 @@ def monitor(command, run_dir, settings, machine):
     started = time.monotonic()
     pressure_since, failure = None, None
     samples = []
+    # Enforce disk headroom before starting a worker that may load model weights.
+    free = shutil.disk_usage(ROOT).free / GIB
+    if free < settings["minimum_free_disk_gib"]:
+        failure = "Insufficient disk headroom"
+        metadata = json.loads((run_dir / "metadata.json").read_text())
+        metadata.update({"finished_at": timestamp(), "status": "failed", "failure": failure, "worker_exit_code": None, "worker_started": False})
+        save(run_dir / "metadata.json", metadata)
+        save(run_dir / "resources.json", [{"elapsed_seconds": 0, "free_disk_gib": free}])
+        raise RuntimeError(failure)
     with (run_dir / "worker.log").open("w") as log:
         process = subprocess.Popen(command, cwd=ROOT, env=environment(offline=True), stdout=log, stderr=subprocess.STDOUT)
         try:
@@ -39,6 +48,8 @@ def monitor(command, run_dir, settings, machine):
                     process.kill()
                     process.wait()
             save(run_dir / "resources.json", samples)
+            if not failure and process.returncode:
+                failure = f"Worker exited with code {process.returncode}"
             metadata = json.loads((run_dir / "metadata.json").read_text())
             metadata.update({"finished_at": timestamp(), "status": "failed" if failure or process.returncode else "worker_finished", "failure": failure, "worker_exit_code": process.returncode})
             save(run_dir / "metadata.json", metadata)

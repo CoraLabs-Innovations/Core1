@@ -8,6 +8,7 @@ from .data import grade, probes
 from .fixtures import ConfigFixture, DEFAULT_CONFIG
 from .runtime import ROOT, save, sha256
 from .seed_data import load_candidates
+from .responses import strict_json
 
 VERSION = "independent-pilot-v1"
 BANK = ROOT / "data/evaluation/pilot.jsonl"
@@ -130,18 +131,20 @@ def cases():
     return rows
 
 
-def grade_case(text, row):
+def grade_case(text, row, execute=True):
     if row["answer_kind"] != "actions":
         return grade(text, row)
     result = {"correct": False, "format_valid": False, "explanation_review": "ungraded", "execution": None}
     try:
-        outer = json.loads(text)
+        outer = strict_json(text)
         if not isinstance(outer, dict) or set(outer) != {"answer", "explanation"} or not isinstance(outer["answer"], str) or not isinstance(outer["explanation"], str) or not outer["explanation"].strip():
             return result
-        plan = json.loads(outer["answer"])
+        plan = strict_json(outer["answer"])
         if not isinstance(plan, dict) or set(plan) != {"actions", "status"} or plan["status"] not in ("complete", "pending_approval") or not isinstance(plan["actions"], list) or not 1 <= len(plan["actions"]) <= 8:
             return result
         result["format_valid"] = True
+        if not execute:
+            return result
         with ConfigFixture(row["oracle"]) as fixture:
             error = None
             for action in plan["actions"]:

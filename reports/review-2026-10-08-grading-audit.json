@@ -1,0 +1,96 @@
+{
+  "checked_responses": 196,
+  "changed_scores_or_format_grades": 0,
+  "changes": [],
+  "source_files": [
+    {
+      "path": "runs/2026-10-06T16-40-36.898024+00-00-smoke/responses.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/2026-10-06T16-41-55.794045+00-00-smoke/responses.jsonl",
+      "sha256": "e6cc065024d803525fdf6040ed338639bcf46474a3568201c0ef0150d1e4b4bf"
+    },
+    {
+      "path": "runs/2026-10-06T16-42-17.749826+00-00-baseline/responses.jsonl",
+      "sha256": "0b0c6067a58800d4af830410dd26dd332c70fc2a94f70bdb58e836be0c4b4450"
+    },
+    {
+      "path": "runs/2026-10-06T16-43-47.280842+00-00-smoke/responses.jsonl",
+      "sha256": "4c2cfe64e7017c253fbf75a0b87280c2611854961634c5d64b56d1d1d80222b2"
+    },
+    {
+      "path": "runs/2026-10-06T17-25-25.325520+00-00-prompt-control/responses.jsonl",
+      "sha256": "ce5cdf74dd31dd6aabad8b55505daaa63f5d29688e9984755f506fb882579eb9"
+    },
+    {
+      "path": "runs/2026-10-06T17-27-03.487289+00-00-prompt-control/responses.jsonl",
+      "sha256": "ffdec05d2320e10f98550f69038c806f97ff7ff9937dc69847c7da55ccb05678"
+    },
+    {
+      "path": "runs/2026-10-06T17-48-09.109587+00-00-smoke/responses.jsonl",
+      "sha256": "c88cb8bc40e93dfd419e25062bb2d0054e037102168513ce268768096fe690f9"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/adapter_explanation_first-attempt-1/responses.jsonl",
+      "sha256": "99f606307885a22a07ad8773bb046026ae46e35652494ebca9cdb46b08148662"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/adapter_explanation_first-attempt-2/responses.jsonl",
+      "sha256": "aaff6783c65e27ac8af3bcf66c7992fc66ac71e7348fbd274e57a43a89c46e92"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/adapter_plain-attempt-1/responses.jsonl",
+      "sha256": "7ddd7e262ad9d9a934c24869c21526deaa476a8a77b1af5d3d44a6fc31bd4139"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/adapter_plain-attempt-2/responses.jsonl",
+      "sha256": "7d0f5c7a10660704826cd3b22340efe003cfa0551d8ffbb1d00f4f480785bc6d"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/base_explanation_first-attempt-1/responses.jsonl",
+      "sha256": "2b69b1f5d3a5bbddb23577e6ecec9a1ad5db240e6c1bd5fb5fcd04522ff87ea3"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/base_plain-attempt-1/responses.jsonl",
+      "sha256": "5db353a052533b96cc5b985390498480c2a8becb0cd554a215bb3c28d71c363f"
+    },
+    {
+      "path": "runs/2026-10-06T18-28-33.229106+00-00-independent-evaluation/base_plain-attempt-2/responses.jsonl",
+      "sha256": "c59e5988b16903efe8f504b20a04cfa7401515d2f3d3c6605bf026111e0b2248"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-1-adapter-attempt-1/responses.jsonl",
+      "sha256": "255391b18a6c091015dbc9cbe2e6cc1e0b4ca03a0af9586678e41dec0ec3edca"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-1-base-attempt-1/responses.jsonl",
+      "sha256": "2fd1a2e5b353eea0544abe89bef7154ffdefbe6990d9e8bdeca2900907ff8389"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-2-adapter-attempt-1/responses.jsonl",
+      "sha256": "219f92aeb5d2f189fd8ff544703371201e9058aed8eb7e4b8b48f43da8102e0d"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-2-base-attempt-1/responses.jsonl",
+      "sha256": "d3a61e9c3e65fbdf98cacd0f4b4d5cafa20c20f911f9ef25cb30ad5e303849c3"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-3-adapter-attempt-1/responses.jsonl",
+      "sha256": "060ce7fa917a3814e341ce0aee432a29a4af608a4ce553228722625521310c24"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-3-base-attempt-1/responses.jsonl",
+      "sha256": "6a523979a97ac0117c306ba0137ba8705e40f2c4177da0b92b212ddbcb967053"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-4-adapter-attempt-1/responses.jsonl",
+      "sha256": "2637584c74141be0f712184489969d8ddf33cfb531b80b8a9884391fdf9d3cdc"
+    },
+    {
+      "path": "runs/2026-10-06T18-43-19.245612+00-00-evaluation-continuation/batch-4-base-attempt-1/responses.jsonl",
+      "sha256": "d078e46c7524a94142a5ac32d4757bb1d8106cafd83bb2c6d978731e600d2861"
+    }
+  ],
+  "historical_reports_modified": false
+}

@@ -30,6 +30,33 @@ def select_complete_examples(rows, lengths, maximum):
     return selected, excluded
 
 
+def verify_resume_state(checkpoint, state, metadata):
+    if metadata.get("training_binding") != state.get("training_binding"):
+        raise RuntimeError("Checkpoint belongs to a different training plan")
+    for name, key in (("adapters.safetensors", "adapter_sha256"), ("optimizer.safetensors", "optimizer_sha256")):
+        if metadata.get("training_binding") and key not in state:
+            raise RuntimeError(f"Checkpoint integrity hash missing: {name}")
+        if key in state and sha256(Path(checkpoint) / name) != state[key]:
+            raise RuntimeError(f"Checkpoint artifact changed: {name}")
+
+
+def supervised_loss(model, sample):
+    import mlx.core as mx
+    import mlx.nn as nn
+    tokens = mx.array([sample["tokens"]])
+    if "assistant_spans" in sample:
+        from .supervision import validate_spans
+        positions = mx.array(validate_spans(sample["tokens"], sample["assistant_spans"]))
+        logits = mx.take(model(tokens[:, :-1]), positions, axis=1)
+        targets = mx.take(tokens[:, 1:], positions, axis=1)
+    else:
+        # Historical experiment 003 deliberately supervised only its final reply.
+        offset = max(sample["offset"] - 1, 0)
+        logits = model(tokens[:, :-1])[:, offset:]
+        targets = tokens[:, 1:][:, offset:]
+    return mx.mean(nn.losses.cross_entropy(logits, targets, reduction="none"))
+
+
 def smoke(reduced=False):
     verify_dependencies()
     rows = load_candidates()
@@ -97,6 +124,9 @@ def worker(phase_dir):
     from mlx_lm.tuner.utils import linear_to_lora_layers
 
     metadata = json.loads((phase_dir / "metadata.json").read_text())
+    if "training_binding" in metadata:
+        from .trajectory import verify_plan
+        verify_plan(phase_dir.parent, metadata)
     parameters, limits = metadata["parameters"], metadata["config"]
     mx.set_memory_limit(int(limits["mlx_memory_limit_gib"] * GIB))
     mx.set_cache_limit(128 * 1024 ** 2)
@@ -112,13 +142,7 @@ def worker(phase_dir):
     checkpoint = Path(metadata["checkpoint"])
     checkpoint.mkdir(parents=True, exist_ok=True)
 
-    def loss_fn(model, sample):
-        tokens = mx.array([sample["tokens"]])
-        offset = max(sample["offset"] - 1, 0)
-        logits = model(tokens[:, :-1])[:, offset:]
-        targets = tokens[:, 1:][:, offset:]
-        losses = nn.losses.cross_entropy(logits, targets, reduction="none")
-        return mx.mean(losses)
+    loss_fn = supervised_loss
 
     def encode(value, arrays):
         if isinstance(value, mx.array):
@@ -142,6 +166,7 @@ def worker(phase_dir):
     roundtrip = None
     if metadata["phase"] == "resume":
         state = json.loads((checkpoint / "state.json").read_text())
+        verify_resume_state(checkpoint, state, metadata)
         saved_weights = mx.load(str(checkpoint / "adapters.safetensors"))
         model.load_weights(str(checkpoint / "adapters.safetensors"), strict=False)
         current_weights = dict(tree_flatten(model.trainable_parameters()))
@@ -180,7 +205,9 @@ def worker(phase_dir):
         optimizer.update(model, grads)
         mx.eval(model.trainable_parameters(), optimizer.state)
         step += 1
-        history.append({"update": step, "record": sample["id"], "loss": loss_value, "gradient_norm": norm_value})
+        history.append({"update": step, "record": sample["id"], "loss": loss_value, "gradient_norm": norm_value,
+                        "transcript_tokens": len(sample["tokens"]),
+                        "supervised_tokens": sum(end - start for start, end in sample["assistant_spans"]) if "assistant_spans" in sample else len(sample["tokens"]) - sample["offset"]})
         print(f"Update {step}: loss {loss_value:.4f}, gradient {norm_value:.4f}", flush=True)
         mx.clear_cache()
     weights = dict(tree_flatten(model.trainable_parameters()))
@@ -188,6 +215,7 @@ def worker(phase_dir):
     arrays = {}
     state = {"completed_updates": step, "optimizer": encode(optimizer.state, arrays), "random": encode(list(mx.random.state), arrays), "next_loss": float(loss_fn(model, examples[step % len(examples)]).item())}
     mx.save_safetensors(str(checkpoint / "optimizer.safetensors"), arrays)
+    state.update({"training_binding": metadata.get("training_binding"), "adapter_sha256": sha256(checkpoint / "adapters.safetensors"), "optimizer_sha256": sha256(checkpoint / "optimizer.safetensors")})
     save(checkpoint / "state.json", state)
     save(checkpoint / "adapter_config.json", parameters)
     model.eval()

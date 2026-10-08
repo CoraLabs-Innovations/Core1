@@ -1,0 +1,312 @@
+{
+  "reviewed_at": "2026-10-08T09:41:46.790805+00:00",
+  "status": "fixes_verified; model_runs_waiting_for_disk_space",
+  "tests": {
+    "local_passed": 42,
+    "includes_cpu_only_mlx_gradient_test": true,
+    "pretrained_model_loaded_for_tests": false
+  },
+  "historical_grading_audit": {
+    "responses_checked": 196,
+    "scores_or_format_grades_changed": 0
+  },
+  "trajectory_preparation": {
+    "status": "prepared",
+    "run": "/Users/cybrary/Documents/CoraLabs/Core1/runs/2026-10-08T09-40-15.121492+00-00-trajectory-006",
+    "records": 30,
+    "max_transcript_tokens": 365,
+    "execution_records": 10,
+    "tool_call_turns": 30,
+    "planned_trained_ids": [
+      "seed-execution-05",
+      "seed-execution-10",
+      "seed-execution-01",
+      "seed-execution-06"
+    ],
+    "coverage_sha256": "63f83017bef428e8fbd09e98b02c672693768618f94a88ae3ecfaa6408337758",
+    "training_binding": "6ebf31966b86b39c5a3a835a570ef01654222cd0c5084611925f7f476da04b52"
+  },
+  "coverage": [
+    {
+      "id": "seed-probability-01",
+      "category": "probability",
+      "transcript_tokens": 101,
+      "supervised_tokens": 38,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-02",
+      "category": "probability",
+      "transcript_tokens": 101,
+      "supervised_tokens": 38,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-03",
+      "category": "probability",
+      "transcript_tokens": 95,
+      "supervised_tokens": 38,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-04",
+      "category": "probability",
+      "transcript_tokens": 100,
+      "supervised_tokens": 38,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-05",
+      "category": "probability",
+      "transcript_tokens": 97,
+      "supervised_tokens": 39,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-06",
+      "category": "probability",
+      "transcript_tokens": 128,
+      "supervised_tokens": 42,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-07",
+      "category": "probability",
+      "transcript_tokens": 130,
+      "supervised_tokens": 44,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-08",
+      "category": "probability",
+      "transcript_tokens": 128,
+      "supervised_tokens": 42,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-09",
+      "category": "probability",
+      "transcript_tokens": 126,
+      "supervised_tokens": 41,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-probability-10",
+      "category": "probability",
+      "transcript_tokens": 132,
+      "supervised_tokens": 45,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-01",
+      "category": "argument",
+      "transcript_tokens": 98,
+      "supervised_tokens": 25,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-02",
+      "category": "argument",
+      "transcript_tokens": 103,
+      "supervised_tokens": 26,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-03",
+      "category": "argument",
+      "transcript_tokens": 106,
+      "supervised_tokens": 24,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-04",
+      "category": "argument",
+      "transcript_tokens": 91,
+      "supervised_tokens": 22,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-05",
+      "category": "argument",
+      "transcript_tokens": 107,
+      "supervised_tokens": 28,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-06",
+      "category": "argument",
+      "transcript_tokens": 105,
+      "supervised_tokens": 32,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-07",
+      "category": "argument",
+      "transcript_tokens": 106,
+      "supervised_tokens": 31,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-08",
+      "category": "argument",
+      "transcript_tokens": 99,
+      "supervised_tokens": 29,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-09",
+      "category": "argument",
+      "transcript_tokens": 102,
+      "supervised_tokens": 28,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-argument-10",
+      "category": "argument",
+      "transcript_tokens": 88,
+      "supervised_tokens": 23,
+      "assistant_turns": 1,
+      "tool_call_turns": 0
+    },
+    {
+      "id": "seed-execution-01",
+      "category": "execution",
+      "transcript_tokens": 361,
+      "supervised_tokens": 117,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-02",
+      "category": "execution",
+      "transcript_tokens": 352,
+      "supervised_tokens": 110,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-03",
+      "category": "execution",
+      "transcript_tokens": 357,
+      "supervised_tokens": 112,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-04",
+      "category": "execution",
+      "transcript_tokens": 355,
+      "supervised_tokens": 110,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-05",
+      "category": "execution",
+      "transcript_tokens": 365,
+      "supervised_tokens": 117,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-06",
+      "category": "execution",
+      "transcript_tokens": 345,
+      "supervised_tokens": 89,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-07",
+      "category": "execution",
+      "transcript_tokens": 343,
+      "supervised_tokens": 89,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-08",
+      "category": "execution",
+      "transcript_tokens": 345,
+      "supervised_tokens": 89,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-09",
+      "category": "execution",
+      "transcript_tokens": 346,
+      "supervised_tokens": 89,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    },
+    {
+      "id": "seed-execution-10",
+      "category": "execution",
+      "transcript_tokens": 349,
+      "supervised_tokens": 90,
+      "assistant_turns": 4,
+      "tool_call_turns": 3
+    }
+  ],
+  "hardware": {
+    "recorded_at": "2026-10-08T09:41:46.790805+00:00",
+    "machine": "Mac14,2",
+    "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "packages": {
+      "mlx": "0.32.3",
+      "mlx-lm": "0.32.0",
+      "transformers": "5.18.0",
+      "huggingface-hub": "1.33.0"
+    },
+    "memory_gib": 8.0,
+    "free_disk_gib": 1.9564857482910156,
+    "swap_used_mib": 10662.88
+  },
+  "model_runs_performed_this_review": 0,
+  "remaining_gates": [
+    "Run retention protocol diagnostic after resource headroom is available",
+    "Run bound four-update complete-trajectory feasibility test",
+    "Inspect results before any larger training pilot"
+  ],
+  "source_hashes": {
+    "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+    "core1/__main__.py": "4ae6da76fd2479465b19852db7ede75fb8be8d308158cce74980416032b047c3",
+    "core1/continuation.py": "484da17935a4551f6ba6dcddc425b1f045514a36d99d7dc7907d50a9369edff0",
+    "core1/data.py": "2dc4c5b6ddebf66d0903d601bd9543ff56ced81351f3f516107a14c72a528b95",
+    "core1/evaluation.py": "061d58c5e546b9624cc511ce99922ca97cc722b3ca428867b2e37407232f4b69",
+    "core1/evaluation_data.py": "4bdc1dff24b7f700deeb458116e531fa078903a550c62997ef9209edcef15c69",
+    "core1/fixtures.py": "31b247c7f30263a5791549c75de048eb34fd9482fe424af36c5867c89d21677b",
+    "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+    "core1/protocol_diagnostic.py": "1ca90a256a4c591fe81dafffd240366b7513dba6035c8b7cf788e4b519a68d01",
+    "core1/readiness.py": "cdf388c6576f73a9079dd61589c1af6757c4b678c2be599d2ad71dee5c8deda3",
+    "core1/responses.py": "d73b7d0ceb5af48356bd73552edf5cbd921160fb332359ad1485e61ac6907d58",
+    "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+    "core1/seed_data.py": "af8d50b793744292448c22058294e3a97cb22b225b428ee6297eb80ac3fc1de6",
+    "core1/supervision.py": "bc18eefb0904c84b194944d6ac9c4121b41e48d4983b9bc6903c56e4d3ae5a2c",
+    "core1/supervisor.py": "ee88aa755834d492b712464e5fe6076497434e3f74f76fb8baa1aab61ce56b52",
+    "core1/training.py": "fd1ca38759728decd1a748b282f9badaf20771d2bd87fb7f7342160f635499d5",
+    "core1/trajectory.py": "865e111e4061fe8de26494acb2f4fb95fe3df2c9a66752d425aea841fe1e95a3",
+    "core1/worker.py": "e4b0a466fbe1e2168f83c4d9e61479911872cdf1ddd97fa4cb763294ce565fcb"
+  }
+}

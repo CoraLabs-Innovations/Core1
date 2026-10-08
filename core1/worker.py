@@ -4,7 +4,7 @@ import json
 import resource
 import time
 
-from .data import grade
+from .responses import grade_generation
 from .runtime import GIB, save, sha256, verified_model
 
 
@@ -56,11 +56,7 @@ def run(run_dir, cases, modes, settings, prompts, adapter=None):
                     last = response
                 elapsed = time.perf_counter() - start
                 text = "".join(parts)
-                if case["answer_kind"] == "actions":
-                    from .evaluation_data import grade_case
-                    grading = grade_case(text, case)
-                else:
-                    grading = grade(text, case)
+                grading = grade_generation(text, case, last.finish_reason if last else "empty", settings.get("response_format", "json"))
                 result = {"id": case["id"], "family": case["family"], "mode": mode, "response": text,
                     "grade": grading, "ttft_seconds": first, "response_seconds": elapsed,
                     "first_request_in_process": index == 0,
