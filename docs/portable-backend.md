@@ -1,0 +1,50 @@
+# Portable Core1 research runtime
+
+Core1 is not an Apple-only model project. MLX is the historical acceleration backend, while a separate PyTorch/Transformers path supports commissioning on Linux CPU. CUDA selection is possible via a separately declared profile and a matching PyTorch installation; it has not been tested here. Windows and macOS PyTorch execution are not yet verified. Do not describe untested platforms as certified.
+
+## Setup on Linux CPU
+
+Use Python 3.12 or newer in an isolated virtual environment. Install CPU PyTorch from its official CPU wheel index, then the exact packages recorded in `requirements.portable.lock.txt` (the `torch` version includes the CPU wheel suffix). The lock captures the tested Linux/Python 3.12 environment and is not a universal GPU lock.
+
+```
+python3 -m venv .venv
+.venv/bin/python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -r requirements.portable.lock.txt
+.venv/bin/python -m core1 portable doctor
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m core1 validate-seeds
+.venv/bin/python -m core1 validate-evaluation
+```
+
+The MLX-only numerical test skips without MLX. The portable test exercises real PyTorch gradients, a LoRA adapter update, safetensors save and exact restoration on a tiny randomly initialized Qwen text model. It does not load pretrained weights, train on a reviewed seed, or claim capability improvement.
+
+## Checkpoint and experiment
+
+`configs/portable-cpu.json` pins the official upstream Qwen model revision. `configs/experiment-008.md` declares commissioning gates before execution.
+
+```
+.venv/bin/python -m core1 portable fetch
+.venv/bin/python -m core1 portable smoke
+# Only after smoke completes within the guards:
+.venv/bin/python -m core1 portable retention --format json
+.venv/bin/python -m core1 portable retention --format answer_only
+```
+
+Fetch explicitly downloads public files without credentials and verifies LFS hashes. Workers use local files only with remote model code disabled. Tokenization, exact decoding controls, completion reasons, full-response strict grades, source/data/manifests, runtime versions, and resource samples are recorded. The supervisor terminates workers for time, process-tree RSS, disk reserve or sustained system swap limits. Its measurements are process/system evidence, not a machine security sandbox.
+
+JSON and bare-answer retention controls must remain separate runs. A one-case smoke is never sufficient retention evidence. CPU BF16 results cannot be used as proof of improvement over historical MLX 4-bit scores. Do not silently compare latency across different machines, dtypes or backends.
+
+## Portable training mechanics
+
+`core1.portable_training` ports complete-trajectory preparation and a two-update/save/fresh-worker/two-update smoke test. It requires all thirty original seed approvals to match, supervises assistant calls and final replies, excludes tool/user tokens, binds source/data/checkpoint hashes, rejects overwrites, checks finite positive gradients, and verifies restored next-example loss. It only permits CPU training until accelerator RNG restoration is implemented and verified.
+
+```
+.venv/bin/python -m core1.portable_training prepare
+.venv/bin/python -m core1.portable_training train runs/<returned-prepared-run>
+```
+
+Read experiment 009 first. Do not rerun a partial plan or turn mechanics success into a learning claim. A complete real CPU run on October 11 performed all four prescribed updates, including fresh-process restoration, within approximately 4.2GiB RSS. The actual selected IDs and resource evidence are in the report. Both retention controls failed, so a larger capability-training run is not justified by this result.
+
+Historical `core1.trajectory` and MLX commands remain available for reproducing prior experiments. Nothing rewrites their reports or silently substitutes another checkpoint.
+
+References: [PyTorch installation](https://pytorch.org/get-started/locally/), [Transformers Qwen3.5 text-only class](https://huggingface.co/docs/transformers/model_doc/qwen3_5), [PEFT LoRA](https://huggingface.co/docs/peft/package_reference/lora).

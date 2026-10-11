@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import platform
 from pathlib import Path
 import shutil
 import statistics
@@ -56,6 +57,10 @@ def experiment(smoke=False, prompt_control=False):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "portable":
+        from .portable import main as portable_main
+        sys.argv.pop(1)
+        return portable_main()
     parser = argparse.ArgumentParser(description="Core 1 local research runner")
     parser.add_argument("command", choices=["doctor", "fetch", "seed", "smoke", "baseline", "prompt-control", "seed-candidates", "validate-seeds", "review-seed", "export-approved", "train-smoke", "_train_worker", "evaluation-bank", "validate-evaluation", "evaluate", "_worker"])
     parser.add_argument("run_dir", nargs="?")
@@ -66,7 +71,14 @@ def main():
     parser.add_argument("--reduced", action="store_true")
     args = parser.parse_args()
     if args.command == "doctor":
-        print(json.dumps(doctor(), indent=2))
+        if platform.system() == "Darwin" and platform.machine() == "arm64":
+            print(json.dumps(doctor(), indent=2))
+        else:
+            from .portable import doctor as portable_doctor
+            try:
+                print(json.dumps(portable_doctor(), indent=2))
+            except ModuleNotFoundError as error:
+                raise RuntimeError("Install requirements.portable.lock.txt for the portable backend") from error
     elif args.command == "fetch":
         fetch()
     elif args.command == "seed":

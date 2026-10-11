@@ -1,0 +1,1020 @@
+{
+  "metadata": {
+    "created_at": "2026-10-11T19:47:22.555923+00:00",
+    "status": "complete",
+    "config": {
+      "backend": "transformers",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "threads": 4,
+      "seed": 17,
+      "max_tokens": 192,
+      "minimum_free_disk_gib": 4,
+      "rss_limit_gib": 6,
+      "swap_growth_limit_mib": 256,
+      "timeout_seconds": 600
+    },
+    "hardware": {
+      "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+      "architecture": "x86_64",
+      "python": "3.12.14",
+      "cpu_count": 9,
+      "memory_available_gib": 6.388431549072266,
+      "free_disk_gib": 21.981876373291016,
+      "swap_used_mib": 0.0,
+      "packages": {
+        "torch": "2.14.1+cpu",
+        "transformers": "5.19.0",
+        "peft": "0.21.2",
+        "psutil": "7.2.2",
+        "safetensors": "0.8.0",
+        "huggingface-hub": "2.2.0"
+      }
+    },
+    "cases": [
+      {
+        "id": "dev-subset-1",
+        "family": "subset",
+        "split": "development",
+        "prompt": "A is a subset of B. P(A)=3/5 and P(B)=2/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-subset-2",
+        "family": "subset",
+        "split": "development",
+        "prompt": "A is a subset of B. P(A)=1/5 and P(B)=3/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-union-1",
+        "family": "union",
+        "split": "development",
+        "prompt": "P(A)=3/5, P(B)=7/10, P(A and B)=1/10. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-union-2",
+        "family": "union",
+        "split": "development",
+        "prompt": "P(A)=1/2, P(B)=3/5, P(A and B)=1/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-conditional-1",
+        "family": "conditional",
+        "split": "development",
+        "prompt": "P(A and B)=1/5 and P(B)=1/2. What is P(A given B)? Answer an exact fraction.",
+        "expected": "2/5",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-conditional-2",
+        "family": "conditional",
+        "split": "development",
+        "prompt": "P(A and B)=3/10 and P(B)=3/5. What is P(A given B)? Answer an exact fraction.",
+        "expected": "1/2",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-complement-1",
+        "family": "complement",
+        "split": "development",
+        "prompt": "P(A)=2/5 and P(not A)=3/5. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "consistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-complement-2",
+        "family": "complement",
+        "split": "development",
+        "prompt": "P(A)=1/4 and P(not A)=1/2. Are these assignments consistent? Answer consistent or inconsistent.",
+        "expected": "inconsistent",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-utility-1",
+        "family": "utility",
+        "split": "development",
+        "prompt": "Choose A or B to maximize expected utility. A gives utility 12 with probability 1/4 and utility 0 otherwise. B gives utility 4 certainly. Utilities are linear and there are no other costs. Answer A or B.",
+        "expected": "B",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-utility-2",
+        "family": "utility",
+        "split": "development",
+        "prompt": "Choose A or B to maximize expected utility. A gives utility 8 with probability 3/4 and utility 0 otherwise. B gives utility 5 certainly. Utilities are linear and there are no other costs. Answer A or B.",
+        "expected": "A",
+        "answer_kind": "label",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-bayes-1",
+        "family": "bayes",
+        "split": "development",
+        "prompt": "P(H)=1/10, P(positive given H)=4/5, and P(positive given not H)=1/5. What is P(H given positive)? Answer an exact fraction.",
+        "expected": "4/13",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      },
+      {
+        "id": "dev-bayes-2",
+        "family": "bayes",
+        "split": "development",
+        "prompt": "P(H)=1/4, P(positive given H)=3/4, and P(positive given not H)=1/4. What is P(H given positive)? Answer an exact fraction.",
+        "expected": "1/2",
+        "answer_kind": "fraction",
+        "source": "original programmatic scenario",
+        "generator_revision": "development-v1",
+        "verification": "exact rational arithmetic and probability axioms",
+        "review_status": "programmatically_checked; human_review_pending",
+        "usage_rights": "original Cora Labs examples; release license undecided"
+      }
+    ],
+    "arms": [
+      [
+        "greedy-17",
+        false,
+        17
+      ],
+      [
+        "sampled-17",
+        true,
+        17
+      ],
+      [
+        "sampled-23",
+        true,
+        23
+      ],
+      [
+        "sampled-47",
+        true,
+        47
+      ]
+    ],
+    "input_hashes": {
+      "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+      "core1/supervisor.py": "ee88aa755834d492b712464e5fe6076497434e3f74f76fb8baa1aab61ce56b52",
+      "core1/readiness.py": "cdf388c6576f73a9079dd61589c1af6757c4b678c2be599d2ad71dee5c8deda3",
+      "core1/evaluation_data.py": "4bdc1dff24b7f700deeb458116e531fa078903a550c62997ef9209edcef15c69",
+      "core1/decoding_diagnostic.py": "09ce636bc0b8ba41cd219d6e957a3a96954e6825dd4568b1cf0eaa30eeebeb46",
+      "core1/trajectory.py": "865e111e4061fe8de26494acb2f4fb95fe3df2c9a66752d425aea841fe1e95a3",
+      "core1/data.py": "2dc4c5b6ddebf66d0903d601bd9543ff56ced81351f3f516107a14c72a528b95",
+      "core1/portable_training.py": "a1828d131c9c876d1f1a4ff22a1cb3f5b19f2519cc863cc4c8ee1ceecb837ed6",
+      "core1/worker.py": "e4b0a466fbe1e2168f83c4d9e61479911872cdf1ddd97fa4cb763294ce565fcb",
+      "core1/responses.py": "d73b7d0ceb5af48356bd73552edf5cbd921160fb332359ad1485e61ac6907d58",
+      "core1/supervision.py": "bc18eefb0904c84b194944d6ac9c4121b41e48d4983b9bc6903c56e4d3ae5a2c",
+      "core1/evaluation.py": "061d58c5e546b9624cc511ce99922ca97cc722b3ca428867b2e37407232f4b69",
+      "core1/continuation.py": "484da17935a4551f6ba6dcddc425b1f045514a36d99d7dc7907d50a9369edff0",
+      "core1/protocol_diagnostic.py": "1ca90a256a4c591fe81dafffd240366b7513dba6035c8b7cf788e4b519a68d01",
+      "core1/decoding.py": "14f951e11ee3bfba667c250304217237dd78848275dccbdb12fd3403ad537f65",
+      "core1/torch_training.py": "f5666bcff502dfedd03424ebfadbb44e85119885bed512a4bfdebd2080632040",
+      "core1/training.py": "fd1ca38759728decd1a748b282f9badaf20771d2bd87fb7f7342160f635499d5",
+      "core1/portable.py": "f2d48578037f2242f9e460fb1d6ff03f243ab0d870e4e5c413df68c89cf2a6d1",
+      "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+      "core1/seed_data.py": "af8d50b793744292448c22058294e3a97cb22b225b428ee6297eb80ac3fc1de6",
+      "core1/__main__.py": "d0cb7cb0b542a4f7435e081613772350e951dbb5890eeab41d38da69cc2191d4",
+      "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+      "core1/fixtures.py": "31b247c7f30263a5791549c75de048eb34fd9482fe424af36c5867c89d21677b",
+      "configs/portable-cpu.json": "0eedbd1388cf96127c648bbd9f2521e4f4c96f004539bd9aadb2dbd0eb505185",
+      "configs/experiment-010.md": "3d85879844b55d27d0fa5ce04c180d92d1d8a8bd07919664e2ef4167e9f0cb28",
+      "requirements.portable.lock.txt": "b9c2b60467a0f8146028a73360c7846279c042b4c5332c846b5e6d5dbc23efd8",
+      "artifacts/portable-manifest.json": "595149156d679ef6cbe5cdf60ceaeb375c4ad204c3a2c3840eefa47a6aa3c347"
+    },
+    "scope": "Development decoding control, no weight changes or retention tuning",
+    "finished_at": "2026-10-11T19:49:12.263538+00:00"
+  },
+  "arms": {
+    "greedy-17": {
+      "correct": 7,
+      "total": 12,
+      "truncated": 0,
+      "rows": [
+        {
+          "id": "dev-subset-1",
+          "family": "subset",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.6266746820037952,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-subset-2",
+          "family": "subset",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.2405172180006048,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-1",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.5653685749930446,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-2",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.7069441809944692,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-1",
+          "family": "conditional",
+          "response": "1/2\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.8714898730031564,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-2",
+          "family": "conditional",
+          "response": "2/5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.859059189002437,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-1",
+          "family": "complement",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.2651757229978102,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-2",
+          "family": "complement",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.3025259360001655,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-1",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.4619101570060593,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-2",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.7667181059950963,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-1",
+          "family": "bayes",
+          "response": "1/4\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 2.001620846996957,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-2",
+          "family": "bayes",
+          "response": "1/2\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.7925805140039301,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        }
+      ],
+      "families": {
+        "bayes": 1,
+        "complement": 2,
+        "conditional": 0,
+        "subset": 2,
+        "union": 1,
+        "utility": 1
+      },
+      "paired_against_greedy": {
+        "wins": [],
+        "losses": []
+      },
+      "peak_rss_gib": 4.128887176513672,
+      "worker_seconds": 27.54129859599925
+    },
+    "sampled-17": {
+      "correct": 5,
+      "total": 12,
+      "truncated": 0,
+      "rows": [
+        {
+          "id": "dev-subset-1",
+          "family": "subset",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.4950378950015875,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-subset-2",
+          "family": "subset",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.2862152749949018,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-1",
+          "family": "union",
+          "response": "Inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.6365816029938287,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-2",
+          "family": "union",
+          "response": "Inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.6013147579942597,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-1",
+          "family": "conditional",
+          "response": "3/4\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.7804667029995471,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-2",
+          "family": "conditional",
+          "response": "3/5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.9163279429994873,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-1",
+          "family": "complement",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.428658433003875,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-2",
+          "family": "complement",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.498618871999497,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-1",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.3224810330066248,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-2",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.330561866001517,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-1",
+          "family": "bayes",
+          "response": "9/10\n",
+          "finish_reason": "stop",
+          "generation_tokens": 7,
+          "response_seconds": 1.9853223440004513,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-2",
+          "family": "bayes",
+          "response": "9/13\n",
+          "finish_reason": "stop",
+          "generation_tokens": 7,
+          "response_seconds": 2.0603296970002702,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        }
+      ],
+      "families": {
+        "bayes": 0,
+        "complement": 2,
+        "conditional": 0,
+        "subset": 1,
+        "union": 1,
+        "utility": 1
+      },
+      "paired_against_greedy": {
+        "wins": [],
+        "losses": [
+          "dev-subset-1",
+          "dev-bayes-2"
+        ]
+      },
+      "peak_rss_gib": 4.132518768310547,
+      "worker_seconds": 27.04354004599736
+    },
+    "sampled-23": {
+      "correct": 6,
+      "total": 12,
+      "truncated": 0,
+      "rows": [
+        {
+          "id": "dev-subset-1",
+          "family": "subset",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.5901957169990055,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-subset-2",
+          "family": "subset",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.17638267899747,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-1",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4006077980011469,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-2",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4799199409972061,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-1",
+          "family": "conditional",
+          "response": "2/8\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.794250330000068,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-2",
+          "family": "conditional",
+          "response": "2/8\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.7512905780022265,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-1",
+          "family": "complement",
+          "response": "consistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.4232228769978974,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-2",
+          "family": "complement",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.5055761270050425,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-1",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.440481161000207,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-2",
+          "family": "utility",
+          "response": "A\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.2997249179970822,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-1",
+          "family": "bayes",
+          "response": "8/9\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.8173777269985294,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-2",
+          "family": "bayes",
+          "response": "7/8\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.8071528650034452,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        }
+      ],
+      "families": {
+        "bayes": 0,
+        "complement": 2,
+        "conditional": 0,
+        "subset": 2,
+        "union": 1,
+        "utility": 1
+      },
+      "paired_against_greedy": {
+        "wins": [],
+        "losses": [
+          "dev-bayes-2"
+        ]
+      },
+      "peak_rss_gib": 4.13250732421875,
+      "worker_seconds": 26.036779195004783
+    },
+    "sampled-47": {
+      "correct": 5,
+      "total": 12,
+      "truncated": 0,
+      "rows": [
+        {
+          "id": "dev-subset-1",
+          "family": "subset",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.7380122920003487,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-subset-2",
+          "family": "subset",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.503397134001716,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-1",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4774481929998728,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-union-2",
+          "family": "union",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.526852143004362,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-1",
+          "family": "conditional",
+          "response": "2/5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 2.0014499300013995,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-conditional-2",
+          "family": "conditional",
+          "response": "2/5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.7299640670025838,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-1",
+          "family": "complement",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4289491770032328,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-complement-2",
+          "family": "complement",
+          "response": "inconsistent\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4664112629980082,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-1",
+          "family": "utility",
+          "response": "B\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.5844317919982132,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-utility-2",
+          "family": "utility",
+          "response": "B\n",
+          "finish_reason": "stop",
+          "generation_tokens": 4,
+          "response_seconds": 1.4534727569989627,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-1",
+          "family": "bayes",
+          "response": "4/5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.8808539220044622,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "dev-bayes-2",
+          "family": "bayes",
+          "response": "7/8\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.6702820739956223,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        }
+      ],
+      "families": {
+        "bayes": 0,
+        "complement": 1,
+        "conditional": 1,
+        "subset": 1,
+        "union": 1,
+        "utility": 1
+      },
+      "paired_against_greedy": {
+        "wins": [
+          "dev-conditional-1",
+          "dev-utility-1"
+        ],
+        "losses": [
+          "dev-subset-2",
+          "dev-complement-1",
+          "dev-utility-2",
+          "dev-bayes-2"
+        ]
+      },
+      "peak_rss_gib": 4.13092041015625,
+      "worker_seconds": 27.039417322004738
+    }
+  },
+  "scope": "Development decoding control, no weight changes or retention tuning"
+}

@@ -1,0 +1,11 @@
+# Experiment 009: portable complete-trajectory training mechanics
+
+Declared October 11, 2026 before any pretrained-model training with this backend. This is a feasibility test, not learned improvement or a replication of MLX precision. Use the pinned upstream checkpoint and BF16 CPU profile from experiment 008. Keep existing human approval records and all evaluation targets unchanged.
+
+Prepare all thirty currently approved complete transcripts with the pinned tokenizer, thinking disabled, exact prefix matching, all assistant tool-call and final-response spans, and a 384-token cap. Do not truncate or silently drop examples. Require one supervised tool-call turn per approved target action. Preserve candidate, review, tokenized-example, model, runtime, profile and source hashes.
+
+Use the same deterministic four execution-record ordering rule as experiment 006: longest authorized and longest approval-blocked trace first, then distinct lexical examples from each group. Last attention decoder block's value projection only; PEFT LoRA rank 2, alpha 4 (effective multiplier alpha/r = 2), dropout 0. Adam learning rate 1e-5, batch one, seed 17. This PEFT scaling is explicitly declared, not asserted identical to MLX's scaling implementation.
+
+Train two updates, save, then reload in a fresh worker and train two more. Guard the entire process tree at 6GiB RSS, 4GiB free disk, 600 seconds per phase, and 256MiB sustained system swap growth over five seconds. Keep a common swap baseline across phases. Any resource stop invalidates completion; no automatic retry. Do not increase limits during an attempt.
+
+The mechanics gate requires all thirty transcripts prepared intact, the four specified updates performed, finite nonzero adapter gradients and finite losses, unchanged frozen model weights, safe adapter serialization, hash-verified optimizer and CPU RNG restoration, restored next-example loss within 1e-5, and a changed adapter after resumed updates. Preserve partial and failed attempts. No final-test bank, no scaling training, no live services, no paid compute, and no public capability claim. A later capability comparison still requires meaningful retention controls and a new declared comparison.

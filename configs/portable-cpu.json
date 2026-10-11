@@ -1,0 +1,14 @@
+{
+  "backend": "transformers",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "threads": 4,
+  "seed": 17,
+  "max_tokens": 192,
+  "minimum_free_disk_gib": 4,
+  "rss_limit_gib": 6,
+  "swap_growth_limit_mib": 256,
+  "timeout_seconds": 600
+}

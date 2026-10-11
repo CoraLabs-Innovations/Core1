@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "coralabs-core1"
 version = "0.1.0"
 description = "Reproducible local model-adaptation experiments for Cora Labs"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 
 [project.scripts]
 core1 = "core1.__main__:main"

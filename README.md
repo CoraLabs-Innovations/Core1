@@ -1,6 +1,6 @@
 # Core 1
 
-Core 1 is Cora Labs' first local model-adaptation experiment. The current milestone compares a local smoke adapter with the untouched model on independent validation and retention cases, using an M2 MacBook Air with 8 GB of unified memory. Research scope and ownership are defined in [the project brief](docs/research-brief.md).
+Core 1 is Cora Labs' first local model-adaptation experiment. It now has a working Linux CPU PyTorch research path alongside its original Apple Silicon MLX path. The first experiments used an M2 MacBook Air with 8 GB of unified memory; hardware is an experiment setting, not the project's identity. Research scope and ownership are defined in [the project brief](docs/research-brief.md). See the [portable inference and training/resume report](reports/portable-backend-008-009.md) for the latest verified result and its limitations.
 
 The [first local baseline report](reports/baseline-001.md) records successful inference, the initial memory-pressure failure, repeatability checks and measured quality. Both prompt modes scored 4/12 on the small development set.
 
@@ -14,7 +14,11 @@ The conversion card's body names Qwen3.5-2B while its YAML metadata names Qwen3.
 
 The [October 8 code review](reports/review-2026-10-08.md) fixes assistant/tool-call supervision, completion-aware grading, duplicate-case handling, retention readiness, checkpoint binding and report preservation. All thirty approved transcripts fit the next 384-token preparation cap. The complete-trajectory training test and retention-protocol diagnostic are implemented; model runs await sufficient local disk headroom.
 
-## Run locally
+## Portable research backend
+
+Core1 now has a separately configured PyTorch/Transformers backend for Linux CPU commissioning, alongside the historical MLX path. See [portable setup and honest verification limits](docs/portable-backend.md) and [experiment 008](configs/experiment-008.md). Python 3.12+ supports the shared core; the historical MLX environment remains pinned to its original lock. Portable model inference and full approved-data training have separate verification gates.
+
+## Run the historical MLX experiments locally
 
 From this directory, the existing isolated environment is available at `path/to/venv`. Keep it there because its executable scripts contain absolute paths. For a clean machine, use Python 3.14.7 on Apple Silicon macOS and create a fresh environment:
 

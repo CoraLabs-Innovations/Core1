@@ -1,0 +1,11 @@
+# Experiment 010: untouched-model decoding control on development data
+
+Declared October 11, 2026 after experiments 008/009 and before any run for this diagnostic. Neither retention protocol is useful. The pinned upstream model card recommends sampled text generation; existing Core1 controls use greedy decoding. Test this possible runtime/protocol mismatch without changing weights or tuning the retention bank.
+
+Use all twelve existing development probes (six original development families), never retention or final-test cases. Use the unchanged bare-answer system prompt and full-response completion-aware grading. Compare one greedy arm (seed17) with three fixed sampled arms (seeds17,23,47). Sampled recipe: temperature1.0, top_p1.0, top_k20, min_p0.0, repetition_penalty1.0 and presence_penalty2.0 applied to previously generated token IDs only. This is a recipe comparison, not an attribution to a single parameter. A custom presence-penalty processor must be unit-tested before launch.
+
+Keep the same pinned upstream checkpoint, BF16 CPU backend, thinking disabled, maximum192 new tokens, four CPU threads, memory/disk/swap guards, and600-second per-worker timeout. Each arm runs in a fresh process. Freeze protocol, source, model/dependency manifests, cases, prompts and settings before launch. Preserve all failures and do not automatically retry resource stops. No prompt changes between arms, no cherry-picking seeds, no reusing the retention bank for parameter tuning, no training, and no new model download.
+
+Report per-arm exact scores, per-family scores, completion/format failures, all outputs, and paired wins/losses against greedy. Treat variability across the three sampled seeds as descriptive; twelve related development cases do not establish general capability or statistical significance. Even a better sampled score is an inference-setting effect, not learning. A later retention-control decision must be separately declared.
+
+Primary source: pinned official model card, Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc, recommended text-generation sampling settings. No claim of exact vLLM/Transformers equivalence: backend implementation and RNG sampling differ and are recorded.

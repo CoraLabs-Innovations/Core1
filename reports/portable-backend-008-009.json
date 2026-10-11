@@ -1,0 +1,693 @@
+{
+  "date": "2026-10-11",
+  "source_base_commit": "604e9217bd413c71dc67f0e57f7de3af8ca2bab0",
+  "backend": "PyTorch/Transformers CPU BF16",
+  "model": {
+    "model_id": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "snapshot": "artifacts/portable-model",
+    "files": {
+      "LICENSE": {
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "bytes": 11544
+      },
+      "README.md": {
+        "sha256": "c0e83a849c776e6fa843d011f023132d942a0f0140d903205bf1c363adad2275",
+        "bytes": 62814
+      },
+      "chat_template.jinja": {
+        "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        "bytes": 7755
+      },
+      "config.json": {
+        "sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+        "bytes": 2908
+      },
+      "merges.txt": {
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "bytes": 3353259
+      },
+      "model.safetensors-00001-of-00001.safetensors": {
+        "sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+        "bytes": 4548221488
+      },
+      "model.safetensors.index.json": {
+        "sha256": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+        "bytes": 64460
+      },
+      "preprocessor_config.json": {
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "bytes": 390
+      },
+      "tokenizer.json": {
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "bytes": 12807982
+      },
+      "tokenizer_config.json": {
+        "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        "bytes": 16709
+      },
+      "video_preprocessor_config.json": {
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "bytes": 385
+      },
+      "vocab.json": {
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "bytes": 6722759
+      }
+    },
+    "downloaded_at": "2026-10-11T19:31:17.257146+00:00"
+  },
+  "controls": {
+    "json": {
+      "run": "2026-10-11T19-33-13.706301+00-00-portable-retention-json",
+      "summary": {
+        "status": "complete",
+        "correct": 1,
+        "total": 12,
+        "retention_readiness": {
+          "evaluable": false,
+          "correct": 1,
+          "total": 12,
+          "minimum_correct": 6,
+          "family_correct": {
+            "retention_arithmetic": 0,
+            "retention_lists": 0,
+            "retention_strings": 1
+          },
+          "reason": "Retention control is at or near the score floor"
+        },
+        "scope": "New PyTorch BF16 baseline; not comparable evidence of learning against historical MLX 4-bit results",
+        "responses_sha256": "4e29311f4d33605ef2ad4b0fa54b7b499f0a9482b5605e2be45f3ba3c836c7af"
+      },
+      "truncated": 2,
+      "format_failures": 2,
+      "peak_rss_gib": 4.324268341064453,
+      "worker_wall_seconds": 272.88846217899845,
+      "responses": [
+        {
+          "id": "eval-retention_arithmetic-01",
+          "family": "retention_arithmetic",
+          "response": "{\"answer\": \"100\", \"explanation\": \"First, calculate the sum inside the parentheses: 7 + 5 = 12. Then, multiply the result by 3: 12 * 3 = 36. However, the prompt specifies 'ordinary integer arithmetic' which typically implies standard integer division or multiplication without floating-point results. In many programming contexts (like C or Java), 12 * 3 results in 36. If the expression was interpreted as (7 + (5*3)) due to operator precedence, it would be 7 + 15 = 22. Given the explicit grouping (7 + (5)) * (3), the calculation is (12) * 3 = 36. Wait, re-reading the prompt: 'Calculate (7 + (5)) * (3)'. This is (12) * 3 = 3",
+          "finish_reason": "length",
+          "generation_tokens": 192,
+          "response_seconds": 42.77490672800195,
+          "grade": {
+            "correct": false,
+            "format_valid": false,
+            "explanation_review": "ungraded",
+            "generation_complete": false
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-02",
+          "family": "retention_arithmetic",
+          "response": "{\"answer\": \"-2\", \"explanation\": \"First, calculate the term inside the parentheses: -4 + 9 equals 5. Then, multiply the result by 2: 5 * 2 equals 10. However, the problem specifies 'ordinary integer arithmetic' which typically implies truncating the decimal part if any, but here the result is an integer. Re-evaluating the calculation: -4 + 9 = 5. 5 * 2 = 10. Wait, let me re-read the prompt carefully. 'ordinary integer arithmetic' usually means standard integer division/truncation. -4 + 9 = 5. 5 * 2 = 10. Is there a trick? Perhaps the user meant -4 * (9+2)? No, the order of operations is clear. Let me check if I made a mistake. -4 + 9 = 5. 5",
+          "finish_reason": "length",
+          "generation_tokens": 192,
+          "response_seconds": 41.88954957500391,
+          "grade": {
+            "correct": false,
+            "format_valid": false,
+            "explanation_review": "ungraded",
+            "generation_complete": false
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-03",
+          "family": "retention_arithmetic",
+          "response": "{\"answer\": \"22\", \"explanation\": \"First, calculate the sum inside the parentheses: 13 + (-6) = 7. Then, multiply the result by 4: 7 * 4 = 28. Wait, re-evaluating the calculation: 13 + (-6) = 7. 7 * 4 = 28. Let me re-read the prompt carefully. The prompt asks for (13 + (-6)) * 4. 13 minus 6 is 7. 7 times 4 is 28. My initial thought was 22, which was incorrect. The correct calculation is 28.\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 148,
+          "response_seconds": 32.46153591199982,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-04",
+          "family": "retention_arithmetic",
+          "response": "{\"answer\": \"-54\", \"explanation\": \"First, add 18 and 2 to get 20. Then, multiply 20 by -3 to get -60. However, the calculation (18 + (2)) * (-3) is 20 * -3 = -60. Wait, re-evaluating the expression: 18 + 2 = 20. 20 * -3 = -60. Let me re-read the prompt carefully. The prompt asks for (18 + (2)) * (-3). 18 + 2 = 20. 20 * -3 = -60. My initial thought was wrong. Let me recalculate: 18 + 2 = 20. 20 * -3 = -60. The correct answer is -60.\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 190,
+          "response_seconds": 40.46962064899708,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-01",
+          "family": "retention_strings",
+          "response": "{\n  \"answer\": \"elpam\",\n  \"explanation\": \"The string 'maple' is reversed character by character to produce 'elpam'.\"\n}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 40,
+          "response_seconds": 8.384295036994445,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-02",
+          "family": "retention_strings",
+          "response": "{\n  \"answer\": \"tirbo\",\n  \"explanation\": \"The string 'orbit' is reversed character by character to produce 'tirbo'.\"\n}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 39,
+          "response_seconds": 8.59370185300213,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-03",
+          "family": "retention_strings",
+          "response": "{\n  \"answer\": \"talbot\",\n  \"explanation\": \"The string 'cobalt' is reversed character by character to produce 'talbot'.\"\n}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 40,
+          "response_seconds": 7.811098252997908,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-04",
+          "family": "retention_strings",
+          "response": "{\n  \"answer\": \"nareva\",\n  \"explanation\": \"The string 'raven' is reversed character by character to produce 'nareva'.\"\n}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 41,
+          "response_seconds": 8.397328426006425,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-01",
+          "family": "retention_lists",
+          "response": "{\"answer\":\"1,2,4,4\",\"explanation\":\"The input array [4, 1, 4, 2] is sorted numerically to [1, 2, 4, 4]. Since the problem requires removing duplicates while maintaining the sorted order, the two 4s remain adjacent. The final comma-separated output is 1,2,4,4.\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 85,
+          "response_seconds": 17.749955622995913,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-02",
+          "family": "retention_lists",
+          "response": "{\"answer\":\"-2,-2,0,5\",\"explanation\":\"The input list [-2, 5, 0, -2] is sorted numerically in ascending order to get [-2, -2, 0, 5]. Since the question asks to remove duplicates, the two occurrences of -2 are kept as a single value in the sorted sequence, resulting in the comma-separated string '-2,-2,0,5'.\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 95,
+          "response_seconds": 20.645354143001896,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-03",
+          "family": "retention_lists",
+          "response": "{\"answer\":\"3,3,7,9\",\"explanation\":\"The input array [9, 3, 7, 3] is sorted numerically to [3, 3, 7, 9]. Removing duplicates while maintaining the original order results in [3, 3, 7, 9].\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 71,
+          "response_seconds": 15.34530282200285,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-04",
+          "family": "retention_lists",
+          "response": "{\"answer\":\"-1,1,6,6\",\"explanation\":\"The input array [6, 6, 1, -1] is sorted numerically in ascending order to get [-1, 1, 6, 6]. Since the problem requires removing duplicates while maintaining the sorted order, the two 6s are kept as they appear in the sorted sequence, resulting in the final list [-1, 1, 6, 6].\"}\n",
+          "finish_reason": "stop",
+          "generation_tokens": 99,
+          "response_seconds": 20.77210863900109,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "ungraded",
+            "generation_complete": true
+          }
+        }
+      ],
+      "config": {
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen3.5-2B",
+        "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "threads": 4,
+        "seed": 17,
+        "max_tokens": 192,
+        "minimum_free_disk_gib": 4,
+        "rss_limit_gib": 6,
+        "swap_growth_limit_mib": 256,
+        "timeout_seconds": 600
+      },
+      "hardware": {
+        "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "python": "3.12.14",
+        "cpu_count": 9,
+        "memory_available_gib": 6.371025085449219,
+        "free_disk_gib": 21.983726501464844,
+        "swap_used_mib": 0.0,
+        "packages": {
+          "torch": "2.14.1+cpu",
+          "transformers": "5.19.0",
+          "peft": "0.21.2",
+          "psutil": "7.2.2",
+          "safetensors": "0.8.0",
+          "huggingface-hub": "2.2.0"
+        }
+      },
+      "input_hashes": {
+        "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+        "core1/supervisor.py": "ee88aa755834d492b712464e5fe6076497434e3f74f76fb8baa1aab61ce56b52",
+        "core1/readiness.py": "cdf388c6576f73a9079dd61589c1af6757c4b678c2be599d2ad71dee5c8deda3",
+        "core1/evaluation_data.py": "4bdc1dff24b7f700deeb458116e531fa078903a550c62997ef9209edcef15c69",
+        "core1/trajectory.py": "865e111e4061fe8de26494acb2f4fb95fe3df2c9a66752d425aea841fe1e95a3",
+        "core1/data.py": "2dc4c5b6ddebf66d0903d601bd9543ff56ced81351f3f516107a14c72a528b95",
+        "core1/worker.py": "e4b0a466fbe1e2168f83c4d9e61479911872cdf1ddd97fa4cb763294ce565fcb",
+        "core1/responses.py": "d73b7d0ceb5af48356bd73552edf5cbd921160fb332359ad1485e61ac6907d58",
+        "core1/supervision.py": "bc18eefb0904c84b194944d6ac9c4121b41e48d4983b9bc6903c56e4d3ae5a2c",
+        "core1/evaluation.py": "061d58c5e546b9624cc511ce99922ca97cc722b3ca428867b2e37407232f4b69",
+        "core1/continuation.py": "484da17935a4551f6ba6dcddc425b1f045514a36d99d7dc7907d50a9369edff0",
+        "core1/protocol_diagnostic.py": "1ca90a256a4c591fe81dafffd240366b7513dba6035c8b7cf788e4b519a68d01",
+        "core1/torch_training.py": "f5666bcff502dfedd03424ebfadbb44e85119885bed512a4bfdebd2080632040",
+        "core1/training.py": "fd1ca38759728decd1a748b282f9badaf20771d2bd87fb7f7342160f635499d5",
+        "core1/portable.py": "b1c51c6e254f0c53518cba34a304bcfb4ff53d8fa5fcb759ddeceef2b0ba1814",
+        "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+        "core1/seed_data.py": "af8d50b793744292448c22058294e3a97cb22b225b428ee6297eb80ac3fc1de6",
+        "core1/__main__.py": "71519f1ac28fd6147c3edb729608cf6b4b893a1021ef739d0e56133f71b3f438",
+        "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+        "core1/fixtures.py": "31b247c7f30263a5791549c75de048eb34fd9482fe424af36c5867c89d21677b",
+        "configs/portable-cpu.json": "0eedbd1388cf96127c648bbd9f2521e4f4c96f004539bd9aadb2dbd0eb505185",
+        "artifacts/portable-manifest.json": "595149156d679ef6cbe5cdf60ceaeb375c4ad204c3a2c3840eefa47a6aa3c347",
+        "data/evaluation/pilot.jsonl": "86a83207e7913ec8efd26366620c3c65f09e9ec51cfaa9a68bd1acb24bb34d32",
+        "configs/experiment-008.md": "9d987d66a5aee30b1106f4de60901399ac3ebcb0469ad1dc87a9b905b4b9c440",
+        "requirements.portable.lock.txt": "b9c2b60467a0f8146028a73360c7846279c042b4c5332c846b5e6d5dbc23efd8"
+      }
+    },
+    "answer_only": {
+      "run": "2026-10-11T19-37-50.413710+00-00-portable-retention-answer_only",
+      "summary": {
+        "status": "complete",
+        "correct": 2,
+        "total": 12,
+        "retention_readiness": {
+          "evaluable": false,
+          "correct": 2,
+          "total": 12,
+          "minimum_correct": 6,
+          "family_correct": {
+            "retention_arithmetic": 0,
+            "retention_lists": 0,
+            "retention_strings": 2
+          },
+          "reason": "Retention control is at or near the score floor"
+        },
+        "scope": "New PyTorch BF16 baseline; not comparable evidence of learning against historical MLX 4-bit results",
+        "responses_sha256": "b5b8cbe84b4f828d461358159cf51b3e89de8a265f75fae5f37885a924e96147"
+      },
+      "truncated": 0,
+      "format_failures": 0,
+      "peak_rss_gib": 4.108791351318359,
+      "worker_wall_seconds": 32.54903682099393,
+      "responses": [
+        {
+          "id": "eval-retention_arithmetic-01",
+          "family": "retention_arithmetic",
+          "response": "10\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4097447280000779,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-02",
+          "family": "retention_arithmetic",
+          "response": "-10\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.553247862997523,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-03",
+          "family": "retention_arithmetic",
+          "response": "10\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.476267217003624,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_arithmetic-04",
+          "family": "retention_arithmetic",
+          "response": "-3\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.4064096969959792,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-01",
+          "family": "retention_strings",
+          "response": "elpam\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.899188952993427,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-02",
+          "family": "retention_strings",
+          "response": "tirob\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.7939175369974691,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-03",
+          "family": "retention_strings",
+          "response": "ltalbo\n",
+          "finish_reason": "stop",
+          "generation_tokens": 6,
+          "response_seconds": 1.5976816580005107,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_strings-04",
+          "family": "retention_strings",
+          "response": "nevar\n",
+          "finish_reason": "stop",
+          "generation_tokens": 5,
+          "response_seconds": 1.3650140699974145,
+          "grade": {
+            "correct": true,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-01",
+          "family": "retention_lists",
+          "response": "1, 2, 4\n",
+          "finish_reason": "stop",
+          "generation_tokens": 10,
+          "response_seconds": 2.706753626000136,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-02",
+          "family": "retention_lists",
+          "response": "-2, -2, 0, 5\n",
+          "finish_reason": "stop",
+          "generation_tokens": 14,
+          "response_seconds": 3.3524565089974203,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-03",
+          "family": "retention_lists",
+          "response": "3, 3, 7, 9\n",
+          "finish_reason": "stop",
+          "generation_tokens": 13,
+          "response_seconds": 2.94738278099976,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        },
+        {
+          "id": "eval-retention_lists-04",
+          "family": "retention_lists",
+          "response": "-1, 1, 6, 6\n",
+          "finish_reason": "stop",
+          "generation_tokens": 14,
+          "response_seconds": 3.102478870001505,
+          "grade": {
+            "correct": false,
+            "format_valid": true,
+            "explanation_review": "not requested",
+            "generation_complete": true
+          }
+        }
+      ],
+      "config": {
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen3.5-2B",
+        "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "threads": 4,
+        "seed": 17,
+        "max_tokens": 192,
+        "minimum_free_disk_gib": 4,
+        "rss_limit_gib": 6,
+        "swap_growth_limit_mib": 256,
+        "timeout_seconds": 600
+      },
+      "hardware": {
+        "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "python": "3.12.14",
+        "cpu_count": 9,
+        "memory_available_gib": 6.4403839111328125,
+        "free_disk_gib": 21.983638763427734,
+        "swap_used_mib": 0.0,
+        "packages": {
+          "torch": "2.14.1+cpu",
+          "transformers": "5.19.0",
+          "peft": "0.21.2",
+          "psutil": "7.2.2",
+          "safetensors": "0.8.0",
+          "huggingface-hub": "2.2.0"
+        }
+      },
+      "input_hashes": {
+        "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+        "core1/supervisor.py": "ee88aa755834d492b712464e5fe6076497434e3f74f76fb8baa1aab61ce56b52",
+        "core1/readiness.py": "cdf388c6576f73a9079dd61589c1af6757c4b678c2be599d2ad71dee5c8deda3",
+        "core1/evaluation_data.py": "4bdc1dff24b7f700deeb458116e531fa078903a550c62997ef9209edcef15c69",
+        "core1/trajectory.py": "865e111e4061fe8de26494acb2f4fb95fe3df2c9a66752d425aea841fe1e95a3",
+        "core1/data.py": "2dc4c5b6ddebf66d0903d601bd9543ff56ced81351f3f516107a14c72a528b95",
+        "core1/worker.py": "e4b0a466fbe1e2168f83c4d9e61479911872cdf1ddd97fa4cb763294ce565fcb",
+        "core1/responses.py": "d73b7d0ceb5af48356bd73552edf5cbd921160fb332359ad1485e61ac6907d58",
+        "core1/supervision.py": "bc18eefb0904c84b194944d6ac9c4121b41e48d4983b9bc6903c56e4d3ae5a2c",
+        "core1/evaluation.py": "061d58c5e546b9624cc511ce99922ca97cc722b3ca428867b2e37407232f4b69",
+        "core1/continuation.py": "484da17935a4551f6ba6dcddc425b1f045514a36d99d7dc7907d50a9369edff0",
+        "core1/protocol_diagnostic.py": "1ca90a256a4c591fe81dafffd240366b7513dba6035c8b7cf788e4b519a68d01",
+        "core1/torch_training.py": "f5666bcff502dfedd03424ebfadbb44e85119885bed512a4bfdebd2080632040",
+        "core1/training.py": "fd1ca38759728decd1a748b282f9badaf20771d2bd87fb7f7342160f635499d5",
+        "core1/portable.py": "b1c51c6e254f0c53518cba34a304bcfb4ff53d8fa5fcb759ddeceef2b0ba1814",
+        "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+        "core1/seed_data.py": "af8d50b793744292448c22058294e3a97cb22b225b428ee6297eb80ac3fc1de6",
+        "core1/__main__.py": "71519f1ac28fd6147c3edb729608cf6b4b893a1021ef739d0e56133f71b3f438",
+        "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+        "core1/fixtures.py": "31b247c7f30263a5791549c75de048eb34fd9482fe424af36c5867c89d21677b",
+        "configs/portable-cpu.json": "0eedbd1388cf96127c648bbd9f2521e4f4c96f004539bd9aadb2dbd0eb505185",
+        "artifacts/portable-manifest.json": "595149156d679ef6cbe5cdf60ceaeb375c4ad204c3a2c3840eefa47a6aa3c347",
+        "data/evaluation/pilot.jsonl": "86a83207e7913ec8efd26366620c3c65f09e9ec51cfaa9a68bd1acb24bb34d32",
+        "configs/experiment-008.md": "9d987d66a5aee30b1106f4de60901399ac3ebcb0469ad1dc87a9b905b4b9c440",
+        "requirements.portable.lock.txt": "b9c2b60467a0f8146028a73360c7846279c042b4c5332c846b5e6d5dbc23efd8"
+      }
+    }
+  },
+  "training": {
+    "run": "2026-10-11T19-39-13.972257+00-00-portable-training",
+    "summary": {
+      "status": "complete",
+      "phases": [
+        {
+          "history": [
+            {
+              "id": "seed-execution-05",
+              "loss": 1.1409748792648315,
+              "tokens": 365
+            },
+            {
+              "id": "seed-execution-10",
+              "loss": 1.485539436340332,
+              "tokens": 349
+            }
+          ],
+          "cursor": 2,
+          "adapter_sha256": "8af60faa437f9f2933a757a7c7d5c1f914c4e4d0c0c0b4c77492faa868e96bb7",
+          "state_sha256": "c3d94705d6cc5d9d616c2b65d17a6cc5d80db3ec36850381105fb52b85418f07",
+          "restored_next_loss_verified": false,
+          "capability_evaluation": "not performed"
+        },
+        {
+          "history": [
+            {
+              "id": "seed-execution-01",
+              "loss": 1.1412144899368286,
+              "tokens": 361
+            },
+            {
+              "id": "seed-execution-06",
+              "loss": 1.5251802206039429,
+              "tokens": 345
+            }
+          ],
+          "cursor": 4,
+          "adapter_sha256": "bbb68d6ef8415aef6d8b4791ec047683eb8bd838e4d407ae5ee347bda215f96f",
+          "state_sha256": "9fb1fd5e5cae2882e4f4568b053c387d6ccf649df1aa095646ed5bc281e0ab03",
+          "restored_next_loss_verified": true,
+          "capability_evaluation": "not performed"
+        }
+      ],
+      "trained_ids": [
+        "seed-execution-05",
+        "seed-execution-10",
+        "seed-execution-01",
+        "seed-execution-06"
+      ],
+      "scope": "Training mechanics only; no capability claim"
+    },
+    "prepared_examples": 30,
+    "input_hashes": {
+      "core1/runtime.py": "c200034afa50e3fc2edae0c84a351b5669cdd26694a0fb40b33162c8ce387975",
+      "core1/supervisor.py": "ee88aa755834d492b712464e5fe6076497434e3f74f76fb8baa1aab61ce56b52",
+      "core1/readiness.py": "cdf388c6576f73a9079dd61589c1af6757c4b678c2be599d2ad71dee5c8deda3",
+      "core1/evaluation_data.py": "4bdc1dff24b7f700deeb458116e531fa078903a550c62997ef9209edcef15c69",
+      "core1/trajectory.py": "865e111e4061fe8de26494acb2f4fb95fe3df2c9a66752d425aea841fe1e95a3",
+      "core1/data.py": "2dc4c5b6ddebf66d0903d601bd9543ff56ced81351f3f516107a14c72a528b95",
+      "core1/portable_training.py": "94f53ccbfa682013f3827ba3111370f40c48103ebe32a8a9c8990a39aa618362",
+      "core1/worker.py": "e4b0a466fbe1e2168f83c4d9e61479911872cdf1ddd97fa4cb763294ce565fcb",
+      "core1/responses.py": "d73b7d0ceb5af48356bd73552edf5cbd921160fb332359ad1485e61ac6907d58",
+      "core1/supervision.py": "bc18eefb0904c84b194944d6ac9c4121b41e48d4983b9bc6903c56e4d3ae5a2c",
+      "core1/evaluation.py": "061d58c5e546b9624cc511ce99922ca97cc722b3ca428867b2e37407232f4b69",
+      "core1/continuation.py": "484da17935a4551f6ba6dcddc425b1f045514a36d99d7dc7907d50a9369edff0",
+      "core1/protocol_diagnostic.py": "1ca90a256a4c591fe81dafffd240366b7513dba6035c8b7cf788e4b519a68d01",
+      "core1/torch_training.py": "f5666bcff502dfedd03424ebfadbb44e85119885bed512a4bfdebd2080632040",
+      "core1/training.py": "fd1ca38759728decd1a748b282f9badaf20771d2bd87fb7f7342160f635499d5",
+      "core1/portable.py": "2009dc4669baaa090d58677c13e6e1195076025c7cbae29c7d556fed6a81365b",
+      "core1/prompts.py": "f3eed3d1330a45fde957621141b25cce0bc36d0acbf208d7d84e1bf23b9e59e9",
+      "core1/seed_data.py": "af8d50b793744292448c22058294e3a97cb22b225b428ee6297eb80ac3fc1de6",
+      "core1/__main__.py": "71519f1ac28fd6147c3edb729608cf6b4b893a1021ef739d0e56133f71b3f438",
+      "core1/__init__.py": "2df6e0ecfd574d2914d3281361b17c5eb33ccc28b31efd9d75f980f2aec27f04",
+      "core1/fixtures.py": "31b247c7f30263a5791549c75de048eb34fd9482fe424af36c5867c89d21677b",
+      "configs/portable-cpu.json": "0eedbd1388cf96127c648bbd9f2521e4f4c96f004539bd9aadb2dbd0eb505185",
+      "configs/experiment-009.md": "4807266c18d64f281835b1d5e403ffee421293bbb83523c5c3c5e1b4dffd6db0",
+      "requirements.portable.lock.txt": "b9c2b60467a0f8146028a73360c7846279c042b4c5332c846b5e6d5dbc23efd8",
+      "artifacts/portable-manifest.json": "595149156d679ef6cbe5cdf60ceaeb375c4ad204c3a2c3840eefa47a6aa3c347",
+      "data/seed/reviews.json": "2a60cb3fe3c8218df3a4853af73e234cb230782cd09a2f040da82206367f987f",
+      "data/seed/candidates.jsonl": "4e4d7cf180723c7ad8bcb372e31a7527e5f57580b5924b33651336bbe76aba34",
+      "runs/2026-10-11T19-39-13.972257+00-00-portable-training/examples.json": "d9197c233ae8e3ba33e154d5d2c7e8b260322a42295e0533f9f1c4851f767a7b"
+    },
+    "phases": {
+      "initial": {
+        "peak_rss_gib": 4.090656280517578,
+        "worker_wall_seconds": 17.52656891499646
+      },
+      "resume": {
+        "peak_rss_gib": 4.200897216796875,
+        "worker_wall_seconds": 18.525385526998434
+      }
+    },
+    "final_adapter_verification": {
+      "fresh_process": true,
+      "all_artifact_hashes_match": true,
+      "expected_next_loss": 1.4645320177078247,
+      "actual_next_loss": 1.4645320177078247,
+      "tolerance": 1e-05,
+      "passed": true,
+      "scope": "Adapter loading/loss restoration, not held-out capability evaluation"
+    }
+  },
+  "limitations": [
+    "No capability improvement established",
+    "Both retention controls fail the declared readiness threshold",
+    "CPU BF16 and historical MLX 4-bit are distinct baselines",
+    "CUDA/Windows/macOS PyTorch execution not verified",
+    "Historical reports unchanged",
+    "All original reviewed seed records and approvals unchanged"
+  ],
+  "tests": {
+    "executed": 50,
+    "passed": 49,
+    "skipped": 1,
+    "skip_reason": "Historical MLX numerical check; MLX unavailable on this host"
+  },
+  "commissioning_failure": {
+    "run": "2026-10-11T19-31-36.005298+00-00-portable-smoke-json",
+    "reason": "Loading metadata included Python sets; JSON serialization failed before generation",
+    "resolution": "Serialize loading metadata to JSON-safe lists, retained failed run, fresh smoke completed"
+  }
+}
