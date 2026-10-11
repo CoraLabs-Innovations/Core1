@@ -48,3 +48,9 @@ Read experiment 009 first. Do not rerun a partial plan or turn mechanics success
 Historical `core1.trajectory` and MLX commands remain available for reproducing prior experiments. Nothing rewrites their reports or silently substitutes another checkpoint.
 
 References: [PyTorch installation](https://pytorch.org/get-started/locally/), [Transformers Qwen3.5 text-only class](https://huggingface.co/docs/transformers/model_doc/qwen3_5), [PEFT LoRA](https://huggingface.co/docs/peft/package_reference/lora).
+
+## Thinking and inference-budget diagnostics
+
+`python -m core1.thinking_diagnostic` runs the fixed experiment-011 development comparison. Strict final-channel parsing is covered by dependency-free tests; raw token IDs remain in local evidence. It scored 7/12 without thinking at either cap, 0/12 with thinking at 192 tokens, and 9/12 at 768 tokens. The latter required about 63 times the generation time of the matched-cap direct-answer arm. Read `reports/thinking-budget-011.md` before treating this as a practical improvement.
+
+`python -m core1.thinking_retention` implements the separately declared experiment-012 retention control at a fixed 768-token thinking budget. It does not train a model or alter the previous retention reports. It must meet the existing readiness gate before this inference protocol can support a later preservation comparison; do not rerun or tune the retention bank to improve the score.

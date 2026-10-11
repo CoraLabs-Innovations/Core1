@@ -1,0 +1,530 @@
+{
+  "experiment": "011",
+  "run": "runs/2026-10-11T20-05-12.725646+00-00-thinking-011",
+  "created_at": "2026-10-11T20:05:12.726022+00:00",
+  "finished_at": "2026-10-11T20:39:54.224185+00:00",
+  "summary_sha256": "51b95862c214db3138d6b082d3dcbcfadafab17f05ad324130c18495aac4d7a1",
+  "scope": "Development inference protocol only; no learned gain or retention claim",
+  "arms": {
+    "plain-192": {
+      "correct": 7,
+      "total": 12,
+      "truncated": 0,
+      "channel_failures": 0,
+      "families": {
+        "bayes": 1,
+        "complement": 2,
+        "conditional": 0,
+        "subset": 2,
+        "union": 1,
+        "utility": 1
+      },
+      "format_failures": 0,
+      "tokens": 60,
+      "generation_seconds": 20.361575196024205,
+      "median_response_seconds": 1.6335352675014292,
+      "peak_rss_gib": 4.080150604248047,
+      "max_swap_growth_mib": 0.0,
+      "cases": [
+        {
+          "id": "dev-subset-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 1.4476598219989683,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-subset-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.2502314369994565,
+          "response": "consistent\n"
+        },
+        {
+          "id": "dev-union-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 1.5169556079999893,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-union-2",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 2.1211295320026693,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-conditional-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.8459426710032858,
+          "response": "1/2\n"
+        },
+        {
+          "id": "dev-conditional-2",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.6277586770011112,
+          "response": "2/5\n"
+        },
+        {
+          "id": "dev-complement-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.6393118580017472,
+          "response": "consistent\n"
+        },
+        {
+          "id": "dev-complement-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 1.4930485360018793,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-utility-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.4443351860027178,
+          "response": "A\n"
+        },
+        {
+          "id": "dev-utility-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 2.1879620910040103,
+          "response": "A\n"
+        },
+        {
+          "id": "dev-bayes-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.7571886380028445,
+          "response": "1/4\n"
+        },
+        {
+          "id": "dev-bayes-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 2.0300511400055257,
+          "response": "1/2\n"
+        }
+      ]
+    },
+    "thinking-192": {
+      "correct": 0,
+      "total": 12,
+      "truncated": 12,
+      "channel_failures": 12,
+      "families": {
+        "bayes": 0,
+        "complement": 0,
+        "conditional": 0,
+        "subset": 0,
+        "union": 0,
+        "utility": 0
+      },
+      "format_failures": 12,
+      "tokens": 2304,
+      "generation_seconds": 494.8234397010019,
+      "median_response_seconds": 41.094363450003584,
+      "peak_rss_gib": 4.315319061279297,
+      "max_swap_growth_mib": 0.0,
+      "cases": [
+        {
+          "id": "dev-subset-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.117725863005035,
+          "response": ""
+        },
+        {
+          "id": "dev-subset-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.152778545998444,
+          "response": ""
+        },
+        {
+          "id": "dev-union-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 40.34460964599566,
+          "response": ""
+        },
+        {
+          "id": "dev-union-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 42.690553704997,
+          "response": ""
+        },
+        {
+          "id": "dev-conditional-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.545432773003995,
+          "response": ""
+        },
+        {
+          "id": "dev-conditional-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.071001037002134,
+          "response": ""
+        },
+        {
+          "id": "dev-complement-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.522890574000485,
+          "response": ""
+        },
+        {
+          "id": "dev-complement-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 40.80446836199553,
+          "response": ""
+        },
+        {
+          "id": "dev-utility-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 41.96932731400011,
+          "response": ""
+        },
+        {
+          "id": "dev-utility-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 40.91384117000416,
+          "response": ""
+        },
+        {
+          "id": "dev-bayes-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 40.99436471000081,
+          "response": ""
+        },
+        {
+          "id": "dev-bayes-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 192,
+          "seconds": 40.69644600099855,
+          "response": ""
+        }
+      ]
+    },
+    "plain-768": {
+      "correct": 7,
+      "total": 12,
+      "truncated": 0,
+      "channel_failures": 0,
+      "families": {
+        "bayes": 1,
+        "complement": 2,
+        "conditional": 0,
+        "subset": 2,
+        "union": 1,
+        "utility": 1
+      },
+      "format_failures": 0,
+      "tokens": 60,
+      "generation_seconds": 22.216707880987087,
+      "median_response_seconds": 1.6812802089989418,
+      "peak_rss_gib": 4.078571319580078,
+      "max_swap_growth_mib": 0.0,
+      "cases": [
+        {
+          "id": "dev-subset-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 3.158145422996313,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-subset-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.4585232070021448,
+          "response": "consistent\n"
+        },
+        {
+          "id": "dev-union-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 1.5163209059974179,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-union-2",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 2.0738046299957205,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-conditional-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.670345834994805,
+          "response": "1/2\n"
+        },
+        {
+          "id": "dev-conditional-2",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.6922145830030786,
+          "response": "2/5\n"
+        },
+        {
+          "id": "dev-complement-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 2.206524189998163,
+          "response": "consistent\n"
+        },
+        {
+          "id": "dev-complement-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 5,
+          "seconds": 1.6625041160004912,
+          "response": "inconsistent\n"
+        },
+        {
+          "id": "dev-utility-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.4866540840012021,
+          "response": "A\n"
+        },
+        {
+          "id": "dev-utility-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 4,
+          "seconds": 1.6546142480001436,
+          "response": "A\n"
+        },
+        {
+          "id": "dev-bayes-1",
+          "correct": false,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.8720720729979803,
+          "response": "1/4\n"
+        },
+        {
+          "id": "dev-bayes-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 6,
+          "seconds": 1.7649845859996276,
+          "response": "1/2\n"
+        }
+      ]
+    },
+    "thinking-768": {
+      "correct": 9,
+      "total": 12,
+      "truncated": 3,
+      "channel_failures": 3,
+      "families": {
+        "bayes": 0,
+        "complement": 2,
+        "conditional": 2,
+        "subset": 2,
+        "union": 1,
+        "utility": 2
+      },
+      "format_failures": 3,
+      "tokens": 6434,
+      "generation_seconds": 1397.10519758999,
+      "median_response_seconds": 112.60259969099934,
+      "peak_rss_gib": 4.866672515869141,
+      "max_swap_growth_mib": 0.0,
+      "cases": [
+        {
+          "id": "dev-subset-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 514,
+          "seconds": 112.04645234200143,
+          "response": "\n\ninconsistent\n"
+        },
+        {
+          "id": "dev-subset-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 549,
+          "seconds": 117.39869384399935,
+          "response": "\n\nconsistent\n"
+        },
+        {
+          "id": "dev-union-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 768,
+          "seconds": 170.85037682000257,
+          "response": ""
+        },
+        {
+          "id": "dev-union-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 527,
+          "seconds": 113.15874703999725,
+          "response": "\n\nconsistent\n"
+        },
+        {
+          "id": "dev-conditional-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 439,
+          "seconds": 95.99069005699857,
+          "response": "\n\n2/5\n"
+        },
+        {
+          "id": "dev-conditional-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 494,
+          "seconds": 107.41950819799968,
+          "response": "\n\n1/2\n"
+        },
+        {
+          "id": "dev-complement-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 324,
+          "seconds": 69.98667358699458,
+          "response": "\n\nconsistent\n"
+        },
+        {
+          "id": "dev-complement-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 315,
+          "seconds": 65.518750989002,
+          "response": "\n\ninconsistent\n"
+        },
+        {
+          "id": "dev-utility-1",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 390,
+          "seconds": 83.55640751600004,
+          "response": "\n\nB\n"
+        },
+        {
+          "id": "dev-utility-2",
+          "correct": true,
+          "finish_reason": "stop",
+          "tokens": 578,
+          "seconds": 124.12944403599977,
+          "response": "\n\nA\n"
+        },
+        {
+          "id": "dev-bayes-1",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 768,
+          "seconds": 165.75923708699702,
+          "response": ""
+        },
+        {
+          "id": "dev-bayes-2",
+          "correct": false,
+          "finish_reason": "length",
+          "tokens": 768,
+          "seconds": 171.29021607399773,
+          "response": ""
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "plain-192 -> thinking-192": {
+      "wins": [],
+      "losses": [
+        "dev-subset-1",
+        "dev-subset-2",
+        "dev-union-1",
+        "dev-complement-1",
+        "dev-complement-2",
+        "dev-utility-2",
+        "dev-bayes-2"
+      ],
+      "ties": 5
+    },
+    "plain-768 -> thinking-768": {
+      "wins": [
+        "dev-union-2",
+        "dev-conditional-1",
+        "dev-conditional-2",
+        "dev-utility-1"
+      ],
+      "losses": [
+        "dev-union-1",
+        "dev-bayes-2"
+      ],
+      "ties": 6
+    },
+    "plain-192 -> plain-768": {
+      "wins": [],
+      "losses": [],
+      "ties": 12
+    },
+    "thinking-192 -> thinking-768": {
+      "wins": [
+        "dev-subset-1",
+        "dev-subset-2",
+        "dev-union-2",
+        "dev-conditional-1",
+        "dev-conditional-2",
+        "dev-complement-1",
+        "dev-complement-2",
+        "dev-utility-1",
+        "dev-utility-2"
+      ],
+      "losses": [],
+      "ties": 3
+    }
+  }
+}

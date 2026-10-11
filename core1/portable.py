@@ -119,7 +119,7 @@ def worker(run_dir):
         for case in metadata["cases"]:
             torch.manual_seed(cfg["seed"])
             text = tokenizer.apply_chat_template([{"role":"system", "content":prompt}, {"role":"user", "content":case["prompt"]}],
-                      tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                      tokenize=False, add_generation_prompt=True, enable_thinking=cfg.get("enable_thinking", False))
             inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(cfg["device"])
             started = time.monotonic()
             with torch.inference_mode():
@@ -128,9 +128,16 @@ def worker(run_dir):
             ids = sequence[0, inputs["input_ids"].shape[1]:].tolist()
             response = tokenizer.decode(ids, skip_special_tokens=True)
             reason = completion_reason(ids, eos_ids)
+            extra = {}
+            grade = grade_generation(response, case, reason, metadata["response_format"])
+            if cfg.get("thinking_diagnostic"):
+                from .thinking import score_tokens
+                raw = response
+                response, grade, parsing = score_tokens(ids, tokenizer, case, reason, cfg["enable_thinking"])
+                extra = {"raw_response":raw, "token_ids":ids, "channel":parsing}
             row = {"id":case["id"], "family":case["family"], "response":response, "finish_reason":reason,
                    "generation_tokens":len(ids), "response_seconds":time.monotonic()-started,
-                   "grade":grade_generation(response, case, reason, metadata["response_format"])}
+                   "grade":grade, **extra}
             output.write(json.dumps(row)+"\n"); output.flush()
             print(f"{case['id']}: {row['grade']['correct']} ({row['response_seconds']:.2f}s)", flush=True)
 
