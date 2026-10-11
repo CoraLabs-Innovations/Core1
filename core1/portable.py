@@ -122,19 +122,31 @@ def worker(run_dir):
                       tokenize=False, add_generation_prompt=True, enable_thinking=cfg.get("enable_thinking", False))
             inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(cfg["device"])
             started = time.monotonic()
+            control = None
             with torch.inference_mode():
-                sequence = model.generate(**inputs, max_new_tokens=cfg["max_tokens"], **generation_kwargs(cfg, inputs["input_ids"].shape[1]),
-                          use_cache=True, pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id)
-            ids = sequence[0, inputs["input_ids"].shape[1]:].tolist()
+                if cfg.get("answer_reserve") is not None:
+                    if not cfg.get("enable_thinking") or cfg.get("sampling"):
+                        raise ValueError("Reserved-answer controller currently supports greedy thinking only")
+                    from .budget_control import generate_controlled
+                    closing = tokenizer.encode("</think>", add_special_tokens=False)
+                    if len(closing) != 1:
+                        raise ValueError("Controller requires a single-token thinking boundary")
+                    ids, control = generate_controlled(model, inputs, total=cfg["max_tokens"],
+                        final_reserve=cfg["answer_reserve"], closing_id=closing[0], eos_ids=eos_ids,
+                        pad_token_id=tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id)
+                else:
+                    sequence = model.generate(**inputs, max_new_tokens=cfg["max_tokens"], **generation_kwargs(cfg, inputs["input_ids"].shape[1]),
+                              use_cache=True, pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id)
+                    ids = sequence[0, inputs["input_ids"].shape[1]:].tolist()
             response = tokenizer.decode(ids, skip_special_tokens=True)
             reason = completion_reason(ids, eos_ids)
-            extra = {}
+            extra = {"budget_control":control} if control is not None else {}
             grade = grade_generation(response, case, reason, metadata["response_format"])
             if cfg.get("thinking_diagnostic"):
                 from .thinking import score_tokens
                 raw = response
                 response, grade, parsing = score_tokens(ids, tokenizer, case, reason, cfg["enable_thinking"])
-                extra = {"raw_response":raw, "token_ids":ids, "channel":parsing}
+                extra.update({"raw_response":raw, "token_ids":ids, "channel":parsing})
             row = {"id":case["id"], "family":case["family"], "response":response, "finish_reason":reason,
                    "generation_tokens":len(ids), "response_seconds":time.monotonic()-started,
                    "grade":grade, **extra}

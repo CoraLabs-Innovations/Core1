@@ -37,3 +37,7 @@ No new paid compute, hosted service, public release, merge, model selection, fin
 ## Literature-informed update, October 11
 
 The requested primary-source review is now in `docs/literature-review-2026-10-11.md`. It changes the immediate priority: first distinguish total-output truncation from an explicit reasoning-to-answer transition. Test a reserved-answer controller on development data, preserving a fixed total token allowance and reporting all additional compute. This does not relax the failed retention gate or authorize retuning that bank. Model-appropriate sampled thinking and concise verified supervision follow as separate declared comparisons.
+
+## Controlled completion result
+
+Experiment013 is now complete:11/12 development answers correct and12/12 complete, versus9/12 correct and complete in the historical768-token thinking control. Two paired wins, no losses; no training. The fixed total response cap includes controller-injected delimiters, while the second-call prefill is recorded separately. The remaining error is a completed wrong answer. Preserve this as development evidence and validate independently before any learning or preservation claim; do not retune the failed retention bank. Full evidence: `reports/controlled-completion-013.md`.

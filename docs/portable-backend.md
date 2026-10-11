@@ -56,3 +56,9 @@ References: [PyTorch installation](https://pytorch.org/get-started/locally/), [T
 `python -m core1.thinking_retention` implements the separately declared experiment-012 retention control at a fixed 768-token thinking budget. It does not train a model or alter the previous retention reports. It must meet the existing readiness gate before this inference protocol can support a later preservation comparison; do not rerun or tune the retention bank to improve the score.
 
 Experiment 012 completed at 6/12: arithmetic 2/4, lists 4/4, strings 0/4. All six failures exhausted the reasoning budget before a final answer. The family-coverage readiness gate failed. See `reports/thinking-retention-012.md` and `docs/research-next-steps.md`; no expanded capability-training or preservation claim follows.
+
+## Reserved-answer controller
+
+Experiment013 implements a two-stage greedy controller (`core1.budget_control`) with703 thinking-stage tokens, one possible injected closing delimiter and64 reserved final-answer tokens inside a768-token total response cap. It completed all twelve development cases and scored11/12 versus9/12 in the historical thinking control, with two wins and no losses. The second generation call re-prefills its prefix; its cost is recorded. This is an inference-policy result, not learning or a validated preservation baseline. See `reports/controlled-completion-013.md`.
+
+The exact reproduction uses `python -m core1.controlled_diagnostic` with the historical experiment011 run included in the saved research bundle. A source-only Git checkout does not include raw historical runs. Do not silently substitute another control; prepare a new declared comparison if the historical artifact is unavailable.
