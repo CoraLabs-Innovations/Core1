@@ -76,6 +76,7 @@ class PortableNumericalTests(unittest.TestCase):
             with torch.no_grad(): actual=restored(input_ids=x).logits
             torch.testing.assert_close(actual,expected,rtol=0,atol=0)
 # Tests to append once the active model smoke finishes.
+@unittest.skipUnless(importlib.util.find_spec('psutil'), 'Portable supervisor dependency not installed')
 class PortableSupervisorTests(unittest.TestCase):
     def test_timeout_stops_worker_and_records_resource_evidence(self):
         from core1.portable import monitor
