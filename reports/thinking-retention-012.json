@@ -1,0 +1,126 @@
+{
+  "experiment": "012",
+  "status": "complete",
+  "run": "runs/2026-10-11T20-43-40.267010+00-00-thinking-retention-012",
+  "created_at": "2026-10-11T20:43:40.267366+00:00",
+  "finished_at": "2026-10-11T21:09:36.864631+00:00",
+  "summary_sha256": "33a841893a59918e692d427aaf33b11e3566c07d839320647f61ee9124a7d4b6",
+  "readiness": {
+    "evaluable": false,
+    "correct": 6,
+    "total": 12,
+    "minimum_correct": 6,
+    "family_correct": {
+      "retention_arithmetic": 2,
+      "retention_lists": 4,
+      "retention_strings": 0
+    },
+    "reason": "Retention control is at or near the score floor"
+  },
+  "truncated": 6,
+  "format_failures": 6,
+  "channel_failures": 6,
+  "generated_tokens": 6678,
+  "generation_seconds": 1439.0309494500034,
+  "peak_rss_gib": 4.810089111328125,
+  "max_swap_growth_mib": 0.0,
+  "minimum_free_disk_gib": 21.977890014648438,
+  "cases": [
+    {
+      "id": "eval-retention_arithmetic-01",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 168.2323086039978,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_arithmetic-02",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 456,
+      "seconds": 99.16648543500196,
+      "response": "\n\n10\n"
+    },
+    {
+      "id": "eval-retention_arithmetic-03",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 303,
+      "seconds": 64.58327247200214,
+      "response": "\n\n28\n"
+    },
+    {
+      "id": "eval-retention_arithmetic-04",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 164.0632085180041,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_strings-01",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 163.30561720100377,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_strings-02",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 167.6508885689982,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_strings-03",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 161.188965086003,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_strings-04",
+      "correct": false,
+      "finish_reason": "length",
+      "tokens": 768,
+      "seconds": 163.36647319099575,
+      "response": ""
+    },
+    {
+      "id": "eval-retention_lists-01",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 295,
+      "seconds": 62.75559360400075,
+      "response": "\n\n1,2,4\n"
+    },
+    {
+      "id": "eval-retention_lists-02",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 370,
+      "seconds": 82.98398590299621,
+      "response": "\n\n-2,0,5\n"
+    },
+    {
+      "id": "eval-retention_lists-03",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 357,
+      "seconds": 79.07789305799815,
+      "response": "\n\n3,7,9\n"
+    },
+    {
+      "id": "eval-retention_lists-04",
+      "correct": true,
+      "finish_reason": "stop",
+      "tokens": 289,
+      "seconds": 62.656257809001545,
+      "response": "\n\n-1,1,6\n"
+    }
+  ]
+}
