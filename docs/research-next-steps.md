@@ -41,3 +41,9 @@ The requested primary-source review is now in `docs/literature-review-2026-10-11
 ## Controlled completion result
 
 Experiment013 is now complete:11/12 development answers correct and12/12 complete, versus9/12 correct and complete in the historical768-token thinking control. Two paired wins, no losses; no training. The fixed total response cap includes controller-injected delimiters, while the second-call prefill is recorded separately. The remaining error is a completed wrong answer. Preserve this as development evidence and validate independently before any learning or preservation claim; do not retune the failed retention bank. Full evidence: `reports/controlled-completion-013.md`.
+
+## Fresh synthetic validation (014)
+
+The unchanged controller scored5/12 correct and completed8/12 on twelve fresh probability scenarios; ordinary greedy thinking exhausted768tokens on all12. Five paired wins, no losses, but absolute reliability remains poor. All12 controller cases required forced closure; four still truncated afterward, and three completed answers were wrong or malformed. This is narrow synthetic near-transfer, authored and programmatically checked by the same assistant, not independent human review. The runtime interruption and unchanged recovery are fully documented in `reports/synthetic-transfer-014.md`.
+
+The favorable relative pilot criterion passed, but a weak, systematically truncating baseline limits the conclusion. Before larger training, compare a separately declared model-appropriate sampled-thinking policy and direct-answer baseline; distinguish protocol choice from learning and keep this observed validation bank out of final-test claims. Do not tune final-answer reserves until this bank passes. Any future training comparison needs a credible common inference policy and independently frozen preservation evaluation. No increased compute budget or new human approvals are implied.
