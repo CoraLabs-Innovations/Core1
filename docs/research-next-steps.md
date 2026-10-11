@@ -33,3 +33,7 @@ The small development set benefits from a 768-token thinking protocol (9/12 vers
 - No improvement: keep the negative result and change one declared factor in a new experiment, rather than repeating the same held-out test until it passes
 
 No new paid compute, hosted service, public release, merge, model selection, final benchmark execution or expanded training is established by this plan. Current evidence remains in the private draft PR and research bundle for review.
+
+## Literature-informed update, October 11
+
+The requested primary-source review is now in `docs/literature-review-2026-10-11.md`. It changes the immediate priority: first distinguish total-output truncation from an explicit reasoning-to-answer transition. Test a reserved-answer controller on development data, preserving a fixed total token allowance and reporting all additional compute. This does not relax the failed retention gate or authorize retuning that bank. Model-appropriate sampled thinking and concise verified supervision follow as separate declared comparisons.
