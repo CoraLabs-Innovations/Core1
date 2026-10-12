@@ -19,7 +19,13 @@ class GeneratedPresencePenalty:
 def generation_kwargs(config, prompt_length):
     if not config.get('sampling', False):
         return {'do_sample': False}
+    profile = config.get('sampling_profile', 'nonthinking_text')
+    if profile not in ('nonthinking_text', 'thinking_text'):
+        raise ValueError('Unknown sampling profile')
+    if profile == 'thinking_text' and not config.get('enable_thinking'):
+        raise ValueError('Thinking sampling requires thinking mode')
+    top_p, penalty = (0.95, 1.5) if profile == 'thinking_text' else (1.0, 2.0)
     from transformers import LogitsProcessorList
-    return {'do_sample': True, 'temperature': 1.0, 'top_p': 1.0, 'top_k': 20,
+    return {'do_sample': True, 'temperature': 1.0, 'top_p': top_p, 'top_k': 20,
             'min_p': 0.0, 'repetition_penalty': 1.0,
-            'logits_processor': LogitsProcessorList([GeneratedPresencePenalty(prompt_length, 2.0)])}
+            'logits_processor': LogitsProcessorList([GeneratedPresencePenalty(prompt_length, penalty)])}
