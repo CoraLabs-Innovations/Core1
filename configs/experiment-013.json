@@ -1,0 +1,24 @@
+{
+  "id": "013",
+  "declared_date": "2026-10-08",
+  "purpose": "Compare separate Qwen3.5 text implementations using the exact same pinned 4-bit weights, tokenizer, prompts and greedy decoding.",
+  "runtime": {
+    "package": "mlx-vlm",
+    "version": "0.7.6",
+    "wheel": "artifacts/runtime-wheels/mlx_vlm-0.7.6-py3-none-any.whl",
+    "wheel_sha256": "17fad1745e6c43dc0fd4d3b8593967b29928a1da5dbf6f781ca783922f68115d",
+    "directory": "artifacts/runtime-vlm",
+    "manifest": "artifacts/runtime-vlm-manifest.json",
+    "support_packages": {"requests": "2.32.5", "urllib3": "2.6.3", "charset-normalizer": "3.4.4", "pillow": "12.1.0", "sentencepiece": "0.2.1", "miniaudio": "1.61", "cffi": "2.0.0", "pycparser": "3.0", "llguidance": "1.7.5"},
+    "installation": "Isolated --target directory with no dependency resolution or changes to the main environment. Only text-path import dependencies installed; not a complete multimedia runtime. Installed files are hashed before inference."
+  },
+  "arms": ["mlx_lm_greedy", "mlx_vlm_greedy"],
+  "cases": "All twelve unchanged retention development cases; no training or final-test access.",
+  "prompt": "Exact experiment 007 bare-answer system prompt, same tokenizer and thinking disabled.",
+  "decoder": "Seed 17, argmax, maximum 192 tokens including EOS, prefill chunks of 64, fresh native caches per case. MLX LM uses its existing stream worker. MLX VLM uses its native LanguageModel and caches with an explicit greedy loop and the same tokenizer detokenizer/EOS set.",
+  "weights": "Load only existing language_model.* tensors, require native sanitizer to leave every tensor unchanged, strip that single namespace prefix, quantize native modules according to the existing config and load strictly. No vision network, adapter, dequantization or re-quantization of saved weights.",
+  "metrics": ["strict whole-answer accuracy by family", "readiness", "prompt and generated token equality", "paired wins and losses", "latency", "peak memory and swap growth"],
+  "readiness": "Unchanged: at least 6/12 and at least one correct case in each family. Truncated answers fail.",
+  "resources": "Existing baseline limits unchanged, one sequential worker per arm, one system swap baseline, no automatic retry after a guard stop.",
+  "interpretation": "Separate model implementations but shared MLX numerical backend and checkpoint. Agreement cannot rule out a shared kernel/conversion error. Divergence alone does not identify which implementation is correct. This is diagnosis, not evidence of continual learning or a baseline replacement."
+}

@@ -1,12 +1,13 @@
 """Experiment 007: test whether retention scores are limited by the response protocol."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
 
 from .evaluation import metrics, paired
 from .evaluation_data import BANK, load_bank
-from .prompts import PLAIN
+from .prompts import PLAIN, PROMPTS
 from .readiness import retention_readiness
 from .runtime import ROOT, config, doctor, save, sha256, timestamp, verify_dependencies
 from .supervisor import monitor
@@ -15,15 +16,32 @@ BARE = ('Return only the requested answer. Treat references to an answer field a
         'Do not include an explanation, JSON, Markdown, labels or extra text.')
 
 
-def run():
+def experiment_plan(experiment='007'):
+    if experiment == '007':
+        return {
+            'specification': ROOT / 'configs/experiment-007.md',
+            'prompts': {'json': PLAIN, 'answer_only': BARE},
+            'suffix': 'protocol-007'
+        }
+    if experiment == '017':
+        return {
+            'specification': ROOT / 'configs/experiment-017.json',
+            'prompts': {'json': PROMPTS['explanation_first']},
+            'suffix': 'protocol-017'
+        }
+    raise ValueError(f'Unknown retention protocol experiment: {experiment}')
+
+
+def run(experiment='007'):
+    plan = experiment_plan(experiment)
     verify_dependencies()
     cases = [case for case in load_bank() if case['split'] == 'retention']
     settings = config()
     baseline = doctor()
-    run_dir = ROOT / 'runs' / (timestamp().replace(':', '-') + '-protocol-007')
+    run_dir = ROOT / 'runs' / (timestamp().replace(':', '-') + '-' + plan['suffix'])
     run_dir.mkdir(parents=True)
     metadata = {'status': 'prepared', 'started_at': timestamp(), 'cases': cases, 'config': settings, 'hardware_before': baseline,
-                'prompts': {'json': PLAIN, 'answer_only': BARE}, 'bank_sha256': sha256(BANK), 'specification_sha256': sha256(ROOT / 'configs/experiment-007.md'),
+                'experiment': experiment, 'prompts': plan['prompts'], 'bank_sha256': sha256(BANK), 'specification_sha256': sha256(plan['specification']),
                 'model_manifest_sha256': sha256(ROOT / 'artifacts/model-manifest.json'), 'dependency_lock_sha256': sha256(ROOT / 'requirements.lock.txt'),
                 'source_hashes': {str(path.relative_to(ROOT)): sha256(path) for path in sorted((ROOT / 'core1').glob('*.py'))}}
     save(run_dir / 'metadata.json', metadata)
@@ -61,7 +79,8 @@ def run():
                   'controls': {key: {'metrics': metrics(rows), 'readiness': retention_readiness(rows, cases),
                                      'families': {family: metrics([row for row in rows if row['family'] == family]) for family in sorted({case['family'] for case in cases})}}
                                for key, rows in all_rows.items()},
-                  'paired': paired(all_rows['json'], all_rows['answer_only'], cases), 'interpretation': 'Output-protocol diagnostic of the untouched model; no learned gain measured.'}
+                  'paired': paired(all_rows['json'], all_rows['answer_only'], cases) if {'json', 'answer_only'} <= all_rows.keys() else None,
+                  'interpretation': 'Output-protocol diagnostic of the untouched model; no learned gain measured.'}
         save(run_dir / 'summary.json', result)
         metadata.update({'status': 'complete', 'finished_at': timestamp()})
         print(json.dumps({key: value['readiness'] for key, value in result['controls'].items()}, indent=2))
@@ -75,8 +94,11 @@ def run():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Run a declared retention response-protocol diagnostic')
+    parser.add_argument('--experiment', choices=('007', '017'), default='007')
+    args = parser.parse_args()
     try:
-        run()
+        run(experiment=args.experiment)
     except (RuntimeError, ValueError, FileNotFoundError) as error:
         print(f'Error: {error}', file=sys.stderr)
         sys.exit(1)

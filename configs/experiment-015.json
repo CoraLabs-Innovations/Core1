@@ -1,0 +1,21 @@
+{
+  "id": "015",
+  "declared_date": "2026-10-08",
+  "purpose": "Audit prompt/output token round-trips and compare CPU versus Metal inference on both existing pinned 4-bit checkpoints, without downloading or changing weights.",
+  "reference_run": "runs/2026-10-08T16-10-56.974442+00-00-checkpoint-014",
+  "reference_report": "reports/checkpoint-014.json",
+  "models": ["qwen3_1_7b", "qwen3_5_2b"],
+  "arms": [
+    {"name": "qwen3_1_7b_metal", "model": "qwen3_1_7b", "device": "gpu", "reference_arm": "candidate_greedy"},
+    {"name": "qwen3_1_7b_cpu", "model": "qwen3_1_7b", "device": "cpu", "reference_arm": "candidate_greedy"},
+    {"name": "qwen3_5_2b_metal", "model": "qwen3_5_2b", "device": "gpu", "reference_arm": "original_greedy"},
+    {"name": "qwen3_5_2b_cpu", "model": "qwen3_5_2b", "device": "cpu", "reference_arm": "original_greedy"}
+  ],
+  "audit": "For all 72 responses from experiment 014, reconstruct messages from the unchanged retention bank, compare native-template direct tokenization, wrapper encode and raw tokenizers.Tokenizer encode against saved prompt IDs, and require raw decoding to reconstruct the full prompt. Decode generated IDs independently after removing only the terminal declared EOS; require exact response equality and reproduce saved grading. Abort model inference if any audit check fails. This checks consistency with local tokenizer artifacts, not the upstream vocabulary-to-weight mapping.",
+  "fixed": "Same saved prompt IDs per model on both devices, same weights, seed 17, greedy decoding, thinking disabled, maximum 192 tokens including EOS, prefill 64, fresh native caches. Set the default device before loading weights and supply an explicit stream on that device to stream_generate. No speculative decoding, adapter or training.",
+  "numerical_measurements": "Persist the entire first generated token log-probability vector per case as float32 without changing generation. Compare max absolute difference, RMS difference, first-token argmax and top-ten set overlap. Flag max absolute difference over 0.5 or different argmax for investigation; the flag is diagnostic, not a correctness gate. Record non-finite values rather than silently filtering them.",
+  "metrics": ["audit pass/fail by check and case", "first-token numerical differences", "full generated-token equality", "strict readiness per device", "same-device reproduction of experiment 014", "latency, RSS, MLX allocation and swap"],
+  "readiness": "Unchanged: at least 6/12 and at least one success per family; truncated outputs fail. No retrospective format relaxation.",
+  "resources": "One worker at a time, original 3 GiB MLX allocation limit, 4 GiB RSS limit, 4 GiB disk minimum, 256 MiB sustained swap-growth limit for 5 seconds, 600-second worker timeout. Same global swap baseline throughout; no automatic retry after a guard stop; preserve partial evidence. MLX device allocation accounting may differ between CPU and Metal; report RSS separately.",
+  "interpretation": "Different MLX execution backends, not independent frameworks. Agreement does not rule out common model code, conversion or tokenizer defects. Divergence alone does not prove which backend is correct. No accepted-model replacement or continual-learning claim."
+}

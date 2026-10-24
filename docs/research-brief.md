@@ -1,12 +1,26 @@
 # Cora Labs Project Brief
 
-**Project brief · Version 0.1 · October 6, 2026**
+**Project brief · Version 0.3 · October 23, 2026**
 
-Cora Labs is an independent AI research and engineering initiative focused on efficient reasoning and reliable execution. Its first model, Core 1, will investigate whether carefully verified training examples can improve a small open-weight language model within the limits of a consumer computer.
+Cora Labs is an independent AI research and engineering initiative focused on efficient reasoning and reliable execution. Its first model, Core 1, now has a primary research direction: **continual learning without forgetting**. It will investigate whether a small open-weight language model can learn new skills through successive training updates while retaining previously demonstrated abilities within the limits of a consumer computer.
 
 The initial development environment is the founder's M2 MacBook Air with 8 GB of unified memory. Core 1 will begin as an adapted, quantized model, not a foundation model trained from scratch. The project will prioritize reproducible improvements, honest resource accounting and independently checked outcomes.
 
-The long-term stretch target is a score of 70 on the Conceptual Reasoning Index, alongside practical execution capability and low response latency. That target is not a forecast or a release commitment. The first commitment is to establish a baseline and test whether the proposed training method produces improvements on unfamiliar problems.
+The immediate commitment is to demonstrate learning of one bounded task on unseen examples before testing forgetting. Reasoning, practical execution, continual learning and low response latency remain longer-term goals. CRI 70 is deferred, not an active experiment target or release commitment.
+
+## Current single-task milestone
+
+The October 23 review identified an extended diagnostic loop without a positive learning demonstration. Experiment 018 supersedes the prior immediate work queue, not its historical results. The only active question is whether the existing tiny model can improve at exact probabilities from integer counts and weights.
+
+Use the ten unchanged probability records already accepted by the founder. No automatically approved or newly authored training records are added. Freeze forty new development cases before baseline evaluation, excluding training answer fractions and prompts. These cases share calculation rules with training, intentionally testing new numbers and wording rather than unseen logical structures. They belong to a separately declared within-skill protocol, not the historical structural-generalization or final-test split.
+
+Keep the pinned 4-bit Qwen3.5-2B checkpoint. Train only rank-4 adapters on the final four MLP down projections, with at most 262,144 trainable parameters, 2 MiB adapter weights and 100 updates. Record optimizer/checkpoint storage separately. Retain the 3 GiB MLX, 4 GiB RSS, 600-second per-worker, disk and sustained-swap guards. Add a six-sample stable-swap preflight; do not retry stopped runs automatically. Record actual hardware and do not extrapolate 24 GiB development results to 8 GiB deployment.
+
+The untouched base and the sole final candidate receive identical prompts and greedy decoding. Content correctness uses only a complete unambiguous answer field or whole bare numeric answer; explanations never rescue an incorrect answer. Report format compliance and strict success separately. Require at least 28/40 unseen cases correct, a gain of eight, at least 12/20 in each subtype, 36/40 valid response formats, complete outputs and decreased training loss. Exact adapter restoration and loss reproduction in a fresh process are mandatory. No development-score-based early stopping, checkpoint selection or hyperparameter search is allowed.
+
+A passing result would be preliminary single-task evidence from one seed and correlated templates. Replication and an independent assessment must precede a forgetting experiment. A failed result is preserved and analyzed for training fit versus transfer, without changing its gate. Pause the kernel-diagnostic queue, execution work and three-stage/replay implementation. The old 6/12 readiness threshold remains part of historical reports, not a prerequisite to test new learning in experiment 018.
+
+Every new run snapshots the exact source/configuration and approved data, not just their hashes. Keep an experiment decision index so repeats acknowledge prior evidence. Historical run hashes alone do not reconstruct lost source versions; no retrospective reproducibility claim is made. See [experiment index](experiment-index.md).
 
 ## Lab mission and scope
 
@@ -22,15 +36,19 @@ This brief does not establish a legal entity, trademark clearance, public reposi
 
 ## Research thesis
 
-**Primary hypothesis:** Training a small model on verified examples of reasoning and action selection will improve performance on held-out problem families at a fixed inference budget, compared with the same untouched model and strong prompt-only baselines.
+**Primary hypothesis:** A small adapted model can learn a sequence of new tasks from verified examples while keeping previously demonstrated abilities within a predeclared regression tolerance, under bounded training, storage and inference budgets.
+
+"Without forgetting" names the research ambition. A finite evaluation can establish only measured retention on the tested tasks and update sequence; it cannot establish that every capability is preserved indefinitely. An update must show new learning as well as retention. A model that never changes does not satisfy this objective.
 
 Three supporting hypotheses guide the experiments:
 
-- Concise explanations that identify decisive assumptions and counterexamples may provide better learning signals than unnecessarily long answers.
+- A bounded replay buffer of approved earlier training examples may reduce forgetting compared with sequential adapter updates using only new examples.
 
-- Verified tool trajectories may improve execution more reliably than training on command descriptions alone.
+- Verified reasoning examples and complete tool trajectories may support learning that transfers to unseen examples of each task.
 
-- The gains may survive 4-bit deployment without unacceptable regressions in latency or unrelated capabilities.
+- Useful learning and retention may be achievable on the existing local hardware without unbounded growth in stored examples, adapter parameters or inference cost.
+
+After repeatable single-task learning, a later comparison may use a shared adapter updated across task stages, with and without bounded replay. Adapter isolation, regularization, distillation and new architectures remain possible later experiments; no method is selected as a proven solution. External memory or retrieval alone does not establish learning in model weights and must be evaluated separately if introduced.
 
 These hypotheses are testable, not claims of novelty or established advantages. An initial literature review must identify overlapping work before Cora Labs presents a method as original.
 
@@ -44,6 +62,8 @@ A negative result is useful if it identifies the conditions under which the meth
 | Starting candidate | Qwen3.5-2B, subject to compatibility and baseline checks |
 | Deployment precision | Begin with an existing 4-bit conversion |
 | Training method | Small LoRA or QLoRA adapters |
+| Learning regime | Controlled sequential task updates; compare new-data-only training with bounded replay |
+| Retention objective | Preserve demonstrated base abilities and skills learned in earlier stages |
 | Input scope | Text only for the first experiment |
 | Reasoning scope | Probability consistency, argument evaluation and explicitly specified decision problems |
 | Execution scope | Bounded file and repository tasks in disposable fixtures |
@@ -71,7 +91,7 @@ A representative execution task is repairing a broken configuration in a fake in
 
 Execution is a property of the model and runtime together. The model proposes structured actions; a separate runner enforces permissions and records outcomes. Model fluency must not substitute for actual tool calls, and successful tool calls must not substitute for goal verification.
 
-Initial exclusions are production servers, personal files, real account changes, unrestricted shell execution, autonomous background work, high-stakes advice, multimodal training, continual weight updates and new foundation-model architectures. Nested Learning may inform later research, but is not part of the first implementation.
+Initial exclusions are production servers, personal files, real account changes, unrestricted shell execution, autonomous background work, high-stakes advice, multimodal training and new foundation-model architectures. Continual weight updates are now in scope as explicit, reproducible offline experiments. Automatic learning from live conversations or deployment traffic is outside the initial scope. Nested Learning may inform later research, but is not part of the first implementation.
 
 ## Independent training data
 
@@ -104,7 +124,9 @@ Evaluate conceptual reasoning, execution and efficiency separately. Do not combi
 | Execution | Goal completion, unauthorized actions, protected-file changes, false completion reports and recovery behavior |
 | Speed | Cold and warm time to first token; complete-response latency; output tokens; median and slow-tail results |
 | Resources | Peak memory, swap growth, storage use, training time and total experiment compute |
-| Retention | Performance on a separate bank of unrelated tasks before and after training |
+| Retention | Untouched-base abilities and earlier learned tasks, evaluated before training and after every update stage |
+| New learning | Held-out accuracy on the current task before and after its training stage |
+| Continual-learning cost | Replay storage, adapter size and training compute per stage, alongside inference resources |
 
 Use an untouched quantized model and a strong prompt-only baseline with the same token budget. Compare adapter variants under identical runtime, tool and decoding settings. Include a small-data or explanation-removal ablation to investigate what caused any gain.
 
@@ -114,13 +136,27 @@ Development and final evaluation serve different purposes. Use validation data f
 
 Before training, fix primary metrics and acceptable tradeoffs in an experiment specification informed by baseline measurements. Continue only if improvements transfer beyond familiar templates and do not depend on extra inference computation. If results remain uncertain, collect more independent cases rather than declaring success.
 
+### Sequential learning protocol
+
+Begin with three task stages drawn from the existing reasoning and bounded execution scope. Declare their order, task boundaries, training allocations and held-out evaluation families before running. Task stages do not replace dataset splits: examples related to evaluation families must remain outside training and replay.
+
+Evaluate every task before the first update and after each stage. Store a task-by-stage score matrix, including current-task gains, changes on earlier learned tasks and changes on the separate base-retention bank. Report individual case losses and per-family results as well as aggregate scores so gains elsewhere cannot hide a regression.
+
+For task j, report forgetting after stage t as its best score from its own completed learning stage through stage t minus its score at stage t. Also report signed change from the score immediately after task j was learned, so later improvements remain visible. Tasks that never demonstrate learning must be identified; retaining a floor-level score is not evidence of retained skill.
+
+Compare the untouched model, sequential updates using only new training examples, and the same sequential updates with a bounded replay buffer. Freeze replay selection, example/token limits, stage budgets, prompts, decoding and evaluation settings before launch. Replay contains only approved training examples, never evaluation records. Match total update and supervised-token budgets as closely as possible and report the allocation to new versus replayed examples and any remaining budget differences. Evaluate more than one predeclared task order before drawing an order-independent conclusion.
+
+Any later sequence is a separately declared feasibility pilot. It must set numeric new-learning requirements, per-task retention tolerances and resource limits before training. Calibrate its base-retention bank independently to demonstrated capabilities and evaluate learned-task retention separately. The old 6/12 criterion remains immutable for historical experiments; neither selecting only previously successful cases nor loosening old grades creates a valid new bank. A new control establishes measurement readiness, not retention after learning.
+
+Keep an accepted checkpoint separate from each candidate update. Save adapter, optimizer and replay state with their provenance so the sequence can resume reproducibly. A candidate advances only after its declared learning and retention gates pass. Failed candidates and their reports remain recorded; the previous accepted checkpoint remains available. Repeated validation informs development, while a separate final sequence stays protected until the method is selected.
+
 **CRI stretch target:** 70 on the organizer's specified evaluation. CRI currently weights argument evaluation, belief coherence and decision problems at 60%, 20% and 20%, and uses maximum reasoning settings. It is not an execution benchmark or a percentage of completed jobs. [CRI methodology](https://conceptualreasoning.ai/methodology)
 
 Record the benchmark version and evaluation configuration. Report an internal reproduction separately from an organizer-listed result. Also measure a latency-constrained configuration: a high maximum-effort score alone would not satisfy Core 1's fast-response ambition.
 
 ## Compute and safety constraints
 
-The launch plan uses the existing M2 Mac with 8 GB of unified memory. Approximately 23 GB of available storage was observed during planning; available capacity must be checked again before downloads.
+The original launch plan used the founder's M2 Mac with 8 GB of unified memory. Subsequent work may run on a different Apple Silicon machine, so each experiment must record the actual model, memory, disk and swap baseline from `core1 doctor`; historical reports remain bound to their original hardware records. Available capacity must be checked again before downloads.
 
 Download one small checkpoint initially. Avoid simultaneous teacher and student processes, full-weight training and multiple cached model copies. Begin with short sequences, batch size one, few adapter layers and a brief training smoke test. Use gradient checkpointing if its memory benefit justifies its additional computation.
 
@@ -132,16 +168,16 @@ The default cash budget for hosted training and teacher services is zero. Extern
 
 ## Delivery roadmap
 
-The following is a six-week planning sequence, not a guaranteed completion schedule. Each phase depends on its exit gate.
+The October 23 narrowing prioritizes a positive single-task learning demonstration. Existing reports and declared experiments remain historical records; no sequential-learning experiment launches until that demonstration is replicated.
 
 | Phase | Deliverable | Exit gate |
 | --- | --- | --- |
-| Week 1 | Isolated environment, pinned model and baseline report | Inference is reproducible and fits the machine without sustained memory pressure |
-| Week 2 | Seed dataset, rubric, validators and family-based splits | Labels and split boundaries pass review |
-| Week 3 | Training smoke test and first adapter | Checkpoint saves and resumes; training stays within the measured resource envelope |
-| Week 4 | Controlled comparisons and ablations | Held-out results identify improvement, uncertainty or a clear failure mechanism |
-| Week 5 | Bounded execution fixtures and runtime integration | Actions are genuinely executed and completion is checked independently |
-| Week 6 | Reproduction package, model card and research report | A clean setup can reproduce the reported experiment within declared tolerances |
+| 1. Single-task learning | Experiment 018: untouched control, one bounded adapter, unseen development cases | Declared accuracy, improvement, format, loss and resource gates pass |
+| 2. Replication | Separately frozen replication and independent assessment | Learning repeats without tuning against final evaluation |
+| 3. Two-task specification | Reviewed A/B data, calibrated retention, bounded replay and matched controls | Splits, budgets, task order and numeric gates fixed before training |
+| 4. First forgetting pilot | A-to-B updates with and without replay | New learning and retention measured separately; failures reported |
+| 5. Robustness | Further declared task orders and longer sequences | Results persist across tested orders without exceeding storage or compute budgets |
+| 6. Reproduction package | Model card, complete reports and reproducible checkpoints | A clean setup reproduces the reported results within declared tolerances |
 
 If inference or training does not fit, reduce sequence length, adapter scope or model size before adding compute. If learning gains do not generalize, improve labels or revise the research hypothesis before expanding the dataset. If the checker can be fooled, repair the evaluation before optimizing against it.
 
@@ -173,22 +209,36 @@ No public claim of frontier superiority, general continual learning or CRI 70 is
 
 The founder owns research scope, compute commitments, publication decisions and approval of external services. The first project does not assume a research team, funding or formal institutional partnerships.
 
+The workspace, pinned local model, baseline, thirty founder-approved seed records, validators and first smoke adapter already exist. Experiments 004/005 found no reasoning improvement, and their near-zero retention controls could not establish retained ability. That result does not demonstrate continual learning.
+
+The October 8 prerequisite runs cleared the disk requirement but stopped on sustained system swap growth. Experiment 007 obtained only two of its twenty-four planned responses. Experiment 006 prepared all thirty complete transcripts and completed two updates, but its restoration phase stopped before producing a result. The [readiness report](../reports/continual-readiness-2026-10-08.json) records the evidence. Neither gate passed, and no continual-learning sequence has launched.
+
+A later [declared fresh attempt](../reports/prerequisite-attempt-008.json), with about 27 GiB free disk, completed the retention diagnostic. Both formats scored 1/12 and failed readiness. Training saved two updates and logged a third after restoration before another swap-guard stop; the durable checkpoint remains at two updates. The next priority is checkpoint/inference diagnosis and restoration-memory investigation. These results do not establish retained ability or completed training feasibility.
+
 The immediate work package is:
 
-- [ ] Establish a separate Cora Labs workspace without modifying Claire's existing implementation.
+- [x] Sample candidate source weights and compare cached, uncached and sampled decoding. [Experiments 009-011](../reports/diagnosis-009-011.json) support the non-Base candidate on sampled tensors, but still fail retention readiness. Exact original upstream provenance and overall conversion/runtime correctness remain unresolved.
 
-- [ ] Pin a small model and verify local text inference.
+- [x] Reduce avoidable vocabulary-logit allocation and complete full-trajectory updates/restoration. Experiment 010 completed four updates with 5,120 trainable parameters, about 1.50 GiB peak MLX allocation and exact checkpoint restoration. Prior partial runs remain intact.
 
-- [ ] Record baseline quality, latency, memory and storage.
+- [x] Declare and attempt a same-parameter-count higher-precision comparison. [Experiment 012](../reports/precision-012.json) preserved a resource-limited 8-bit result of two correct answers among nine completed cases, including zero of four arithmetic cases. Even perfect remaining answers could not satisfy readiness. The full comparison remains incomplete; the baseline was not replaced.
 
-- [ ] Author and review the first 30 independent examples.
+- [x] Declare and complete a separate implementation comparison. [Experiment 013](../reports/implementation-013.json) produced identical tokens on all twelve cases in MLX LM and MLX VLM, both at 1/12, below 1.14 GiB peak MLX allocation and without sampled swap growth. Shared MLX kernels and converted weights mean this cannot rule out a shared defect; it weakens an implementation-specific explanation.
 
-- [ ] Implement validators and family-based splits.
+- [x] Declare and screen a different small post-trained checkpoint. [Experiment 014](../reports/checkpoint-014.json) tested Qwen3-1.7B at 4-bit precision: both greedy runs and three fixed sampled seeds scored 1/12. All workers completed, with about 1.08 GiB candidate peak MLX allocation and maximum run-wide swap growth 197.13 MiB. No candidate promotion or baseline replacement occurred.
 
-- [ ] Set primary metrics and tradeoff limits before training.
+- [x] Audit prompt/token round-trips and attempt the declared CPU-versus-Metal comparison. [Experiment 015](../reports/backend-015.json) passed all 504 checks on 72 saved responses and reproduced the Qwen3 Metal outputs exactly. CPU inference timed out at 600 seconds before a first-token result, leaving the numerical comparison unavailable; later arms were not launched and no retry occurred.
 
-- [ ] Run a short adapter-training smoke test.
+- [x] Complete bounded quantized-matrix probes against an independent float32 reference. [Experiment 016](../reports/kernel-016.json) evaluated 24 saved tensor slices on both devices: float32 arithmetic and dequantization passed all sampled checks; BF16 exceeded the declared arithmetic threshold in 45/48 CPU and 2/48 Metal cases. Peak worker RSS was about 0.058 GiB, but system-wide swap rose 627.57 MiB in the final sample. The short worker finished before the five-second sustained-pressure stop could trigger; this is not a resource-clean result. No model was instantiated or changed.
 
-- [ ] Publish an internal comparison report before scaling.
+- [x] Apply the established explanation-first output protocol to the frozen retention bank. [Experiment 017](../reports/protocol-017.json) completed all twelve cases at 0/12 and failed readiness without a resource stop. No response followed explanation-before-answer field order, all four list responses omitted the required explanation, and all four arithmetic responses paired a wrong answer field with an ungraded explanation that stated the correct result. The arm remains frozen and will not be retried or altered after observation.
 
-The first milestone is a repeatable local experiment that makes clear whether the proposed method helps. The lab earns credibility through independently reproducible work; the CRI stretch target remains an ambition to test rather than a result to assume.
+- [x] Declare experiment 018 and implement one-task training/evaluation, separate content/format metrics, hash-bound human approval checks and source snapshots. Preserve every earlier report and checkpoint.
+
+- [x] Complete and report experiment 018: training accuracy 3/10 to 10/10, unseen accuracy 5/40 to 16/40, gate failed. All twelve new correct answers were previously incomplete at the output cap, so the gain does not isolate better probability calculation. The unchanged 4-bit base gained 131,072 adapter parameters; peak MLX was about 1.90 GiB and sampled swap did not grow. See [report](../reports/single-task-018.json).
+
+- [ ] Declare a narrower count-ratio-only experiment with fresh cases and a concise-response or length-independent measurement protocol, acknowledging that this choice was informed by 018 development results. Require a usable baseline before training and matching human approval for any changed training records. Do not automatically retry, add epochs or grow the model. Replication and independent assessment follow a learning-gate pass, not this failed run.
+
+- [ ] Defer A-to-B forgetting and replay until repeatable single-task learning exists. Kernel follow-ups, execution expansion and CRI are paused, not current prerequisites.
+
+The next research milestone is a repeatable sequence that learns new tasks while preserving measured earlier skills within declared tolerances. Continual learning without forgetting is Core 1's direction; demonstrating it remains the work ahead.

@@ -1,0 +1,26 @@
+{
+  "id": "016",
+  "declared_date": "2026-10-08",
+  "purpose": "Bounded saved-weight packing, dequantization and quantized-matmul probes against an independent NumPy float32 reference. No full model is instantiated.",
+  "models": {
+    "qwen3_1_7b": ["model.embed_tokens", "model.layers.0.self_attn.q_proj", "model.layers.3.self_attn.q_proj", "model.layers.27.mlp.down_proj"],
+    "qwen3_5_2b": ["language_model.model.embed_tokens", "language_model.model.layers.0.linear_attn.in_proj_qkv", "language_model.model.layers.3.self_attn.q_proj", "language_model.model.layers.23.mlp.down_proj"]
+  },
+  "slices": "Eight complete rows at first, middle (floor(rows/2)) and last (rows-8) positions per declared module; retain full input width. Read only these packed rows and their scale/bias rows through bounded file offsets. Stream full-file hashes for artifact verification, without allocating full tensors.",
+  "rows_per_slice": 8,
+  "max_read_bytes": 1048576,
+  "group_size": 64,
+  "bits": 4,
+  "dtypes": ["float32", "bfloat16"],
+  "devices": ["cpu", "gpu"],
+  "batch_sizes": [1, 4],
+  "inputs": "For each input width K, NumPy default_rng(17) standard_normal(K), cast to float32. Batch one is that vector. Batch four is ones, alternating +1/-1, linspace(-1,1,K), and the same random vector. For BF16, independently round all input elements to nearest-even BF16 before computing the float32 oracle.",
+  "reference": "Unpack each uint32 word into eight 4-bit integers, least-significant nibble first. Reconstruct each weight as integer*group_scale+group_bias using float32. Compute X @ W.T in NumPy float32. Never call MLX quantize/dequantize to construct the oracle. Stored BF16 scales/biases are decoded by shifting uint16 bits into float32, with no loss of their stored values.",
+  "measurements": "24 tensor slices; 96 input/dtype cases; each case evaluated on CPU and Metal. Record full small output arrays, max absolute and RMS errors, error normalized by max(1,max(abs(reference))), timings and slice hashes. Check native float32 dequantization against the independent reconstructed weights, and record native BF16 dequantization against independently rounded weights.",
+  "flags": {"float32_normalized_max_error_over": 0.0001, "bfloat16_normalized_max_error_over": 0.02, "nonfinite": "Always flagged", "float32_dequantization": "Any element mismatch flagged"},
+  "flag_interpretation": "Predeclared diagnostic tolerances, not a proof of backend correctness or a model-quality gate. BF16 may differ due to operation ordering and accumulation precision; inspect flagged results before attributing a defect.",
+  "resources": {"mlx_memory_limit_gib": 0.5, "rss_limit_gib": 1, "run_timeout_seconds": 120},
+  "execution": "One guarded worker, sequential probes and devices; existing disk/swap limits unchanged; tightened memory/runtime bounds above; no automatic retry after a stop. No model downloads, model object creation, inference, training or checkpoint changes.",
+  "sources": ["https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.quantize.html", "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.quantized_matmul.html"],
+  "limits": "Small row counts can select different kernels from full model shapes. Synthetic inputs are not real hidden states. Passing cannot validate attention, normalization, recurrent state, conversion fidelity to upstream weights or end-to-end capability. No retention-readiness or continual-learning claim."
+}

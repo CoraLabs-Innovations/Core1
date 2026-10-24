@@ -1,0 +1,17 @@
+{
+  "id": "010",
+  "declared_date": "2026-10-08",
+  "purpose": "Reduce avoidable vocabulary-logit allocation during full-trajectory training and preserve restoration evidence before a resource stop.",
+  "reference": "configs/experiment-006.md",
+  "changes": [
+    "Select normalized hidden states at supervised token positions before the vocabulary projection, using the pinned Qwen3.5 forward implementation.",
+    "Release completed gradient temporaries before cache clearing.",
+    "Persist restoration checks immediately and append memory/update progress throughout both workers."
+  ],
+  "unchanged": "Base model, 30 approved complete transcripts, four-update order, adapter configuration, optimizer, seed, exact-restoration gate and resource limits from experiment 006.",
+  "preflight": "Numerical loss and parameter-gradient equivalence tests on tiny random Qwen3.5 models must pass, including tied, untied and quantized output projection. No pretrained weights are loaded in those tests.",
+  "execution": "One freshly prepared selected-projection plan, two updates then restoration and two more updates. One system-swap baseline across both workers. No automatic retry after a resource stop.",
+  "metrics": ["loss and gradient equivalence", "completed updates", "restoration tensor equality and next-loss absolute difference", "peak and active MLX allocation", "process RSS", "system swap growth"],
+  "gate": "All experiment 006 feasibility checks pass. Lower observed memory than attempt 008 is descriptive evidence, not an isolated causal benchmark because system load is uncontrolled.",
+  "capability_claim": "None. Retention readiness remains a separate failed gate."
+}

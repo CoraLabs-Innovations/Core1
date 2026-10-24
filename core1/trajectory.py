@@ -36,7 +36,7 @@ def verify_plan(run_dir, metadata):
         raise ValueError('Prepared checkpoint destination must belong to this run')
     checks = [(run_dir / 'examples.json', 'examples_sha256'), (ROOT / 'artifacts/model-manifest.json', 'model_manifest_sha256'),
               (ROOT / 'requirements.lock.txt', 'dependency_lock_sha256'), (REVIEW_PATH, 'review_ledger_sha256'),
-              (ROOT / 'configs/experiment-006.md', 'specification_sha256')]
+              (ROOT / ('configs/experiment-010.json' if metadata['parameters'].get('loss_projection') == 'selected' else 'configs/experiment-006.md'), 'specification_sha256')]
     for path, field in checks:
         if sha256(path) != metadata[field]:
             raise ValueError(f'Prepared input changed: {field}')
@@ -59,7 +59,7 @@ def verify_plan(run_dir, metadata):
             raise ValueError('Prepared transcript exceeds context cap')
 
 
-def prepare():
+def prepare(selected_projection=False):
     verify_dependencies()
     rows = load_candidates()
     validate_candidates(rows)
@@ -91,11 +91,13 @@ def prepare():
     save(run_dir / 'coverage.json', coverage)
     parameters = {'num_layers': 1, 'fine_tune_type': 'lora', 'lora_parameters': {'rank': 2, 'scale': 4.0, 'dropout': 0.0, 'keys': ['self_attn.v_proj']},
                   'learning_rate': 1e-5, 'max_seq_length': 384, 'seed': 17, 'loss_mask_version': 'all-assistant-v1'}
+    if selected_projection:
+        parameters['loss_projection'] = 'selected'
     metadata = {'kind': 'trajectory_feasibility', 'started_at': timestamp(), 'status': 'prepared', 'config': config(), 'parameters': parameters,
                 'checkpoint': str(ROOT / 'artifacts/adapters' / run_dir.name), 'selected_ids': order, 'planned_trained_ids': order[:4],
                 'examples_sha256': sha256(run_dir / 'examples.json'), 'review_ledger_sha256': sha256(REVIEW_PATH),
                 'model_manifest_sha256': sha256(ROOT / 'artifacts/model-manifest.json'), 'dependency_lock_sha256': sha256(ROOT / 'requirements.lock.txt'),
-                'candidate_hashes': {row['id']: content_hash(row) for row in approved}, 'specification_sha256': sha256(ROOT / 'configs/experiment-006.md'),
+                'candidate_hashes': {row['id']: content_hash(row) for row in approved}, 'specification_sha256': sha256(ROOT / ('configs/experiment-010.json' if selected_projection else 'configs/experiment-006.md')),
                 'source_hashes': {str(path.relative_to(ROOT)): sha256(path) for path in sorted((ROOT / 'core1').glob('*.py'))}}
     metadata['training_binding'] = binding(metadata)
     save(run_dir / 'metadata.json', metadata)
@@ -159,11 +161,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Prepare or run experiment 006 with complete approved tool trajectories')
     parser.add_argument('command', choices=['prepare', 'train'])
     parser.add_argument('run_dir', nargs='?', type=Path)
+    parser.add_argument('--selected-projection', action='store_true', help='Prepare experiment 010 with supervised-position projection')
     args = parser.parse_args()
     try:
         if args.command == 'prepare':
-            prepare()
+            prepare(selected_projection=args.selected_projection)
         elif args.run_dir:
+            if args.selected_projection:
+                parser.error('--selected-projection applies only to prepare; train uses the frozen plan')
             train(args.run_dir.resolve())
         else:
             parser.error('train requires a prepared run directory')
