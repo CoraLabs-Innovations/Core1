@@ -1,0 +1,238 @@
+{
+  "experiment": "018",
+  "date": "2026-10-23",
+  "status": "single_task_gate_failed",
+  "run": "runs/2026-10-23T18-52-20.188885+00-00-single-task-018",
+  "started_at": "2026-10-23T18:52:40.840250+00:00",
+  "finished_at": "2026-10-23T18:56:24.164594+00:00",
+  "wall_seconds": 223.324344,
+  "question": "Can the unchanged tiny 4-bit base learn exact probability calculation from integer counts/weights, with improvement on unseen numerical instances and wording?",
+  "data": {
+    "training_records": 10,
+    "training_approval": "Existing human acceptances verified against full record hashes; original messages and targets unchanged.",
+    "development_records": 40,
+    "subtypes": {
+      "count_ratio": 20,
+      "residual_weight": 20
+    },
+    "separation": "New prompts and answer fractions absent from training. Shared calculation rules are intentional; this is within-skill development transfer, not structural generalization or final-test evidence."
+  },
+  "assessment": {
+    "passed": false,
+    "checks": {
+      "accuracy": false,
+      "gain": true,
+      "subtype_coverage": false,
+      "format": false,
+      "complete": false,
+      "training_loss_decreased": true
+    },
+    "base": {
+      "total": 40,
+      "content_correct": 5,
+      "format_valid": 5,
+      "fraction_syntax": 5,
+      "strict_correct": 5,
+      "complete": 5
+    },
+    "candidate": {
+      "total": 40,
+      "content_correct": 16,
+      "format_valid": 29,
+      "fraction_syntax": 29,
+      "strict_correct": 16,
+      "complete": 29
+    },
+    "candidate_subtypes": {
+      "count_ratio": {
+        "total": 20,
+        "content_correct": 13,
+        "format_valid": 20,
+        "fraction_syntax": 20,
+        "strict_correct": 13,
+        "complete": 20
+      },
+      "residual_weight": {
+        "total": 20,
+        "content_correct": 3,
+        "format_valid": 9,
+        "fraction_syntax": 9,
+        "strict_correct": 3,
+        "complete": 9
+      }
+    },
+    "paired_wins": [
+      "probability-018-02",
+      "probability-018-04",
+      "probability-018-06",
+      "probability-018-10",
+      "probability-018-12",
+      "probability-018-14",
+      "probability-018-15",
+      "probability-018-18",
+      "probability-018-20",
+      "probability-018-21",
+      "probability-018-27",
+      "probability-018-39"
+    ],
+    "paired_losses": [
+      "probability-018-13"
+    ],
+    "training_loss_before": 1.215625,
+    "training_loss_after": 0.0002401590347290039
+  },
+  "training_case_scores": {
+    "baseline": {
+      "total": 10,
+      "content_correct": 3,
+      "format_valid": 3,
+      "fraction_syntax": 3,
+      "strict_correct": 3,
+      "complete": 3
+    },
+    "candidate": {
+      "total": 10,
+      "content_correct": 10,
+      "format_valid": 10,
+      "fraction_syntax": 10,
+      "strict_correct": 10,
+      "complete": 10
+    }
+  },
+  "baseline_subtypes": {
+    "count_ratio": {
+      "total": 20,
+      "content_correct": 5,
+      "format_valid": 5,
+      "fraction_syntax": 5,
+      "strict_correct": 5,
+      "complete": 5
+    },
+    "residual_weight": {
+      "total": 20,
+      "content_correct": 0,
+      "format_valid": 0,
+      "fraction_syntax": 0,
+      "strict_correct": 0,
+      "complete": 0
+    }
+  },
+  "completion_confound": {
+    "baseline_truncated_development": 35,
+    "candidate_truncated_development": 11,
+    "newly_correct_cases": 12,
+    "newly_correct_cases_previously_incomplete": 12,
+    "interpretation": "All twelve wins came from previously incomplete generations. One formerly correct case regressed. The 5-to-16 gain under a fixed token budget mixes completion/verbosity changes with content performance; it does not isolate improved probability calculation. No truncated response was retrospectively regraded."
+  },
+  "model": {
+    "model_id": "mlx-community/Qwen3.5-2B-4bit",
+    "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+    "stored_base_precision_bits": 4,
+    "base_language_parameters": 1881824512,
+    "trainable_adapter_parameters": 131072,
+    "total_language_parameters_with_adapter": 1881955584,
+    "adapter_bytes": 525254,
+    "optimizer_bytes": 1050672,
+    "cached_original_weight_file_bytes": 1722271785,
+    "cached_weight_note": "Original checkpoint file includes tensors excluded by text-only loading; cache size is not inference RAM.",
+    "baseline_weights_reverified_after_run": true,
+    "parameter_accounting_correction": "The frozen phase result field model_parameters_including_adapter incorrectly contains the base-only count from the pinned MLX LM leaf-module helper. Add the independently counted 131072 adapter parameters for the total above. Historical phase files and source snapshots are preserved. Current runner/tests now report base, adapter and total separately; no inference or training was rerun."
+  },
+  "training": {
+    "completed_updates": 100,
+    "epochs": 10,
+    "learning_rate": 0.0001,
+    "rank": 4,
+    "layers": 4,
+    "target": "mlp.down_proj",
+    "mean_assistant_token_loss_before": 1.215625,
+    "mean_assistant_token_loss_after": 0.0002401590347290039,
+    "adapter_tensors_restored_exactly": true,
+    "fresh_process_loss_absolute_difference": 0,
+    "checkpoint_hashes": {
+      "optimizer-scalars.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "adapters.safetensors": "0ccc26de94cdf293eeff77364c39c6a9647f5410fd4dade8283f9abf146e5d14",
+      "adapter_config.json": "80cc5b577ed0c05dca7438a4bb3d3b23d858b6d8ca0fc3e9199e2deb0d351125",
+      "optimizer.safetensors": "de7203bceefe9ec3b08c70eb99c94934c780d56a3382422a501c332d8317b02e"
+    }
+  },
+  "resources": {
+    "hardware": {
+      "recorded_at": "2026-10-23T18:52:35.757017+00:00",
+      "machine": "Mac17,3",
+      "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "packages": {
+        "mlx": "0.32.3",
+        "mlx-lm": "0.32.0",
+        "transformers": "5.18.0",
+        "huggingface-hub": "1.33.0"
+      },
+      "memory_gib": 24,
+      "free_disk_gib": 665.9906234741211,
+      "swap_used_mib": 4975.94
+    },
+    "peak_mlx_gib": 1.8958572819828987,
+    "peak_rss_gib": 1.578277587890625,
+    "peak_positive_system_swap_growth_mib": 0,
+    "minimum_sampled_free_disk_gib": 665.7569923400879,
+    "all_workers_exit_zero": true,
+    "preflight": "Six stable system-swap samples; no resource stop during the three workers.",
+    "limits": "Development ran on 24 GiB hardware. No 8 GiB deployment claim. Memory counters are not a complete unified-memory footprint; system swap includes other applications."
+  },
+  "interpretation": [
+    "The adapter fits all ten approved training examples and substantially reduces their supervised loss.",
+    "There is improved held-out end-to-end performance under the fixed output budget, but the declared single-task gate fails. This is not reliable task mastery or pure arithmetic-learning evidence.",
+    "Direct count-ratio cases score 13/20; residual-weight cases score 3/20. Training fit is much stronger than transfer.",
+    "Do not increase the number of updates just because the gate failed: training loss is already near zero.",
+    "Baseline completion was only 5/40. Future measurement must establish an adequate completion budget or a separately declared concise answer protocol before treating a gain as arithmetic learning."
+  ],
+  "next_decision": "Keep forgetting, replay and kernel investigations deferred. Proposed next experiment narrows further to direct count-ratio n/N only, explicitly as development-driven selection, with fresh evaluation cases and a prospective concise-response or length-independent measurement protocol. Changed training records require matching human approval. Require a usable baseline/completion check before training. No follow-up run, automatic retry, extended training or model promotion was performed here.",
+  "reproducibility": {
+    "plan_sha256": "a6d6931e5ec8507a7cb11bbf949b99f81bc248b6ad1aa4a4e00cba87897c8951",
+    "source_snapshot": "source/ inside the run directory",
+    "snapshot_and_prepared_hashes_verified": true,
+    "post_run_source_changes": [
+      "core1/single_task.py: parameter accounting only",
+      "tests/test_single_task.py: assertion for adapter-inclusive parameter accounting"
+    ],
+    "recovery": "Use the frozen source snapshot and declared dependencies with the matching verified model artifacts to reconstruct this experiment; current code includes the disclosed reporting fix. Original run directories are never rerun or overwritten.",
+    "git": "Source/config/report changes remain uncommitted; source snapshots do not imply a remote backup."
+  },
+  "verification": {
+    "all_tests_with_isolated_vlm": 68,
+    "failed": 0,
+    "standard_suite": "67 passed, one optional VLM integration skipped before launch; six new single-task tests passed.",
+    "notes": "Tiny-model adapter update/load, approval failure, source/data tampering, grading separation, deterministic holdouts and learning gates tested. Post-run parameter accounting regression also passed. Only optional third-party SWIG deprecation warnings."
+  },
+  "evidence_hashes": {
+    "metadata.json": "dfbf9c410fa1edfa09b6021fce0410bca3fe4b0fcc3c52b168c8a04e4a17a1df",
+    "summary.json": "7cc9d1c723794788012e850f5a6cc6927b0726234519f9a04fb3060abc40ce35",
+    "preflight.json": "79847d6609ae35c363179b9c4fc057aff358727ec5c52c7ad7716d361c41bff4",
+    "examples.json": "3bc3f8ca6a600fdae204dcf7a6bbba47daaaa959fd876420f6c7e3e8769bccbd",
+    "development.json": "6aa09d28ffdeb2702489ec3f0e526d756f561e26fa663a130a0cf4ef241735b4",
+    "training-cases.json": "903cd561e581afc60abb6e02a80e9f479db7574b6eb0a20fe46d2f4ef1c81c20",
+    "baseline/responses.jsonl": "99e16771a29dc7a62502af16ed00c560f668e8aa806101a9c9cbf44547b77ad8",
+    "baseline/repeat.json": "54f0a227491ec8a3bcf13437c169b7fff05e23db84619533316ef03bf68d5fab",
+    "baseline/result.json": "2c3f9536e79269ea39a14674f7feb98f814b13d44fd4f5c6fe28025ae223f203",
+    "baseline/resources.json": "f4a19ea9910d5ce7eaeaca1129a32f6c14c307cf074010d2728734979b4c093e",
+    "baseline/metadata.json": "43f8eabc135a94ba1856a986a622c000ffe1d665f0f9955c0255934beb5f1b10",
+    "candidate/responses.jsonl": "43f609fd80bad8fd826a3b3a823ccf0f1a8ef98388adfb7c27b1d6ca4b0cf7bf",
+    "candidate/repeat.json": "55598470ae32c62426d8bafc85e168c6de7c3b9149bde86b0a79f423f345f6d6",
+    "candidate/result.json": "0dec39b60e92a220641b2079f80917cc28a4baa4b5aeb7a98409b39a869cc870",
+    "candidate/resources.json": "ffe0e0c32c2bf29b3ae4a2877ee337e8fb1d4e39f8ccd75891663dcf3aab0697",
+    "candidate/metadata.json": "bb650e6ebdd97cd50db281f6b01a15ac02f3525abf34cad0a016184b6f1d9adb",
+    "train/result.json": "7d714d6cfe212dbbc9aca78d0eb36e382c2581ead503e60787fe2d2e6aab3020",
+    "train/updates.jsonl": "7eaea93348ea8c98f45632ecd3149b4161960de8bf8778506a0c34c1027cb8d3",
+    "train/resources.json": "69da09695f398021bcd35520b1eb360d27841cdc743a0bee56505ca210a010b8",
+    "train/metadata.json": "c70c2c10c30b5ef7656089134544bfe49f1980f473bb287ee955b2d0916ca393",
+    "source/core1/single_task.py": "6221a4d063bb258175fcc7e8d73be0d4f664e47b1bc05c392d061b136dff99c1",
+    "source/configs/experiment-018.json": "af2258b5ea2a2472f8868e4280fa20a2d431faed0c319469e66468fcadc51132",
+    "source/tests/test_single_task.py": "5069d058d84536285e9595ffa0afc05c48938f413d230e829b897970d5777cdb"
+  },
+  "current_source_hashes": {
+    "core1/single_task.py": "74aed7f08e418c4ddcf00197abeb5bfe0a94a25532d4662aa730d586c6e3695a",
+    "tests/test_single_task.py": "4789275d9e8d2d47c5c1dcf7e4b97a9f0f4c4a74df97986433ba2732d1d19341"
+  },
+  "continual_learning": "Not tested. No forgetting claim, production deployment, hosted spending, new model download or replacement of the accepted baseline."
+}

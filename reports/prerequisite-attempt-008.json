@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-08",
+  "declaration": "configs/prerequisite-attempt-008.json",
+  "declaration_sha256": "21edc656d1f8582cda8d7cf7da7b8b13ec5cbf2b227a46db90a37f90970e166c",
+  "readiness": "retention_gate_failed_and_training_incomplete",
+  "preflight_free_disk_gib": 26.954830169677734,
+  "protocol_007": {
+    "run": "runs/2026-10-08T15-12-07.347441+00-00-protocol-007",
+    "status": "complete",
+    "gate_passed": false,
+    "summary_sha256": "637b13546e4b5ff037942dec85f3b760a5d040ef3024a85df23e2c3fde322047",
+    "json": {
+      "correct": 1,
+      "total": 12,
+      "family_correct": {"retention_arithmetic": 0, "retention_strings": 0, "retention_lists": 1},
+      "format_failures": 3,
+      "truncated": 1,
+      "peak_positive_swap_growth_mib": 182.69
+    },
+    "answer_only": {
+      "correct": 1,
+      "total": 12,
+      "family_correct": {"retention_arithmetic": 0, "retention_strings": 1, "retention_lists": 0},
+      "format_failures": 0,
+      "truncated": 0,
+      "peak_positive_swap_growth_mib": 174.69
+    },
+    "interpretation": "Neither control meets the unchanged 6/12 minimum plus coverage in every family. This is a completed negative diagnostic, not evidence of forgetting or learned gain."
+  },
+  "trajectory_006": {
+    "run": "runs/2026-10-08T15-12-59.832213+00-00-trajectory-006",
+    "status": "failed",
+    "gate_passed": false,
+    "summary_sha256": "a8dc2f78c7a16838fee12c63ecd05b4096027a50a256a624a9b9e49f5e6cf171",
+    "failure": "Sustained system swap growth exceeded limit during resume worker",
+    "prepared_records": 30,
+    "max_transcript_tokens": 365,
+    "trainable_parameters": 5120,
+    "initial_peak_mlx_gib": 1.5472579132765532,
+    "initial_peak_positive_swap_growth_mib": 199.06,
+    "resume_peak_positive_swap_growth_mib": 328.31,
+    "checkpoint_updates": 2,
+    "logged_updates": 3,
+    "planned_updates": 4,
+    "initial_inference_probe": "Ready.",
+    "checkpoint_accepted": false,
+    "checkpoint": "artifacts/adapters/2026-10-08T15-12-59.832213+00-00-trajectory-006",
+    "adapter_sha256": "a45bd4f97b5a946c8abf7cea633ba5d0d729430c0a88989ce4b07de3f267d2ce",
+    "resume_log_sha256": "e4e82d83c9450fe32aa9edcba6761d3c00d72c718d3c7484a4ec8a9c2802f7d7",
+    "interpretation": "Initial two updates saved. Resume worker reached the third update after restoration checks, but stopped before a phase result or updated checkpoint was saved. Exact restoration metrics and the full four-update exit gate remain incomplete."
+  },
+  "diagnostic_review": {
+    "artifact_integrity": "Pinned artifact hashes were verified by each worker before model loading.",
+    "template": "The pinned template explicitly inserts a closed thinking block when thinking is disabled, consistent with the declared configuration.",
+    "grader": "Bare-answer scoring compares the entire trimmed response to the target and requires completed generation. Scores were not relaxed after inspection.",
+    "observations": [
+      "All four bare-answer arithmetic outputs were incorrect, including 14 for (7 + 5) * 3.",
+      "Three bare-answer list outputs contain the correct ordered unique values but violate the explicit no-spaces format; the fourth also retains a duplicate. These remain failures under the frozen scoring rule.",
+      "Only one of four bare-answer string reversals was correct. Removing the JSON envelope did not provide a usable control.",
+      "The pinned conversion card names Qwen3.5-2B in its body and Qwen3.5-2B-Base in its metadata. Original upstream revision remains unresolved."
+    ],
+    "conclusion": "No specific checkpoint or runtime defect established by this inspection. Checkpoint provenance and an independent inference comparison are the next diagnostic priorities before scaling training."
+  },
+  "resource_limits_changed": false,
+  "automatic_retries": 0,
+  "larger_model_downloaded": false,
+  "continual_learning_sequence_launched": false,
+  "next_steps": [
+    "Resolve the pinned conversion provenance and specify an independent inference check, preserving the completed negative retention result.",
+    "Investigate the fresh-worker restoration memory footprint before another declared training attempt; preserve the two-update checkpoint and partial log.",
+    "Require both a useful base-retention control and complete training feasibility before launching a continual-learning sequence."
+  ]
+}

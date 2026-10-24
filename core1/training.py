@@ -40,16 +40,34 @@ def verify_resume_state(checkpoint, state, metadata):
             raise RuntimeError(f"Checkpoint artifact changed: {name}")
 
 
-def supervised_loss(model, sample):
+def selected_logits(model, inputs, positions):
+    """Project only supervised positions, using the pinned Qwen text forward path."""
+    import mlx.core as mx
+    from mlx_lm.models.qwen3_5 import Model
+    if type(model) is not Model:
+        raise ValueError("Selected logits require the pinned Qwen3.5 model implementation")
+    language = model.language_model
+    hidden = mx.take(language.model(inputs), positions, axis=1)
+    return language.model.embed_tokens.as_linear(hidden) if language.args.tie_word_embeddings else language.lm_head(hidden)
+
+
+def supervised_loss(model, sample, projection="full"):
     import mlx.core as mx
     import mlx.nn as nn
     tokens = mx.array([sample["tokens"]])
     if "assistant_spans" in sample:
         from .supervision import validate_spans
         positions = mx.array(validate_spans(sample["tokens"], sample["assistant_spans"]))
-        logits = mx.take(model(tokens[:, :-1]), positions, axis=1)
+        if projection == "selected":
+            logits = selected_logits(model, tokens[:, :-1], positions)
+        elif projection == "full":
+            logits = mx.take(model(tokens[:, :-1]), positions, axis=1)
+        else:
+            raise ValueError("Unknown loss projection")
         targets = mx.take(tokens[:, 1:], positions, axis=1)
     else:
+        if projection != "full":
+            raise ValueError("Selected logits require explicit assistant spans")
         # Historical experiment 003 deliberately supervised only its final reply.
         offset = max(sample["offset"] - 1, 0)
         logits = model(tokens[:, :-1])[:, offset:]
@@ -115,6 +133,8 @@ def smoke(reduced=False):
 
 def worker(phase_dir):
     import math
+    import resource
+    from functools import partial
     import mlx.core as mx
     import mlx.nn as nn
     import mlx.optimizers as optim
@@ -142,7 +162,16 @@ def worker(phase_dir):
     checkpoint = Path(metadata["checkpoint"])
     checkpoint.mkdir(parents=True, exist_ok=True)
 
-    loss_fn = supervised_loss
+    loss_fn = partial(supervised_loss, projection=parameters.get("loss_projection", "full"))
+
+    def progress(stage, **details):
+        record = {"stage": stage, "recorded_at": timestamp(), "active_mlx_gib": mx.get_active_memory() / GIB,
+                  "peak_mlx_gib": mx.get_peak_memory() / GIB, "cache_mlx_gib": mx.get_cache_memory() / GIB,
+                  "process_peak_rss_gib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / GIB, **details}
+        with (phase_dir / "progress.jsonl").open("a") as output:
+            output.write(json.dumps(record) + "\n")
+
+    progress("model_loaded")
 
     def encode(value, arrays):
         if isinstance(value, mx.array):
@@ -190,6 +219,10 @@ def worker(phase_dir):
         roundtrip = {"reference_next_loss": state["next_loss"], "restored_next_loss": restored_loss, "absolute_difference": abs(restored_loss - state["next_loss"]), "optimizer_step": int(optimizer.state["step"].item()), "adapter_tensors_exact": True, "optimizer_tensors_exact": True, "random_key_exact": True}
         if roundtrip["absolute_difference"] > 1e-5 or roundtrip["optimizer_step"] != step:
             raise RuntimeError("Checkpoint failed loss or optimizer-step roundtrip")
+        save(phase_dir / "roundtrip.json", roundtrip)
+        progress("restoration_verified", completed_updates=step)
+        del saved_weights, current_weights, saved_optimizer_arrays, current_optimizer_arrays, arrays, restored_optimizer, restored_rng
+        mx.clear_cache()
     loss_and_grad = nn.value_and_grad(model, loss_fn)
     history = []
     for _ in range(metadata["updates"]):
@@ -209,6 +242,8 @@ def worker(phase_dir):
                         "transcript_tokens": len(sample["tokens"]),
                         "supervised_tokens": sum(end - start for start, end in sample["assistant_spans"]) if "assistant_spans" in sample else len(sample["tokens"]) - sample["offset"]})
         print(f"Update {step}: loss {loss_value:.4f}, gradient {norm_value:.4f}", flush=True)
+        progress("update_completed", **history[-1])
+        del loss, grads, norm
         mx.clear_cache()
     weights = dict(tree_flatten(model.trainable_parameters()))
     mx.save_safetensors(str(checkpoint / "adapters.safetensors"), weights)
@@ -218,6 +253,7 @@ def worker(phase_dir):
     state.update({"training_binding": metadata.get("training_binding"), "adapter_sha256": sha256(checkpoint / "adapters.safetensors"), "optimizer_sha256": sha256(checkpoint / "optimizer.safetensors")})
     save(checkpoint / "state.json", state)
     save(checkpoint / "adapter_config.json", parameters)
+    progress("checkpoint_saved", completed_updates=step)
     model.eval()
     prompt = tokenizer.apply_chat_template([{"role": "user", "content": "Say ready."}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
     emitted = list(stream_generate(model, tokenizer, prompt, max_tokens=2, sampler=make_sampler(temp=0), prefill_step_size=64))

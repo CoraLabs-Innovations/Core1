@@ -1,0 +1,15 @@
+{
+  "id": "009",
+  "declared_date": "2026-10-08",
+  "purpose": "Investigate conversion provenance using small tensor samples from pinned public upstream checkpoints, without downloading another full model.",
+  "sources": {
+    "Qwen/Qwen3.5-2B": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "Qwen/Qwen3.5-2B-Base": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c"
+  },
+  "file": "model.safetensors-00001-of-00001.safetensors",
+  "tensors": ["model.layers.0.input_layernorm.weight", "model.layers.23.input_layernorm.weight", "model.norm.weight", "model.layers.0.linear_attn.A_log"],
+  "method": "Fetch bounded HTTP byte ranges for safetensors headers and only the four declared tensors. Compare local tensors with upstream values, with both zero shift and the known +1 RMSNorm conversion shift for norm weights. Round shifted BF16 values to BF16 before comparison.",
+  "metrics": ["exact element matches", "mean absolute difference", "maximum absolute difference", "SHA-256 of fetched ranges"],
+  "limits": "2 MiB maximum per HTTP response, require HTTP 206 with matching Content-Range; reject full-file responses. Public unauthenticated requests only. No inference or training.",
+  "interpretation": "Sample consistency distinguishes candidate origins only where the candidates differ. It does not establish the original source revision or validate every model tensor. No provenance manifest is rewritten from this sample audit."
+}

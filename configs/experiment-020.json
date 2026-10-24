@@ -1,0 +1,63 @@
+{
+  "id": "020",
+  "status": "draft_not_launched",
+  "declared_date": "2026-10-23",
+  "question": "Does fine-tuning the unchanged 4-bit base on its own verified-correct long reasoning for the approved 019 training prompts raise trailing-JSON accuracy on fresh unseen problems, when base and candidate both receive 512 tokens?",
+  "motivation": "In 019, the trained model copied a concise template but not the arithmetic (training fit 7/20), while a post-hoc check found the base correct inside a trailing fenced JSON block on 26/48 test cases at 512 tokens. Concise targets appear to remove the room the base needs to calculate. 020 keeps the base's own working and fixes the grading and budget confounds in advance.",
+  "scope": "Single-task learning feasibility only: rejection-sampled self-training (also called rejection fine-tuning or STaR-style training) on two arithmetic probability subtypes. No continual-learning, retention, execution, broad reasoning, novelty or 8 GiB deployment claim. Self-training on filtered model outputs is established prior work, not a Cora Labs method.",
+  "model_policy": "Use only the existing pinned Qwen3.5-2B baseline and its verified manifest. No teacher model, downloads, architecture changes, full-weight training or baseline replacement.",
+  "model": {"model_id": "mlx-community/Qwen3.5-2B-4bit", "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207", "quantization_bits": 4},
+  "data": {
+    "prompts": "The 240 training and 40 validation prompts of the human-approved 019 bank (data/generated/probability-019.jsonl), with the same expected answers. Their 019 targets are not used.",
+    "targets": "The untouched base's own greedy 512-token response to each prompt, kept verbatim only if it is complete and its trailing JSON answer is exactly correct. Nothing is edited, appended or repaired.",
+    "minimum_kept": {"train_per_subtype": 25, "validation_per_subtype": 5},
+    "faithfulness_limit": "Only the final answer is verified. A kept response can contain flawed intermediate reasoning that happens to reach the right answer; the human audit looks for this, and the fraction of kept targets whose text contains the unreduced ratio n/d is reported but does not filter.",
+    "test": "48 fresh cases (24 count-ratio, 24 residual-weight) from new test-only wordings and nouns, irreducible answers, denominators 11-39. Answer values exclude every seed, 018 development, and 019 train, validation and test value. 019 test cases were inspected and are now development data, so they are not reused.",
+    "test_generator": "core1/experiment_020.py, revision self-020-v1, seed 20020. The approved 019 generator file is not modified, so its approval hash stays valid."
+  },
+  "grading": {
+    "primary": "trailing_json: after stripping whitespace, the response must end with a JSON object, either bare or inside a final ```json (or unlabelled ```) fence. That last object must parse strictly (no duplicate keys) and contain a string field \"answer\" that is entirely a rational or decimal; it is compared as an exact Fraction. Other keys are allowed. Completion (finish reason stop) is required. Numbers are never read from prose, from any earlier JSON object or from other keys.",
+    "secondary_reported": "strict_whole_json: the 018/019 grader, unchanged. Reported for continuity, not gated.",
+    "declared_before_any_020_output": true
+  },
+  "approval_policy": "PROPOSED, requires founder adoption before launch. Kept targets are model-generated text, which the research brief treats as candidates until checked. After the harvest stage, a human reviewer reads the full selected-target file summary and a deterministic audit sample of 8 training and 2 validation targets per subtype (20 in total), checking for wrong intermediate reasoning, then records accept or reject bound to the run ID and the SHA-256 of the selected-target file. Automated checks or assistant inspection never count as approval. If the founder declines this policy, every kept target must be reviewed individually instead.",
+  "training": {
+    "num_layers": 12,
+    "fine_tune_type": "lora",
+    "lora_parameters": {"rank": 8, "scale": 8.0, "dropout": 0.0, "keys": ["mlp.up_proj", "mlp.down_proj", "self_attn.q_proj", "self_attn.v_proj"]},
+    "expected_trainable_parameters": 1781760,
+    "maximum_trainable_parameters": 2000000,
+    "maximum_adapter_bytes": 8388608,
+    "learning_rate": 0.00005,
+    "epochs": 2,
+    "maximum_updates": 480,
+    "batch_size": 1,
+    "seed": 20,
+    "max_seq_length": 704,
+    "gradient_clip_norm": 1.0,
+    "loss_projection": "selected",
+    "memory_probe": "Before the first update, run one loss and gradient on the longest kept example and stop if peak MLX allocation exceeds the declared limit.",
+    "stopping_rule": {"check_every_updates": 40, "minimum_relative_improvement": 0.01, "patience_checks": 2, "weights": "Final weights at the stopping point. No best-checkpoint restoration or selection."},
+    "changes_from_019": "Same adapter scope. Learning rate halved because targets are the base's own distribution and only a small shift is intended. Sequence cap raised to fit 512-token responses."
+  },
+  "decoding": {"max_tokens": 512, "prefill_step_size": 64, "temperature": 0.0, "enable_thinking": false, "seed": 20},
+  "headroom_stop": {"rule": "If the untouched base scores 40/48 or more on trailing_json at 512 tokens on the fresh test, stop before review and training: insufficient headroom.", "maximum_base_correct": 39},
+  "gate": {
+    "minimum_candidate_correct": 36,
+    "minimum_gain_over_base": 8,
+    "no_subtype_regression": true,
+    "minimum_per_subtype": 15,
+    "minimum_complete": 44,
+    "maximum_memorized_wrong_answers": 2,
+    "require_validation_loss_decrease": true,
+    "rationale": "Base and candidate are both graded with trailing_json at the same 512-token budget, so finishing within a shorter budget or switching JSON style cannot produce the gain on its own."
+  },
+  "reported_without_gate": ["strict_whole_json for base and candidate", "paired wins and losses with exact McNemar p-value", "median and maximum output tokens for base and candidate", "distractor-wording accuracy per subtype", "kept-target counts and n/d-in-text fraction per subtype", "training-case fit on 20 training prompts"],
+  "control": "Repeat the first generation in every inference worker and require identical tokens. Oracle trailing-JSON responses (bare and fenced) must pass scoring, and near-miss forms (answer only in prose, wrong key, earlier JSON object followed by prose, unterminated JSON, non-JSON fence label) must fail. The candidate must restore every adapter tensor exactly and reproduce final validation loss within 1e-5 in a fresh process.",
+  "execution": "Two frozen stages. Stage A (harvest): five base workers generate the 280 prompt responses in chunks of 56, then one base worker evaluates the fresh test; targets are filtered and the run waits with status awaiting_review. Stage B (train), only after a matching recorded human review: one train worker and one candidate-512 worker. No automatic retries, sampling sweeps, development-score-driven checkpoint selection or hyperparameter search.",
+  "resources": {"mlx_memory_limit_gib": 4, "rss_limit_gib": 4, "run_timeout_seconds": 600, "train_timeout_seconds": 1800, "minimum_free_disk_gib": 4, "swap_growth_limit_mib": 256, "swap_growth_grace_seconds": 5},
+  "resource_note": "019 training peaked at about 3.71 GiB MLX allocation despite the 3 GiB soft limit. 020 declares 4 GiB and adds a hard probe check, since its sequences are about five times longer. This is a 24 GiB development-host budget and does not certify the 8 GiB target.",
+  "preflight": {"swap_samples": 6, "sample_interval_seconds": 1, "maximum_swap_increase_mib": 64},
+  "resource_scope": "Harvest estimate at about 90 tokens per second: 56 prompts at up to 512 tokens is at most about 320 seconds per worker; 48 test cases about 275 seconds. Training at about 700-token sequences is unmeasured; the 1800-second timeout produces a recorded stop, not a retry.",
+  "decision": "A pass is preliminary single-seed evidence that self-training on verified reasoning improves this skill at a fixed 512-token budget. It requires a declared replication with two more training seeds and a fresh test before any A-to-B forgetting experiment. A headroom stop redirects task choice. A fail is preserved; the gate is not altered and training is not extended automatically."
+}

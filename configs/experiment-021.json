@@ -1,0 +1,60 @@
+{
+  "id": "021",
+  "status": "draft_not_launched",
+  "declared_date": "2026-10-23",
+  "question": "When the unchanged 4-bit base learns a new invented-label skill with a small adapter, does replaying 25% of updates from an earlier skill reduce forgetting of that skill without hurting the new one, on fresh items, data splits and training seeds?",
+  "motivation": "Exploration with core1.quick (data seed 7, training seeds 1-3, 40 retention items) showed retention falling from 75% to 55% without replay, versus 70% at 10% replay and 75% at 25%, with label learning at 90-95%. That exploration chose this design, so 021 uses fresh categories, items, labels, wordings and seeds, and a larger retention probe.",
+  "scope": "Exploration-informed confirmation of a two-skill replay effect in one model, one adapter scope and one pair of tasks. No claim about longer skill sequences, other tasks, CRI, execution or 8 GiB deployment. Replay against forgetting is established prior work, not a Cora Labs method.",
+  "model_policy": "Use only the existing pinned Qwen3.5-2B baseline and its verified manifest. No downloads, architecture changes, full-weight training or baseline replacement.",
+  "model": {"model_id": "mlx-community/Qwen3.5-2B-4bit", "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207", "quantization_bits": 4},
+  "tasks": {
+    "new_skill": "Invented category labels (tesk, morv, blin, yaro, qued) for five fresh categories (clothing, furniture, profession, tree, sport), 33 items each. Per data seed, 25 items per category train and 8 per category are held out (40 test items). Three fresh question wordings. Five-way choice, chance 20%.",
+    "earlier_skill": "Short-answer count ratio as a reduced fraction, with two fresh wordings. 80 retention test items and a disjoint replay pool of training items per data seed. Five-way choice (the correct fraction and four distinct distractors). Answer values exclude the exploration retention answers.",
+    "freshness": "No category, item, label or wording overlaps core1.quick. Exploration seeds 1-3 and 7 are not used."
+  },
+  "data": {
+    "generator": "core1/experiment_021.py, revision replay-021-v1",
+    "bank_path": "data/generated/replay-021.jsonl",
+    "review_path": "data/generated/replay-021-reviews.json",
+    "data_seeds": [211, 212, 213],
+    "training_seeds": [21, 22, 23]
+  },
+  "approval_policy": "PROPOSED, requires founder adoption before launch: a human reviewer reads the generator source and a deterministic audit sample of 10 label records and 10 ratio records, then records accept or reject bound to the generator and bank SHA-256 hashes. Automated checks or assistant inspection never count as approval. If the founder declines this policy, every record must be reviewed individually instead.",
+  "arms": {"replay_fractions": [0.0, 0.1, 0.25], "primary_comparison": "0.25 versus 0.0", "secondary": "0.1 is reported, not gated"},
+  "training": {
+    "num_layers": 4,
+    "fine_tune_type": "lora",
+    "lora_parameters": {"rank": 8, "scale": 8.0, "dropout": 0.0, "keys": ["mlp.up_proj", "mlp.down_proj"]},
+    "learning_rate": 0.0001,
+    "updates": 400,
+    "batch_size": 1,
+    "gradient_clip_norm": 1.0,
+    "loss_projection": "selected",
+    "replay": "Each update draws a replay example with probability equal to the arm's replay fraction, otherwise a new-skill example, from the same 400-update budget. Training seed fixes update order and replay draws; data seed fixes items and splits.",
+    "selection": "Final weights only. No checkpoint selection, early stopping or hyperparameter search."
+  },
+  "measurement": {
+    "likelihood": "Each test item is correct when its gold answer has the lowest summed negative log-likelihood (answer tokens plus end-of-turn) among its five choices, using the chat template with thinking disabled. No generation.",
+    "generation": "Greedy, at most 12 tokens, on the first 20 shuffled label test items, exact match after stripping whitespace, quotes and a trailing period. Reported, not gated.",
+    "before": "Measured once per data seed on the untouched base. LoRA initializes to a zero update, so this equals every arm's starting point."
+  },
+  "metrics": {
+    "learning": "Label-test likelihood accuracy after training.",
+    "forgetting": "Retention likelihood accuracy before minus after, per run.",
+    "replay_benefit": "Per paired run (same data seed and training seed), retention after with 25% replay minus retention after with no replay. Nine pairs."
+  },
+  "inconclusive_stop": {"rule": "If the no-replay arm's mean forgetting is below 0.05, report insufficient forgetting: inconclusive, neither pass nor fail.", "minimum_mean_forgetting_without_replay": 0.05},
+  "gate": {
+    "minimum_mean_replay_benefit": 0.10,
+    "maximum_permutation_p": 0.05,
+    "minimum_mean_learning_each_arm": 0.85,
+    "maximum_learning_cost": 0.05,
+    "rationale": "Pass requires that 25% replay retains at least 10 points more than no replay on average across nine seed pairs, with an exact one-sided paired sign-flip permutation p of at most 0.05 over all 512 sign assignments. Every arm must still learn (mean label accuracy at least 85%), and replay may cost at most 5 points of mean label accuracy relative to no replay."
+  },
+  "reported_without_gate": ["10% replay arm and its paired benefit", "generation accuracy per arm", "per-data-seed means", "training loss first and last 25 updates", "time and memory per worker"],
+  "execution": "One frozen plan. Three before-workers (one per data seed), then 27 training workers (3 data seeds x 3 training seeds x 3 arms) in a fixed declared order, each a fresh guarded process. No automatic retries; any stopped worker makes the run incomplete and is preserved.",
+  "resources": {"mlx_memory_limit_gib": 2.5, "rss_limit_gib": 4, "run_timeout_seconds": 600, "minimum_free_disk_gib": 4, "swap_growth_limit_mib": 256, "swap_growth_grace_seconds": 5},
+  "preflight": {"swap_samples": 6, "sample_interval_seconds": 1, "maximum_swap_increase_mib": 64},
+  "resource_scope": "Exploration measured about 1.35-1.43 GiB peak MLX allocation and 2-3 minutes per run. Estimate: about 75 minutes in total. The memory footprint is consistent with the 8 GiB target, but this run on the 24 GiB host does not certify it.",
+  "decision": "A pass is evidence that replay reduces forgetting for this skill pair and setup, across three fresh data splits. It does not establish longer sequences or other skills; a following experiment should add a third skill. A fail or inconclusive result is preserved without changing the gate or rerunning."
+}
