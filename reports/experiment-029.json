@@ -1,0 +1,182 @@
+{
+  "id": "029",
+  "recorded_date": "2026-12-28",
+  "question": "How many changes can a memory survive when it may only keep a small written record and never sees an old message again?",
+  "verdict": {
+    "overall": "not a full pass: two of three marks met",
+    "mark_1_mistakes": "met. Core 1 with the big model made 9 mistakes in 14,400 messages, the big model three times 51 (share 0.18, 0.08 to 0.32), two different big models 24 (share 0.38, 0.15 to 0.89)",
+    "mark_2_perfect_memories": "missed. 39 of 48 against 21 (lead 37.5 points, 22.9 to 52.1) but only against 36 for two different big models (lead 6.2 points, -10.4 to 22.9)",
+    "mark_3_questions": "met. 7.0 questions per 100 messages, limit 15; but see the note on new kinds",
+    "added_after_seeing_results": "The big model reading five times asks about as many questions (6.3 per 100) and made 20 mistakes with 35 perfect memories. Share 0.45, interval 0.18 to 1.00: a lead that is not certain"
+  },
+  "by_method": {
+    "all3": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 9,
+      "mistakes_per_100": 0.063,
+      "memories_without_mistake": 39,
+      "questions_per_100": 6.97,
+      "facts_right_after_300": 99.8
+    },
+    "trio": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 51,
+      "mistakes_per_100": 0.356,
+      "memories_without_mistake": 21,
+      "questions_per_100": 4.07,
+      "facts_right_after_300": 98.4
+    },
+    "mix": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 24,
+      "mistakes_per_100": 0.167,
+      "memories_without_mistake": 36,
+      "questions_per_100": 7.22,
+      "facts_right_after_300": 99.5
+    },
+    "five": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 20,
+      "mistakes_per_100": 0.139,
+      "memories_without_mistake": 35,
+      "questions_per_100": 6.3,
+      "facts_right_after_300": 99.7
+    },
+    "solo": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 203,
+      "mistakes_per_100": 1.447,
+      "memories_without_mistake": 2,
+      "questions_per_100": 0.0,
+      "facts_right_after_300": 93.7
+    },
+    "pair": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 122,
+      "mistakes_per_100": 0.881,
+      "memories_without_mistake": 0,
+      "questions_per_100": 4.21,
+      "facts_right_after_300": 89.5
+    },
+    "auto3": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 109,
+      "mistakes_per_100": 0.772,
+      "memories_without_mistake": 8,
+      "questions_per_100": 0,
+      "facts_right_after_300": 96.4
+    },
+    "more": {
+      "histories": 48,
+      "messages": 14400,
+      "mistakes": 156,
+      "mistakes_per_100": 1.104,
+      "memories_without_mistake": 11,
+      "questions_per_100": 0,
+      "facts_right_after_300": 95.8
+    },
+    "all3_second_core1": {
+      "histories": 24,
+      "messages": 7200,
+      "mistakes": 2,
+      "mistakes_per_100": 0.028,
+      "memories_without_mistake": 22,
+      "questions_per_100": 7.12,
+      "facts_right_after_300": 99.8
+    }
+  },
+  "practised_and_new_kinds": {
+    "practised (13,619 messages), mistakes and questions per 100": {
+      "all3": [
+        1,
+        1.77
+      ],
+      "five": [
+        16,
+        5.44
+      ],
+      "trio": [
+        40,
+        3.44
+      ],
+      "mix": [
+        14,
+        6.63
+      ],
+      "solo": [
+        169,
+        0
+      ],
+      "pair": [
+        20,
+        1.42
+      ]
+    },
+    "new (781 messages), mistakes and questions per 100": {
+      "all3": [
+        8,
+        97.7
+      ],
+      "five": [
+        4,
+        21.25
+      ],
+      "trio": [
+        11,
+        14.98
+      ],
+      "mix": [
+        10,
+        17.54
+      ],
+      "solo": [
+        34,
+        0
+      ],
+      "pair": [
+        102,
+        52.75
+      ]
+    }
+  },
+  "computing": {
+    "written_tokens": {
+      "all3": "3.1 million by the big model, 0.3 million by Core 1",
+      "trio": "9.4 million",
+      "five": "15.5 million",
+      "mix": "5.9 million by Qwen4-35B, 15.3 million by gpt-oss-120b",
+      "pair": "0.3 million by Core 1"
+    },
+    "pair_seconds_for_all_48": 415
+  },
+  "long_histories": "Core 1's pair with a person over 8 histories of 1,500 messages: 33 mistakes in 12,000 messages, no perfect memory, 99.0 of 100 facts right at the end, 4.2 questions per 100",
+  "what_it_shows": [
+    "Readers that were made in different ways rarely make the same mistake. On kinds of change it had practised, a small practised reader next to a big model leaves 1 unnoticed mistake in 13,619 messages, with a third to a half of the rivals' questions.",
+    "On kinds nobody practised there is no lead. Core 1's team asks a person about 98 of 100 such messages; of the 18 it wrote down without asking, 8 were wrong. It notices what it does not know but learns nothing from the answer.",
+    "Core 1's pair without the big model is not enough: 122 mistakes, no perfect memory."
+  ],
+  "faults_found_afterwards": [
+    "New kinds were 8.7% of the changes (781 of 8,972), not the planned quarter. At a quarter all3 would ask about 16.6 questions per 100 and miss mark 3.",
+    "The solved examples for the big models cover 42 of 65 practised kinds, among them all 30 that occur in the test.",
+    "17 of trio's 51 mistakes are swaps, several of them loosely worded. Without any swap the share is 0.26 (0.11 to 0.52).",
+    "10 of trio's 51 mistakes follow from earlier ones. Counting only the first mistake of each history the share is 0.33 (0.15 to 0.54).",
+    "The person step corrects only the lines a confirm or recap message names; this counted against trio twice and never against all3."
+  ],
+  "always_say": [
+    "invented worlds, worded by a model; practice comes from the same generator and rules, with other settings and another writer",
+    "the person is simulated and never wrong: if they were wrong 2.3% of the time mark 1 against trio would be lost, at 10% both would be equal",
+    "with nobody to ask: 109 against 156 mistakes, 8 against 11 perfect memories",
+    "checks by models are not human approval",
+    "this does not mean memory is solved"
+  ],
+  "checked_by": "three independent model readers: a recount from the raw files (equal), a search for unfairness (none that favours Core 1) and a search for leaks (none)",
+  "plan": "configs/experiment-029.json",
+  "files": "runs/029 (not in source control)"
+}

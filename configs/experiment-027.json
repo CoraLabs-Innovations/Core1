@@ -1,0 +1,60 @@
+{
+  "id": "027",
+  "status": "declared before any run; MASSIVE and Web of Science not yet downloaded",
+  "declared_at": "2026-12-28T03:20:00Z",
+  "approval": "Founder asked for the work to continue overnight with Claude making the decisions (project thread, 2026-12-28 01:43 UTC) and removed the 50 USD limit.",
+  "why": "Experiment 026 led the best rival by 4.8 points where 5 were needed (interval 3.8 to 5.8). That result stands as a miss. This is a new test on new data, not a second look at the old one.",
+  "same_as_026": [
+    "rounds, prompts, rivals, settings chosen on held-back kinds, main score, interval",
+    "Qwen3.5-4B, rank 16 adapter, learning rate 0.0001, 9600 practice rounds, three training runs"
+  ],
+  "changed": {
+    "practice": [
+      "CLINC150",
+      "Banking77",
+      "ABCD",
+      "LEDGAR"
+    ],
+    "final_test": [
+      "MASSIVE en-US (requests to an assistant, CC BY 4.0)",
+      "Web of Science WOS-46985 (paper abstracts, 134 areas, MIT-style notice)"
+    ],
+    "rivals": "The practised scorer also gets the four practice datasets, and every rival's setting is chosen on all four."
+  },
+  "data_rule": "A final dataset is used only if a plain classifier recognises at least 80% of cases (15 kinds, 20 examples each). If not, DBpedia classes (level 3) replaces it. This check scores no method of the test.",
+  "pass_mark": "Exactly that of experiment 026: with 30 random reviewed cases, at least 5 points over the best rival on average, ahead on each dataset, ahead in all three runs, 95% interval above zero, plain accuracy above doing nothing and no lower than the best rival, unchanged cases down by at most 5 points.",
+  "best_rival": "The highest-scoring of all rivals on the final datasets, Gemma 12B with and without its own guess of the rule included.",
+  "one_look": "The final datasets are scored once, with the recipe above. If it misses, it is reported as a miss.",
+  "amendments": [
+    {
+      "at": "2026-12-28T03:17Z",
+      "seen_so_far": "MASSIVE kind counts only (49 kinds kept).",
+      "changes": [
+        "The Web of Science site refused the download, so the declared replacement, DBpedia classes level 3 (articles from an encyclopaedia, 219 classes), is used."
+      ]
+    },
+    {
+      "at": "2026-12-28T03:27Z",
+      "seen_so_far": "No score on MASSIVE or DBpedia.",
+      "changes": [
+        "The first practice runs ran out of card memory on long texts before finishing a step count worth keeping. Long batches now pass through in smaller groups whose gradients add up to the same batch.",
+        "Round one is now complete: its strongest rival is Gemma 12B with its own guess of the rule (82.7), so its lead is 2.9, not 4.8."
+      ]
+    },
+    {
+      "at": "2026-12-28T04:00Z",
+      "seen_so_far": "No score of any method on MASSIVE or DBpedia.",
+      "changes": [
+        "A tougher rival joins the test and the pass mark: Gemma 12B, Gemma 12B with its own guess, and the practised scorer deciding together (core1/combined_rival.py), weights and bias chosen on held-back kinds. The lead over the best single rival is reported next to it.",
+        "Texts shared between MASSIVE and the practice datasets are counted. If there are any, the MASSIVE scores are also given for kinds without a close CLINC150 counterpart."
+      ]
+    },
+    {
+      "at": "2026-12-28T04:05Z",
+      "seen_so_far": "No score of any method on MASSIVE or DBpedia.",
+      "changes": [
+        "102 of 8722 MASSIVE texts also appear in CLINC150; none are shared with the other practice datasets, and DBpedia shares none. MASSIVE scores will also be given separately for rounds whose first moved kind has a CLINC150 kind with centre similarity of 0.7 or more (29 of 49 kinds) and for the rest."
+      ]
+    }
+  ]
+}

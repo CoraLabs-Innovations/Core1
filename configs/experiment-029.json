@@ -1,0 +1,72 @@
+{
+ "id": "029",
+ "status": "fixed: written before any message of the final test was scored by any method",
+ "drafted_at": "2026-12-28T15:12Z",
+ "fixed_at": "2026-12-28T18:29Z",
+ "question": "How many changes can a memory survive when it may only keep a small written record and never sees an old message again?",
+ "idea": "Readers that were made in different ways rarely make the same mistake. A message is written into the record only when all readers, working apart, arrive at the same new record. Otherwise the memory says that it is not sure.",
+ "world": "Invented settings with people, items, meetings, stocks, duties and groups. A program works out the true record after every message. Messages are worded by a language model.",
+ "core1": "Qwen3.5-4B with a small adapter, practised on invented settings only: ad-e answers with the changed lines, ad-q with operations that a program carries out. Neither thinks step by step.",
+ "practice_writers": [
+  "Qwen3.8-27B",
+  "Qwen4-35B"
+ ],
+ "test_writer": "gpt-oss-120b, which wrote no practice message",
+ "seen_so_far": {
+  "development": "12 histories of 300 messages, a quarter of the changes of 8 kinds never practised. All choices below were made on these.",
+  "numbers": {
+   "Core 1 pair + Qwen4-35B, a person answers when they differ": "0 mistakes in 3,600 messages, 12 of 12 memories perfect, 10.5 questions per 100 messages",
+   "Qwen4-35B three times, a person answers when the three differ": "15 mistakes, 4 of 12 perfect, 3.9 questions per 100",
+   "Qwen4-35B twice, the same": "21 mistakes, 3 of 12 perfect, 3.3 questions per 100",
+   "Core 1 pair alone, a person answers": "26 mistakes, 2 of 12 perfect, 9.4 questions per 100",
+   "Qwen4-35B once, nobody to ask": "58 mistakes, 0 of 12 perfect, 94.5 of 100 facts right after 300",
+   "nobody to ask: Core 1 pair + Qwen4-35B, then two more readings and the commonest answer": "30 mistakes, 96.5 of 100 facts right",
+   "nobody to ask: Qwen4-35B twice, then three more readings and the commonest answer": "45 mistakes, 95.5 of 100 facts right"
+  },
+  "a_draft_rule_that_was_met": "The draft said to stop if a strong model with step-by-step notes stays above 90 after 100 and 300 messages. On clearer messages Qwen4-35B does (98.2 and 94.5), so a lead in facts right after 300 messages is no longer the question. The question is now how many mistakes pass unnoticed and how many memories stay perfect. This change was made after seeing development results and before the final test.",
+  "real_histories": "Core 1 after the first training run: 13.7 of 100 changes right on the people files. These files are therefore development data, not sealed."
+ },
+ "final_test": {
+  "data": "fin.json: 48 histories of 300 messages in new settings with new group names, written by gpt-oss-120b. A quarter of the changes are of 12 kinds invented by an independent agent after all practice messages were written. Whoever tuned Core 1 has not seen these kinds or their messages.",
+  "clear_messages": "A message stays when gpt-oss-120b or Qwen3.8-27B, reading blind, writes down exactly what was meant. The others are replaced by the plain fact. The main rival, Qwen4-35B, has no part in this.",
+  "methods": {
+   "all3": "core edit + core operations + Qwen4-35B operations; a person answers when they differ",
+   "trio": "Qwen4-35B operations + edit + operations with another seed; a person answers when they differ",
+   "mix": "Qwen4-35B operations + edit + gpt-oss-120b operations; a person answers when they differ. Two big models of different make, to see whether any second model would do",
+   "auto3": "all3, but instead of a person two more Qwen4-35B readings and the commonest record",
+   "more": "Qwen4-35B twice, then three more readings and the commonest record",
+   "pair": "core edit + core operations; a person answers when they differ",
+   "solo": "Qwen4-35B operations once"
+  },
+  "big_models": "high thinking, all rules, one solved example of every practised kind; the final kinds have no example for anybody. The core readers get no rules and no examples",
+  "person": "simulated: always gives the right change. The number of questions is always reported next to the mistakes",
+  "measure": "mistakes per 100 messages (the record after the message is not what the message asks for, given the record before it); memories without any mistake; questions per 100 messages; facts right after 300",
+  "pass": [
+   "all3 makes at most half as many mistakes per 100 messages as trio and as mix, and the upper end of each 95% interval over whole histories is below 1",
+   "all3 has more perfect memories than trio and than mix, lower end of each 95% interval above 0",
+   "all3 asks at most 15 questions per 100 messages"
+  ],
+  "also_reported": [
+   "auto3 against more: share of mistakes, with interval",
+   "pair against trio: facts right after 300, questions, computing time",
+   "a second, separately trained Core 1 (ad-s2e, ad-s2o) in all3 on the first 24 histories",
+   "pair on 8 histories of 1,500 messages in which mistakes stay",
+   "practised and new kinds apart"
+  ]
+ },
+ "always_say": [
+  "invented worlds, worded by a model; the practice comes from the same generator and rules, with other settings, another writer and without the final kinds",
+  "a pass is not a claim that memory is solved",
+  "all3 asks more questions than the big model does",
+  "the person is simulated and never wrong",
+  "which rivals and which thinking settings were run",
+  "message checks by models are not human approval"
+ ],
+ "changes_after_fixing": [
+  "18:41Z: the program that carries out operations stopped with an error when an answer put a person's name on a meeting. Such a line now counts as unusable, for every method. The runs that Core 1 takes part in were stopped after about 10% and started again from the beginning; no score had been looked at. No right answer changed.",
+  "21:30Z, found by the independent checks after scoring: the plan says a quarter of the changes are of new kinds. In fin.json it is 781 of 8,972 changes (8.7%), because the generator draws again when a kind does not fit the moment. At a true quarter all3 would ask about 16.6 questions per 100 and miss the limit of 15. This must be reported with the result.",
+  "21:30Z, same source: the solved examples given to the big model cover 42 of the 65 practised kinds, not all. They cover all 30 practised kinds that occur in the final test.",
+  "18:41Z note, made exact: trio, more, solo and mix were not started again after the repair. The only difference is a check that refuses a value of another kind; none of them stopped or stored such a value.",
+  "21:35Z, added after the results of all3 and trio were seen, so exploratory: five = Qwen4-35B read five times, a person answers when they differ. It asks: does the lead stay when the big model may ask as many questions?"
+ ]
+}

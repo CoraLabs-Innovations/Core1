@@ -1,0 +1,1162 @@
+{
+  "recorded_at": "2026-12-27T04:29:27.770500+00:00",
+  "verdict": "Core 1 did not win. With replay it is within 3 points of GLiNER2.5-Decide on accuracy and forgetting (a tie under the declared 5-point rule), and without replay it forgets far more.",
+  "runs": [
+    {
+      "arm": "core1-linux-plain",
+      "seed": 1,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.24113475177304966,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9416666666666667,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.5666666666666667,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.1700280583613917,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8666666666666667,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.625,
+            "learned": 0.65,
+            "final": 0.21666666666666667,
+            "forgotten": 0.43333333333333335
+          },
+          "card_issue": {
+            "macro_f1": 0.15517241379310345,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.4,
+            "learned": 0.7166666666666667,
+            "final": 0.45,
+            "forgotten": 0.26666666666666666
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.31135531135531136,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.8723404255319149,
+            "answered_alone": 0.1702127659574468,
+            "correct_when_alone": 0.25,
+            "untrained": 0.7659574468085106,
+            "learned": 0.851063829787234,
+            "final": 0.3191489361702128,
+            "forgotten": 0.5319148936170213
+          },
+          "refund": {
+            "macro_f1": 0.3939393939393939,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.275,
+            "correct_when_alone": 0.7272727272727273,
+            "untrained": 0.6,
+            "learned": 0.65,
+            "final": 0.65,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.44049645390070924,
+        "forgetting": 0.3079787234042553
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "core1-linux-plain",
+      "seed": 2,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.19105506667876257,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9416666666666667,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.325,
+            "forgotten": 0.24166666666666664
+          },
+          "account_issue": {
+            "macro_f1": 0.23560503823661716,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8333333333333334,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.6083333333333333,
+            "learned": 0.6333333333333333,
+            "final": 0.225,
+            "forgotten": 0.4083333333333333
+          },
+          "card_issue": {
+            "macro_f1": 0.15517241379310345,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.45,
+            "learned": 0.575,
+            "final": 0.45,
+            "forgotten": 0.12499999999999994
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.3561643835616438,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9787234042553191,
+            "answered_alone": 0.1276595744680851,
+            "correct_when_alone": 0.8333333333333334,
+            "untrained": 0.8297872340425532,
+            "learned": 0.8723404255319149,
+            "final": 0.5531914893617021,
+            "forgotten": 0.3191489361702128
+          },
+          "refund": {
+            "macro_f1": 0.3939393939393939,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.3,
+            "correct_when_alone": 0.6388888888888888,
+            "untrained": 0.6,
+            "learned": 0.65,
+            "final": 0.65,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.44063829787234043,
+        "forgetting": 0.27353723404255315
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "core1-linux-plain",
+      "seed": 3,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.2551602986385595,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.8833333333333333,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.36666666666666664,
+            "forgotten": 0.2
+          },
+          "account_issue": {
+            "macro_f1": 0.18594269102990035,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9333333333333333,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.6166666666666667,
+            "learned": 0.65,
+            "final": 0.2,
+            "forgotten": 0.45
+          },
+          "card_issue": {
+            "macro_f1": 0.15517241379310345,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.4666666666666667,
+            "learned": 0.7416666666666667,
+            "final": 0.45,
+            "forgotten": 0.2916666666666667
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.3561643835616438,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9574468085106383,
+            "answered_alone": 0.14893617021276595,
+            "correct_when_alone": 0.7142857142857143,
+            "untrained": 0.7659574468085106,
+            "learned": 0.8297872340425532,
+            "final": 0.5531914893617021,
+            "forgotten": 0.276595744680851
+          },
+          "refund": {
+            "macro_f1": 0.5168086899522427,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.8833333333333333,
+            "answered_alone": 0.3416666666666667,
+            "correct_when_alone": 0.6585365853658537,
+            "untrained": 0.6,
+            "learned": 0.6416666666666667,
+            "final": 0.6416666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.4423049645390071,
+        "forgetting": 0.30456560283687945
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "core1-linux-replay",
+      "seed": 1,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.40188339565157183,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.8666666666666667,
+            "answered_alone": 0.13333333333333333,
+            "correct_when_alone": 0.6875,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.6166666666666667,
+            "forgotten": -0.050000000000000044
+          },
+          "account_issue": {
+            "macro_f1": 0.40811222382820567,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.2,
+            "correct_when_alone": 0.875,
+            "untrained": 0.625,
+            "learned": 0.6583333333333333,
+            "final": 0.5833333333333334,
+            "forgotten": 0.07499999999999996
+          },
+          "card_issue": {
+            "macro_f1": 0.42785665990534144,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.875,
+            "answered_alone": 0.19166666666666668,
+            "correct_when_alone": 0.782608695652174,
+            "untrained": 0.4,
+            "learned": 0.7166666666666667,
+            "final": 0.6416666666666667,
+            "forgotten": 0.07499999999999996
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.7791353383458646,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9361702127659575,
+            "answered_alone": 0.7021276595744681,
+            "correct_when_alone": 0.9090909090909091,
+            "untrained": 0.7659574468085106,
+            "learned": 0.851063829787234,
+            "final": 0.7872340425531915,
+            "forgotten": 0.06382978723404253
+          },
+          "refund": {
+            "macro_f1": 0.5650860767139837,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.3,
+            "correct_when_alone": 0.6944444444444444,
+            "untrained": 0.6,
+            "learned": 0.6,
+            "final": 0.6,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6457801418439717,
+        "forgetting": 0.0409574468085106
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "core1-linux-replay",
+      "seed": 2,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.24113475177304966,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.5666666666666667,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.47012486871280196,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9,
+            "answered_alone": 0.24166666666666667,
+            "correct_when_alone": 0.9310344827586207,
+            "untrained": 0.6083333333333333,
+            "learned": 0.65,
+            "final": 0.6583333333333333,
+            "forgotten": -0.008333333333333304
+          },
+          "card_issue": {
+            "macro_f1": 0.5129392666157372,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.85,
+            "answered_alone": 0.4583333333333333,
+            "correct_when_alone": 0.7818181818181819,
+            "untrained": 0.45,
+            "learned": 0.7,
+            "final": 0.7083333333333334,
+            "forgotten": -0.008333333333333415
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8071135430916552,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9361702127659575,
+            "answered_alone": 0.6170212765957447,
+            "correct_when_alone": 0.896551724137931,
+            "untrained": 0.8297872340425532,
+            "learned": 0.8085106382978723,
+            "final": 0.8085106382978723,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.45761217065373166,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.9583333333333334,
+            "answered_alone": 0.2916666666666667,
+            "correct_when_alone": 0.8571428571428571,
+            "untrained": 0.6,
+            "learned": 0.6583333333333333,
+            "final": 0.6583333333333333,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6800354609929078,
+        "forgetting": -0.00416666666666668
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "core1-linux-replay",
+      "seed": 3,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.24113475177304966,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": 0.3,
+            "learned": 0.5666666666666667,
+            "final": 0.5666666666666667,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.36313131313131314,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.875,
+            "answered_alone": 0.15,
+            "correct_when_alone": 0.8888888888888888,
+            "untrained": 0.6166666666666667,
+            "learned": 0.6583333333333333,
+            "final": 0.6333333333333333,
+            "forgotten": 0.025000000000000022
+          },
+          "card_issue": {
+            "macro_f1": 0.45349484823169034,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.14166666666666666,
+            "correct_when_alone": 0.8823529411764706,
+            "untrained": 0.4666666666666667,
+            "learned": 0.5916666666666667,
+            "final": 0.6416666666666667,
+            "forgotten": -0.050000000000000044
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8718181818181818,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9574468085106383,
+            "answered_alone": 0.5531914893617021,
+            "correct_when_alone": 0.9230769230769231,
+            "untrained": 0.7659574468085106,
+            "learned": 0.8723404255319149,
+            "final": 0.8723404255319149,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.39086294416243655,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.8833333333333333,
+            "answered_alone": 0.38333333333333336,
+            "correct_when_alone": 0.6956521739130435,
+            "untrained": 0.6,
+            "learned": 0.6416666666666667,
+            "final": 0.6416666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6711347517730497,
+        "forgetting": -0.0062500000000000056
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-plain",
+      "seed": 1,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.309700555854402,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9,
+            "answered_alone": 0.16666666666666666,
+            "correct_when_alone": 0.65,
+            "untrained": 0.525,
+            "learned": 0.5333333333333333,
+            "final": 0.5333333333333333,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.5110001806394856,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8833333333333333,
+            "answered_alone": 0.21666666666666667,
+            "correct_when_alone": 0.5769230769230769,
+            "untrained": 0.43333333333333335,
+            "learned": 0.6333333333333333,
+            "final": 0.49166666666666664,
+            "forgotten": 0.14166666666666666
+          },
+          "card_issue": {
+            "macro_f1": 0.5668788307402168,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.5166666666666667,
+            "correct_when_alone": 0.8548387096774194,
+            "untrained": 0.6333333333333333,
+            "learned": 0.7083333333333334,
+            "final": 0.7333333333333333,
+            "forgotten": -0.02499999999999991
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8297101449275363,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9148936170212766,
+            "answered_alone": 0.48936170212765956,
+            "correct_when_alone": 0.8260869565217391,
+            "untrained": 0.6170212765957447,
+            "learned": 0.8723404255319149,
+            "final": 0.8297872340425532,
+            "forgotten": 0.042553191489361764
+          },
+          "refund": {
+            "macro_f1": 0.5145089285714286,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.2,
+            "correct_when_alone": 0.5833333333333334,
+            "untrained": 0.675,
+            "learned": 0.5166666666666667,
+            "final": 0.5166666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6209574468085106,
+        "forgetting": 0.03980496453900713
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-plain",
+      "seed": 2,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.23885918003565063,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9416666666666667,
+            "answered_alone": 0.05,
+            "correct_when_alone": 1.0,
+            "untrained": 0.525,
+            "learned": 0.5666666666666667,
+            "final": 0.5583333333333333,
+            "forgotten": 0.008333333333333304
+          },
+          "account_issue": {
+            "macro_f1": 0.2714538067479244,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9416666666666667,
+            "answered_alone": 0.03333333333333333,
+            "correct_when_alone": 0.5,
+            "untrained": 0.43333333333333335,
+            "learned": 0.6666666666666666,
+            "final": 0.6,
+            "forgotten": 0.06666666666666665
+          },
+          "card_issue": {
+            "macro_f1": 0.16718047527296082,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.041666666666666664,
+            "correct_when_alone": 0.4,
+            "untrained": 0.6333333333333333,
+            "learned": 0.725,
+            "final": 0.4583333333333333,
+            "forgotten": 0.26666666666666666
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.453153704837722,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.8936170212765957,
+            "answered_alone": 0.19148936170212766,
+            "correct_when_alone": 0.4444444444444444,
+            "untrained": 0.6170212765957447,
+            "learned": 0.8723404255319149,
+            "final": 0.5957446808510638,
+            "forgotten": 0.27659574468085113
+          },
+          "refund": {
+            "macro_f1": 0.39086294416243655,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.95,
+            "answered_alone": 0.26666666666666666,
+            "correct_when_alone": 0.8125,
+            "untrained": 0.675,
+            "learned": 0.6416666666666667,
+            "final": 0.6416666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.5708156028368794,
+        "forgetting": 0.15456560283687942
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-plain",
+      "seed": 3,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.26044226044226043,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.825,
+            "answered_alone": 0.4,
+            "correct_when_alone": 0.6666666666666666,
+            "untrained": 0.525,
+            "learned": 0.5666666666666667,
+            "final": 0.575,
+            "forgotten": -0.008333333333333304
+          },
+          "account_issue": {
+            "macro_f1": 0.5738288027761712,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.3333333333333333,
+            "correct_when_alone": 0.725,
+            "untrained": 0.43333333333333335,
+            "learned": 0.7,
+            "final": 0.6083333333333333,
+            "forgotten": 0.09166666666666667
+          },
+          "card_issue": {
+            "macro_f1": 0.5285411539513263,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.85,
+            "answered_alone": 0.4583333333333333,
+            "correct_when_alone": 0.6727272727272727,
+            "untrained": 0.6333333333333333,
+            "learned": 0.7083333333333334,
+            "final": 0.6583333333333333,
+            "forgotten": 0.050000000000000044
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8081632653061225,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.8723404255319149,
+            "answered_alone": 0.8723404255319149,
+            "correct_when_alone": 0.8536585365853658,
+            "untrained": 0.6170212765957447,
+            "learned": 0.8085106382978723,
+            "final": 0.8085106382978723,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.49103355904457174,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.25,
+            "correct_when_alone": 0.7,
+            "untrained": 0.675,
+            "learned": 0.525,
+            "final": 0.525,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6350354609929078,
+        "forgetting": 0.033333333333333354
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-replay",
+      "seed": 1,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.3591612325789541,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.19166666666666668,
+            "correct_when_alone": 0.5652173913043478,
+            "untrained": 0.525,
+            "learned": 0.55,
+            "final": 0.5583333333333333,
+            "forgotten": -0.008333333333333304
+          },
+          "account_issue": {
+            "macro_f1": 0.5703292747509874,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.25,
+            "correct_when_alone": 0.6,
+            "untrained": 0.43333333333333335,
+            "learned": 0.6833333333333333,
+            "final": 0.575,
+            "forgotten": 0.10833333333333339
+          },
+          "card_issue": {
+            "macro_f1": 0.5420254360145851,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8083333333333333,
+            "answered_alone": 0.6166666666666667,
+            "correct_when_alone": 0.7702702702702703,
+            "untrained": 0.6333333333333333,
+            "learned": 0.7583333333333333,
+            "final": 0.7166666666666667,
+            "forgotten": 0.04166666666666663
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8718181818181818,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9148936170212766,
+            "answered_alone": 0.5319148936170213,
+            "correct_when_alone": 0.84,
+            "untrained": 0.6170212765957447,
+            "learned": 0.8723404255319149,
+            "final": 0.8723404255319149,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.5515952860017247,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.8916666666666667,
+            "answered_alone": 0.275,
+            "correct_when_alone": 0.6060606060606061,
+            "untrained": 0.675,
+            "learned": 0.5666666666666667,
+            "final": 0.5666666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6578014184397163,
+        "forgetting": 0.03541666666666668
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-replay",
+      "seed": 2,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.4375,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.30833333333333335,
+            "correct_when_alone": 0.7837837837837838,
+            "untrained": 0.525,
+            "learned": 0.45,
+            "final": 0.65,
+            "forgotten": -0.2
+          },
+          "account_issue": {
+            "macro_f1": 0.5867217636229989,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.30833333333333335,
+            "correct_when_alone": 0.8108108108108109,
+            "untrained": 0.43333333333333335,
+            "learned": 0.6416666666666667,
+            "final": 0.7083333333333334,
+            "forgotten": -0.06666666666666665
+          },
+          "card_issue": {
+            "macro_f1": 0.47393537610592396,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8416666666666667,
+            "answered_alone": 0.3333333333333333,
+            "correct_when_alone": 0.75,
+            "untrained": 0.6333333333333333,
+            "learned": 0.7083333333333334,
+            "final": 0.5333333333333333,
+            "forgotten": 0.17500000000000004
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8722826086956521,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9148936170212766,
+            "answered_alone": 0.723404255319149,
+            "correct_when_alone": 0.8823529411764706,
+            "untrained": 0.6170212765957447,
+            "learned": 0.851063829787234,
+            "final": 0.8723404255319149,
+            "forgotten": -0.021276595744680882
+          },
+          "refund": {
+            "macro_f1": 0.551337359792925,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.85,
+            "answered_alone": 0.5,
+            "correct_when_alone": 0.7,
+            "untrained": 0.675,
+            "learned": 0.675,
+            "final": 0.675,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6878014184397163,
+        "forgetting": -0.028235815602836875
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "gliner-replay",
+      "seed": 3,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.4987974987974988,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.8583333333333333,
+            "answered_alone": 0.6,
+            "correct_when_alone": 0.8055555555555556,
+            "untrained": 0.525,
+            "learned": 0.575,
+            "final": 0.6833333333333333,
+            "forgotten": -0.10833333333333339
+          },
+          "account_issue": {
+            "macro_f1": 0.49283821636762815,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9,
+            "answered_alone": 0.39166666666666666,
+            "correct_when_alone": 0.7659574468085106,
+            "untrained": 0.43333333333333335,
+            "learned": 0.7083333333333334,
+            "final": 0.6583333333333333,
+            "forgotten": 0.050000000000000044
+          },
+          "card_issue": {
+            "macro_f1": 0.5769675925925926,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.875,
+            "answered_alone": 0.5,
+            "correct_when_alone": 0.7833333333333333,
+            "untrained": 0.6333333333333333,
+            "learned": 0.7166666666666667,
+            "final": 0.7083333333333334,
+            "forgotten": 0.008333333333333304
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.8485964104924069,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9361702127659575,
+            "answered_alone": 0.8297872340425532,
+            "correct_when_alone": 0.9230769230769231,
+            "untrained": 0.6170212765957447,
+            "learned": 0.851063829787234,
+            "final": 0.851063829787234,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.5434428138830654,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.19166666666666668,
+            "correct_when_alone": 0.6086956521739131,
+            "untrained": 0.675,
+            "learned": 0.5916666666666667,
+            "final": 0.5916666666666667,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6985460992907802,
+        "forgetting": -0.012500000000000011
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "tfidf",
+      "seed": 1,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.4888888888888889,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.8666666666666667,
+            "answered_alone": 0.09166666666666666,
+            "correct_when_alone": 0.9090909090909091,
+            "untrained": null,
+            "learned": 0.7166666666666667,
+            "final": 0.7166666666666667,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.18421052631578946,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.1,
+            "correct_when_alone": 0.75,
+            "untrained": null,
+            "learned": 0.5833333333333334,
+            "final": 0.5833333333333334,
+            "forgotten": 0.0
+          },
+          "card_issue": {
+            "macro_f1": 0.4043010752688172,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.9416666666666667,
+            "answered_alone": 0.0,
+            "correct_when_alone": null,
+            "untrained": null,
+            "learned": 0.7333333333333333,
+            "final": 0.7333333333333333,
+            "forgotten": 0.0
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.7994310099573257,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.9574468085106383,
+            "answered_alone": 0.40425531914893614,
+            "correct_when_alone": 0.8947368421052632,
+            "untrained": null,
+            "learned": 0.8085106382978723,
+            "final": 0.8085106382978723,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.6024242424242424,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.9583333333333334,
+            "answered_alone": 0.24166666666666667,
+            "correct_when_alone": 0.8275862068965517,
+            "untrained": null,
+            "learned": 0.6583333333333333,
+            "final": 0.6583333333333333,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.7000354609929078,
+        "forgetting": 0.0
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "tfidf",
+      "seed": 2,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.37306397306397304,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.008333333333333333,
+            "correct_when_alone": 1.0,
+            "untrained": null,
+            "learned": 0.6333333333333333,
+            "final": 0.6333333333333333,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.18421052631578946,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.9666666666666667,
+            "answered_alone": 0.05,
+            "correct_when_alone": 0.8333333333333334,
+            "untrained": null,
+            "learned": 0.5833333333333334,
+            "final": 0.5833333333333334,
+            "forgotten": 0.0
+          },
+          "card_issue": {
+            "macro_f1": 0.3845060412224591,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8416666666666667,
+            "answered_alone": 0.175,
+            "correct_when_alone": 0.8571428571428571,
+            "untrained": null,
+            "learned": 0.7,
+            "final": 0.7,
+            "forgotten": 0.0
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.723404255319149,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.851063829787234,
+            "answered_alone": 0.6808510638297872,
+            "correct_when_alone": 0.78125,
+            "untrained": null,
+            "learned": 0.723404255319149,
+            "final": 0.723404255319149,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.3939393939393939,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.9166666666666666,
+            "answered_alone": 0.3333333333333333,
+            "correct_when_alone": 0.75,
+            "untrained": null,
+            "learned": 0.65,
+            "final": 0.65,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6580141843971631,
+        "forgetting": 0.0
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    },
+    {
+      "arm": "tfidf",
+      "seed": 3,
+      "summary": {
+        "decisions": {
+          "desk": {
+            "macro_f1": 0.3589875369394835,
+            "majority": 0.5666666666666667,
+            "test_items": 120,
+            "coverage": 0.9083333333333333,
+            "answered_alone": 0.16666666666666666,
+            "correct_when_alone": 0.75,
+            "untrained": null,
+            "learned": 0.625,
+            "final": 0.625,
+            "forgotten": 0.0
+          },
+          "account_issue": {
+            "macro_f1": 0.18421052631578946,
+            "majority": 0.5833333333333334,
+            "test_items": 120,
+            "coverage": 0.925,
+            "answered_alone": 0.14166666666666666,
+            "correct_when_alone": 0.7647058823529411,
+            "untrained": null,
+            "learned": 0.5833333333333334,
+            "final": 0.5833333333333334,
+            "forgotten": 0.0
+          },
+          "card_issue": {
+            "macro_f1": 0.3853769992383854,
+            "majority": 0.45,
+            "test_items": 120,
+            "coverage": 0.8666666666666667,
+            "answered_alone": 0.1,
+            "correct_when_alone": 0.8333333333333334,
+            "untrained": null,
+            "learned": 0.7,
+            "final": 0.7,
+            "forgotten": 0.0
+          },
+          "transfer_fraud": {
+            "macro_f1": 0.5214932126696833,
+            "majority": 0.5531914893617021,
+            "test_items": 47,
+            "coverage": 0.851063829787234,
+            "answered_alone": 0.5957446808510638,
+            "correct_when_alone": 0.75,
+            "untrained": null,
+            "learned": 0.6170212765957447,
+            "final": 0.6170212765957447,
+            "forgotten": 0.0
+          },
+          "refund": {
+            "macro_f1": 0.3939393939393939,
+            "majority": 0.65,
+            "test_items": 120,
+            "coverage": 0.85,
+            "answered_alone": 0.45,
+            "correct_when_alone": 0.6666666666666666,
+            "untrained": null,
+            "learned": 0.65,
+            "final": 0.65,
+            "forgotten": 0.0
+          }
+        },
+        "accuracy": 0.6350709219858156,
+        "forgetting": 0.0
+      },
+      "source_sha256": "79834c4d41238bd899bff446ed8ae6f95b1f88f8de09b810ffc1791397171627",
+      "config_sha256": "5ef94365f51209a0a563cab496c459763daa7c29905772913e4ca3339ed0ec2a"
+    }
+  ],
+  "mac_cross_check": {
+    "arm": "core1-replay",
+    "seed": 1,
+    "summary": {
+      "decisions": {
+        "desk": {
+          "macro_f1": 0.24113475177304966,
+          "majority": 0.5666666666666667,
+          "test_items": 120,
+          "coverage": 0.8666666666666667,
+          "answered_alone": 0.041666666666666664,
+          "correct_when_alone": 0.8,
+          "untrained": 0.3,
+          "learned": 0.5666666666666667,
+          "final": 0.5666666666666667,
+          "forgotten": 0.0
+        },
+        "account_issue": {
+          "macro_f1": 0.4627715996578272,
+          "majority": 0.5833333333333334,
+          "test_items": 120,
+          "coverage": 0.8666666666666667,
+          "answered_alone": 0.31666666666666665,
+          "correct_when_alone": 0.8157894736842105,
+          "untrained": 0.5833333333333334,
+          "learned": 0.675,
+          "final": 0.6333333333333333,
+          "forgotten": 0.04166666666666674
+        },
+        "card_issue": {
+          "macro_f1": 0.4206156417686618,
+          "majority": 0.45,
+          "test_items": 120,
+          "coverage": 0.9083333333333333,
+          "answered_alone": 0.20833333333333334,
+          "correct_when_alone": 0.84,
+          "untrained": 0.4,
+          "learned": 0.7083333333333334,
+          "final": 0.6833333333333333,
+          "forgotten": 0.025000000000000022
+        },
+        "transfer_fraud": {
+          "macro_f1": 0.912962962962963,
+          "majority": 0.5531914893617021,
+          "test_items": 47,
+          "coverage": 0.9787234042553191,
+          "answered_alone": 0.6808510638297872,
+          "correct_when_alone": 0.96875,
+          "untrained": 0.7659574468085106,
+          "learned": 0.8085106382978723,
+          "final": 0.9148936170212766,
+          "forgotten": -0.1063829787234043
+        },
+        "refund": {
+          "macro_f1": 0.5905626134301271,
+          "majority": 0.65,
+          "test_items": 120,
+          "coverage": 0.8916666666666667,
+          "answered_alone": 0.325,
+          "correct_when_alone": 0.6666666666666666,
+          "untrained": 0.5833333333333334,
+          "learned": 0.6083333333333333,
+          "final": 0.6083333333333333,
+          "forgotten": 0.0
+        }
+      },
+      "accuracy": 0.6813120567375887,
+      "forgetting": -0.009929078014184384
+    }
+  },
+  "speed_ms_per_decision_mac": {
+    "core1 decide.py": 349,
+    "core1 choices scored together": 306,
+    "gliner gpu": 160,
+    "gliner cpu": 247
+  }
+}

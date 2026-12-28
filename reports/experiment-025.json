@@ -1,0 +1,409 @@
+{
+  "id": "025",
+  "recorded_date": "2026-12-27",
+  "question": "Do other banks' experience and several copies' combined answers lift Core 1 at least 3 points above word counting on a bank it has never seen?",
+  "verdict": {
+    "remembers": "passed: mean forgetting 0.5 points against a limit of 1",
+    "beats_word_counting": "missed: led by 2.5 points [2.5, 2.1, 2.7], 95% interval [1.2, 3.7]; the declared mark was 3 points on average. It did lead in every seed and the interval excludes zero.",
+    "overall": "not passed"
+  },
+  "screening": {
+    "blend": {
+      "rounds": 3,
+      "accuracy": 78.9,
+      "by_round": [
+        79.1,
+        78.6,
+        79.1
+      ],
+      "just_taught": 78.0,
+      "forgetting": -1.2,
+      "forgetting_by_round": [
+        -1.4,
+        -0.9,
+        -1.2
+      ],
+      "macro_f1": 73.4,
+      "majority": 55.3,
+      "alone": 70.5,
+      "alone_correct": 87.6,
+      "final": {
+        "desk": 86.3,
+        "account_issue": 74.0,
+        "card_issue": 83.3,
+        "transfer_fraud": 84.4,
+        "refund": 66.7
+      },
+      "learned": {
+        "desk": 86.5,
+        "account_issue": 70.7,
+        "card_issue": 82.1,
+        "transfer_fraud": 83.9,
+        "refund": 66.7
+      }
+    },
+    "others": {
+      "rounds": 3,
+      "accuracy": 78.9,
+      "by_round": [
+        78.9,
+        78.8,
+        78.9
+      ],
+      "just_taught": 79.0,
+      "forgetting": 0.1,
+      "forgetting_by_round": [
+        -0.1,
+        -0.1,
+        0.5
+      ],
+      "macro_f1": 73.0,
+      "majority": 55.3,
+      "alone": 71.0,
+      "alone_correct": 87.8,
+      "final": {
+        "desk": 85.7,
+        "account_issue": 74.1,
+        "card_issue": 84.0,
+        "transfer_fraud": 84.2,
+        "refund": 66.6
+      },
+      "learned": {
+        "desk": 86.1,
+        "account_issue": 73.6,
+        "card_issue": 84.6,
+        "transfer_fraud": 84.1,
+        "refund": 66.6
+      }
+    },
+    "copies": {
+      "rounds": 3,
+      "accuracy": 79.2,
+      "by_round": [
+        79.2,
+        78.8,
+        79.5
+      ],
+      "just_taught": 78.0,
+      "forgetting": -1.5,
+      "forgetting_by_round": [
+        -1.5,
+        -1.0,
+        -2.0
+      ],
+      "macro_f1": 73.5,
+      "majority": 55.3,
+      "alone": 72.7,
+      "alone_correct": 87.5,
+      "final": {
+        "desk": 86.6,
+        "account_issue": 74.3,
+        "card_issue": 84.0,
+        "transfer_fraud": 84.0,
+        "refund": 67.0
+      },
+      "learned": {
+        "desk": 86.7,
+        "account_issue": 70.7,
+        "card_issue": 81.3,
+        "transfer_fraud": 84.4,
+        "refund": 67.0
+      }
+    },
+    "both": {
+      "rounds": 3,
+      "accuracy": 79.3,
+      "by_round": [
+        79.8,
+        79.5,
+        78.7
+      ],
+      "just_taught": 79.3,
+      "forgetting": -0.1,
+      "forgetting_by_round": [
+        -0.7,
+        0.0,
+        0.3
+      ],
+      "macro_f1": 73.2,
+      "majority": 55.3,
+      "alone": 72.1,
+      "alone_correct": 87.7,
+      "final": {
+        "desk": 86.6,
+        "account_issue": 74.2,
+        "card_issue": 84.9,
+        "transfer_fraud": 84.8,
+        "refund": 66.3
+      },
+      "learned": {
+        "desk": 86.3,
+        "account_issue": 73.8,
+        "card_issue": 84.7,
+        "transfer_fraud": 85.1,
+        "refund": 66.3
+      }
+    },
+    "word_counting": {
+      "rounds": 1,
+      "accuracy": 76.1,
+      "by_round": [
+        76.1
+      ],
+      "just_taught": 76.1,
+      "forgetting": 0.0,
+      "forgetting_by_round": [
+        0.0
+      ],
+      "macro_f1": 66.7,
+      "majority": 56.0,
+      "alone": 68.3,
+      "alone_correct": 86.0,
+      "final": {
+        "desk": 83.3,
+        "account_issue": 70.7,
+        "card_issue": 84.0,
+        "transfer_fraud": 77.6,
+        "refund": 65.0
+      },
+      "learned": {
+        "desk": 83.3,
+        "account_issue": 70.7,
+        "card_issue": 84.0,
+        "transfer_fraud": 77.6,
+        "refund": 65.0
+      }
+    }
+  },
+  "confirmation": {
+    "wells-both-4b": {
+      "rounds": 3,
+      "accuracy": 82.5,
+      "by_round": [
+        82.6,
+        82.2,
+        82.8
+      ],
+      "just_taught": 82.9,
+      "forgetting": 0.5,
+      "forgetting_by_round": [
+        0.1,
+        1.0,
+        0.4
+      ],
+      "macro_f1": 70.4,
+      "majority": 64.4,
+      "alone": 76.3,
+      "alone_correct": 89.4,
+      "final": {
+        "desk": 85.8,
+        "account_issue": 73.8,
+        "card_issue": 80.0,
+        "transfer_fraud": 83.3,
+        "refund": 89.8
+      },
+      "learned": {
+        "desk": 85.4,
+        "account_issue": 75.8,
+        "card_issue": 81.0,
+        "transfer_fraud": 82.7,
+        "refund": 89.8
+      }
+    },
+    "wells-others-2b": {
+      "rounds": 3,
+      "accuracy": 81.5,
+      "by_round": [
+        82.3,
+        81.6,
+        80.5
+      ],
+      "just_taught": 81.9,
+      "forgetting": 0.5,
+      "forgetting_by_round": [
+        -0.3,
+        0.6,
+        1.3
+      ],
+      "macro_f1": 69.1,
+      "majority": 64.4,
+      "alone": 72.1,
+      "alone_correct": 89.0,
+      "final": {
+        "desk": 85.0,
+        "account_issue": 72.4,
+        "card_issue": 80.1,
+        "transfer_fraud": 80.1,
+        "refund": 89.8
+      },
+      "learned": {
+        "desk": 84.7,
+        "account_issue": 74.2,
+        "card_issue": 80.0,
+        "transfer_fraud": 80.9,
+        "refund": 89.8
+      }
+    },
+    "wells-tfidf": {
+      "rounds": 1,
+      "accuracy": 80.1,
+      "by_round": [
+        80.1
+      ],
+      "just_taught": 80.1,
+      "forgetting": 0.0,
+      "forgetting_by_round": [
+        0.0
+      ],
+      "macro_f1": 65.2,
+      "majority": 64.4,
+      "alone": 67.9,
+      "alone_correct": 89.5,
+      "final": {
+        "desk": 84.0,
+        "account_issue": 73.7,
+        "card_issue": 77.0,
+        "transfer_fraud": 75.8,
+        "refund": 89.8
+      },
+      "learned": {
+        "desk": 84.0,
+        "account_issue": 73.7,
+        "card_issue": 77.0,
+        "transfer_fraud": 75.8,
+        "refund": 89.8
+      }
+    }
+  },
+  "pairs": {
+    "wells-both-4b minus wells-tfidf": {
+      "accuracy": 2.5,
+      "by_round": [
+        2.5,
+        2.1,
+        2.7
+      ],
+      "interval": [
+        1.2,
+        3.7
+      ],
+      "by_decision": {
+        "desk": 1.8,
+        "account_issue": 0.1,
+        "card_issue": 3.0,
+        "transfer_fraud": 7.5,
+        "refund": -0.1
+      }
+    },
+    "wells-others-2b minus wells-tfidf": {
+      "accuracy": 1.4,
+      "by_round": [
+        2.3,
+        1.5,
+        0.5
+      ],
+      "interval": [
+        0.1,
+        2.7
+      ],
+      "by_decision": {
+        "desk": 1.0,
+        "account_issue": -1.2,
+        "card_issue": 3.0,
+        "transfer_fraud": 4.3,
+        "refund": 0.0
+      }
+    },
+    "wells-both-4b minus wells-others-2b": {
+      "accuracy": 1.0,
+      "by_round": null,
+      "interval": [
+        0.4,
+        1.7
+      ],
+      "by_decision": {
+        "desk": 0.8,
+        "account_issue": 1.3,
+        "card_issue": -0.1,
+        "transfer_fraud": 3.2,
+        "refund": -0.1
+      }
+    },
+    "wells-both-4b three copies voting minus wells-tfidf": {
+      "accuracy": 2.9,
+      "by_round": [
+        2.9
+      ],
+      "interval": [
+        1.6,
+        4.2
+      ],
+      "by_decision": {
+        "desk": 2.2,
+        "account_issue": 1.3,
+        "card_issue": 4.1,
+        "transfer_fraud": 7.2,
+        "refund": 0.0
+      }
+    },
+    "wells-others-2b three copies voting minus wells-tfidf": {
+      "accuracy": 2.2,
+      "by_round": [
+        2.2
+      ],
+      "interval": [
+        0.8,
+        3.7
+      ],
+      "by_decision": {
+        "desk": 1.7,
+        "account_issue": 0.0,
+        "card_issue": 4.2,
+        "transfer_fraud": 5.1,
+        "refund": 0.0
+      }
+    }
+  },
+  "word_counting_wells_only": 79.6,
+  "word_counting_other_banks_used": {
+    "desk": true,
+    "account_issue": true,
+    "card_issue": true,
+    "transfer_fraud": false,
+    "refund": false
+  },
+  "test_decisions": 2685,
+  "test_complaints": 1946,
+  "training_examples": 38675,
+  "overlap": {
+    "dev/train": 0,
+    "dev/test": 0,
+    "calibration/train": 0,
+    "calibration/dev": 0,
+    "calibration/test": 0,
+    "test/train": 0
+  },
+  "limits": [
+    "The screening versions are within about half a point of each other on a bank seen before; the choice of both over the others could be chance.",
+    "The result is about the same lead as experiment 024 (2.4 points on JPMorgan). The banks, complaint lengths and word-counting baseline differ, so the two do not measure what the changes added; no 4B run of the older blend was made on Wells Fargo.",
+    "Word counting also improved from the other banks (79.6 to 80.1), so part of what Core 1 gained from them was also available to the baseline.",
+    "Three copies voting was computed after the scores were seen. It is exploratory and does not count towards the pass mark.",
+    "Answering alone uses each method's own confidence threshold; the comparison of how much each answers alone was not a declared mark.",
+    "About 90% of Wells Fargo money-back answers are no and every method only matches always guessing no, so that decision adds nothing to any lead.",
+    "Wells Fargo is now seen; another claim needs another bank.",
+    "English public complaints of up to 5,000 characters, not customer tickets. GLiNER was not run."
+  ],
+  "disclosures": [
+    "The first screening job was skipped by a scheduling mistake and one trial run was started by hand; no run was repeated after a score.",
+    "Screening ran on several servers with two card types (L40S and RTX PRO 6000); all Wells Fargo runs used RTX PRO 6000. Data, code and config hashes match across the Wells Fargo runs.",
+    "Three seeds, not five, because AWS had not granted the larger allowance; decided before any Wells Fargo score."
+  ],
+  "cost": {
+    "estimated_usd": "about 38 for servers at spot prices, before small disk and transfer charges",
+    "agreed_limit_usd": 60,
+    "note": "Estimated from launch and stop times, not from the AWS bill."
+  },
+  "corrections": [
+    "training_examples first read 77066, the count before the declared cap of 10,000 per decision; the models were trained on 38,675. Corrected 2026-12-28. No score changes."
+  ]
+}

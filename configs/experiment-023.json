@@ -1,0 +1,47 @@
+{
+  "id": "023",
+  "status": "complete",
+  "declared_date": "2026-12-27",
+  "question": "With 19,000 real training examples and a better training recipe, does Core 1 learn a bank's decisions better than word counting and GLiNER2.5-Decide, and does a larger Core 1 help?",
+  "scope": "Exploration that informs positioning. One bank, English, public complaints standing in for a buyer's tickets. Not a capability or release claim.",
+  "data": {
+    "source": "CFPB Consumer Complaint Database Narratives Archive (official export files, May 2018 to July 2026), complaints about Bank of America that include the customer's text.",
+    "labels": "As in experiment 022: product and issue were picked by the customer, the refund outcome was recorded by the bank, desk names are invented aliases for the real product. No label was written or reviewed by an assistant.",
+    "filter": "At most 1500 characters. Copies removed after ignoring case, digits, punctuation and redaction marks; the newest copy is kept, so none sits in two splits.",
+    "splits": "By date received. Test: March 2026 onward, up to 600 per decision. Tuning (300) and calibration (300): November 2025 to February 2026. Training: 19,000 examples from before that, most recent first, shared equally between decisions; what a rare decision cannot fill goes to the others. One complaint can serve several decisions.",
+    "decision_order": [
+      "desk",
+      "account_issue",
+      "card_issue",
+      "transfer_fraud",
+      "refund"
+    ]
+  },
+  "arms": {
+    "core1-2b": "Qwen/Qwen3.5-2B in bfloat16, one LoRA adapter over all layers (rank 16, alpha 32), AdamW, batch 16, options shown with letters and the loss comparing only those letters.",
+    "core1-4b": "The same on Qwen/Qwen3.5-4B.",
+    "gliner": "fastino/GLiNER2.5-Decide with the vendor trainer and adapter option, batch 8, on the same examples.",
+    "tfidf": "Word-count logistic regression, one separate model per decision, strength picked on the tuning split."
+  },
+  "replay": "All trained models carry one adapter through the five decisions. A quarter of the examples in each later stage come from up to 500 stored examples per earlier decision.",
+  "tuning": "First two decisions, seed 1, scored on the tuning split only. Core 1 2B: rate 1e-4 or 3e-4, one or two passes. GLiNER: rate 5e-4 (vendor default) or 2e-4, one or two passes. The best mean accuracy is used; Core 1 4B takes the 2B's setting.",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "metrics": "As in experiment 022: mean test accuracy over five decisions at the end (primary), forgetting, macro-F1, share answered alone and accuracy on those.",
+  "reading": "One model beats another on accuracy only if it leads by at least 3 points on average over seeds, leads in every seed, and the 95% interval from resampling test complaints excludes zero. Anything smaller is a tie. The same for forgetting without the interval.",
+  "decision_attached": "If neither Core 1 size beats word counting, the advice to the founder is to stop building Core 1 as a decision model.",
+  "stop_rule": "No setting is changed after seeing test results. A crashed run may be repeated unchanged and is disclosed. AWS spending stays under $30.",
+  "amendments_before_trained_results": [
+    "Added at the founder's request: every arm is also trained on all usable complaints about this bank (62,000 examples from 20,979 complaints), with the same tuning, calibration and test splits. These runs make one pass over the data whatever tuning picks, to stay inside the budget; the learning rate is the tuned one. Only the word-counting test result on 19,000 examples had been seen; tuning of the trained models was running and does not touch the test split.",
+    "Core 1 4B splits each batch of 16 into two halves whose gradients add up, because the full batch did not fit in memory.",
+    "At the founder's request the 19,000-example runs of the trained models were dropped before any had finished; only the 62,000-example runs remain. The word-counting result on 19,000 examples stays as context.",
+    "A scheduling mistake crashed the server during GLiNER tuning. The four GLiNER tuning runs were restarted unchanged; the four Core 1 tuning runs had finished."
+  ],
+  "amendments_during_run": [
+    "Tuning picked one pass at 3e-4 for Core 1 and two passes at 2e-4 for GLiNER; as amended above, the 62,000-example runs made one pass at those rates. GLiNER at 5e-4 broke down in tuning.",
+    "Runs were spread over three servers (four L40S, one L40S, one RTX PRO 6000) to finish sooner. Partial test scores were read while runs were going; no setting was changed."
+  ]
+}
