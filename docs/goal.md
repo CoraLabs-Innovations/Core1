@@ -1,0 +1,60 @@
+# The goal
+
+**Build a small model that remembers.** It should keep what it was taught through many changes, learn new things from a person's answers, and ask when it is not sure. It should do this on hardware a small company can own, without sending private data away.
+
+Language models are good at the text in front of them and bad at everything after it. What they learned in training is hard to correct. What they read in a conversation is gone when it ends. Notes kept outside the model help only if the right note is found and applied correctly. No approach we know of lasts, is easy to correct, and applies itself to new cases all at once. That gap is what this project works on. The reasons behind it are in [Principles](principles.md).
+
+## What we mean by memory
+
+"Solving memory" is too vague to test, so we split it into six abilities. Each one can be measured on its own.
+
+| Ability | In plain words | Tested in | Where it stands on 29 December 2026 |
+|---|---|---|---|
+| **Keep** | Learning the next thing does not damage the last thing | [022](experiments/022.md) to [025](experiments/025.md) | Partly. In 023 the 4B model lost 3.9 points on average and 5.5 in its worst run. After a repair, average forgetting stayed inside the limit of 1 point in the final tests of 024 and 025. This was measured for five decisions in one fixed order, with stored old examples to practise on |
+| **Change** | When a rule changes, fix what it affects and leave the rest alone | [026](experiments/026.md) to [028](experiments/028.md) | Best score in both tests, but the 5-point lead we asked for was missed twice |
+| **Last** | Stay right through hundreds of changes without rereading the past | [029](experiments/029.md) | Partly. Core 1 together with a 35B model made fewer mistakes than the two rivals named in the plan. The lead over a third rival, added after the test, is not certain. One of three marks was missed. Core 1 without the 35B model was not good enough |
+| **Learn from answers** | Need few answers from a person to learn something new | [030](experiments/030.md) to [032](experiments/032.md) | Partly. Counting a silent mistake as ten questions, Core 1 needed less than a 35B model in three tests (0.72, 0.65 and 0.77 of it). No lead shown on kinds of saying it had never practised |
+| **Know its doubt** | Ask a person, and do not write down something wrong in silence | [029](experiments/029.md) to [032](experiments/032.md) | Partly. Fewer silent mistakes than a 35B model in 030 and 031, not shown in 032. In 029 the team with a 35B model made fewer than the 35B model reading three times (9 against 51), and Core 1 without it made more (122). The mistakes that remain are repeated, because nobody notices them |
+| **Look back** | Say what was true at an earlier date | Not published yet | In progress, see below |
+
+**We have not solved memory.** Thirteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance (005, 018, 019, 022 to 027, and 029 to 032). None met all of its marks. [Findings](findings.md) says what we do know, and how sure we are.
+
+## What would count as solving it
+
+This is the bar we propose to hold ourselves to. It is deliberately higher than any test we have run.
+
+1. **All abilities in one run.** One memory lives through long histories with its own mistakes in it. So far each message was judged alone, with the right record placed before it, except in 028 and 029.
+2. **Material we did not make.** Tests written by other people, about real events. So far the memory tests from 026 on use invented changes or invented worlds.
+3. **Fair rivals.** A much larger model gets the same memory, the same information and the same number of questions.
+4. **Marks fixed in public first.** The plan is committed to this repository before the test is run, and every mark is met.
+5. **Somebody else repeats it.** A person outside the project gets the same result from the published code and models.
+
+## What we work on now
+
+| Work | Status |
+|---|---|
+| 033: Core 1 and the 35B model check each other | Stopped in development. Less than half of the gain we had calculated was real. No final test was run |
+| 034: one stream of ordinary messages and private sayings, where no method is told which is which | Rehearsal only, on workplaces that were already used. The final test has not been run |
+| 035: a public memory test made by other researchers ([MINTEval](https://arxiv.org/abs/2605.18565), two of its four parts), with a store that keeps every past version | In progress, on the practice half only. This is not a result. A 35B open model, not Core 1, scores about 87% with our store and 86% when it reads the whole history, which is a tie. These figures cannot be compared with the scores in the paper, because we chose the questions and the scoring ourselves |
+
+The code and reports for these three are not in the repository yet. Each will get a page in [the experiment index](experiments/README.md) when it is published.
+
+**The question behind all of this:** can a small model with the right memory around it come close to a model many times its size? The answer is not known yet.
+
+## What we leave out
+
+- We do not train a model from nothing. Core 1 is a small open model (Qwen3.5, 2B or 4B) with small trained parts on top.
+- We do not claim general intelligence, better reasoning than large models, or safety for important decisions.
+- We do not learn from anybody's live conversations, and no company gave us its customers' data. In 022 to 025 we did train on public complaints that bank customers had sent to a US government office, see [Models and data](models-and-data.md).
+
+## How the goal changed
+
+| When | Direction | Why it moved on |
+|---|---|---|
+| 6 October 2026 | A small model that reasons and carries out tasks reliably | The first small adapter showed no gain ([001 to 005](experiments/001-005-first-baseline.md)) |
+| 8 October | Continual learning without forgetting | The small model scored too low on our own test to measure forgetting ([006 to 017](experiments/006-017-diagnostics.md)) |
+| 23 October | Learn one task first | Two attempts failed. After the second, the trained model did worse on our test than the untouched one when both could write a full answer ([018](experiments/018.md), [019](experiments/019.md)) |
+| 24 October, tested from 27 December | A private decision model that learns a business and does not forget | The [first trials](experiments/decision-model-exploration.md) on invented tasks looked good. On real complaints forgetting was brought under a point, but the model was only about 2.5 points better than counting words ([022](experiments/022.md) to [025](experiments/025.md)) |
+| 28 December | **Memory itself** | The current goal |
+
+The October version is kept in the [research brief](research-brief.md).

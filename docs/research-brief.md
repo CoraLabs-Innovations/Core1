@@ -1,3 +1,5 @@
+> **Status on 29 December 2026.** This brief is version 0.3 of October 2026. Its rules for honest reporting still hold. Its rules for data and review were written for the small training set of October. From experiment 022 on, training used public complaints, other public datasets (in 026 and 027), and texts written and checked by AI models. No review of this material by a person of this project is recorded. Its milestones no longer apply: since 28 December the goal is memory, see [The goal](goal.md). The text below is unchanged except for one link.
+
 # Cora Labs Project Brief
 
 **Project brief · Version 0.3 · October 23, 2026**
@@ -20,7 +22,7 @@ The untouched base and the sole final candidate receive identical prompts and gr
 
 A passing result would be preliminary single-task evidence from one seed and correlated templates. Replication and an independent assessment must precede a forgetting experiment. A failed result is preserved and analyzed for training fit versus transfer, without changing its gate. Pause the kernel-diagnostic queue, execution work and three-stage/replay implementation. The old 6/12 readiness threshold remains part of historical reports, not a prerequisite to test new learning in experiment 018.
 
-Every new run snapshots the exact source/configuration and approved data, not just their hashes. Keep an experiment decision index so repeats acknowledge prior evidence. Historical run hashes alone do not reconstruct lost source versions; no retrospective reproducibility claim is made. See [experiment index](experiment-index.md).
+Every new run snapshots the exact source/configuration and approved data, not just their hashes. Keep an experiment decision index so repeats acknowledge prior evidence. Historical run hashes alone do not reconstruct lost source versions; no retrospective reproducibility claim is made. See [experiment index](history/experiment-index-2026-10.md).
 
 ## Lab mission and scope
 
