@@ -6,7 +6,7 @@ This is the research direction adopted October 8, 2026, not an achieved capabili
 
 ## Memory experiments, December 2026
 
-The current direction is memory: keep a record right through many changes, and learn from each answer a person gives. All worlds in 029 and 030 are invented, the person is simulated, and none of this shows that memory is solved.
+The current direction is memory: keep a record right through many changes, and learn from each answer a person gives. All worlds in 029 to 032 are invented, the person is simulated, and none of this shows that memory is solved.
 
 | Experiment | Question | Outcome |
 |---|---|---|
@@ -14,6 +14,8 @@ The current direction is memory: keep a record right through many changes, and l
 | [026](reports/experiment-026.json) to [028](reports/experiment-028.json) | Work out a changed rule from 30 reviewed cases | Best score in both tests, but the 5-point mark was missed twice (1.5 and 4.6) |
 | [029](reports/experiment-029.json) | Keep a small record through 300 changes | Two of three marks met: 9 mistakes against 51 and 24, and 20 for a rival added afterwards |
 | [030](reports/experiment-030.json) | How many answers until it knows a private saying? | Three of four marks met: 62 silent mistakes against 137, with about as many questions. The mark for ordinary messages was missed |
+| [031](reports/experiment-031.json) | The same, with a calculation that weighs many simple rules | Two of four marks met: 49 silent mistakes against 128. Missed: a lead on never-practised kinds of sayings, and ordinary messages |
+| [032](reports/experiment-032.json) | The same after three repairs, on 80 new workplaces | Two of four marks met: lower cost (0.77 of the big model's, but 0.84 and not shown if its cut-off replies count as right) and ordinary messages. Missed: clearly fewer silent mistakes (64 against 114) and a lead on never-practised kinds |
 
 In 030 Core 1 writes many possible rules for a saying as short Python functions, a program runs each rule on every remembered answer and throws away those that fail, and Core 1 acts only when the surviving rules agree (`core1/rule_memory.py`). The plan was fixed before the final test in [its configuration](configs/experiment-030.json).
 

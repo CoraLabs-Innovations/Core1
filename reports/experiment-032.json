@@ -1,0 +1,843 @@
+{
+ "id": "experiment-032",
+ "title": "Core 1 rule memory with three repairs: third final test",
+ "written_at": "2026-12-29T07:58:34+00:00",
+ "plan": "configs/experiment-032.json (commits 4b9a270, 31b65e9, a57b9f3, 9414a8c)",
+ "conclusion": "In 80 newly invented workplaces (320 sayings by AI helpers, 160 by our own generator), with a simulated person who is never wrong and every message read alone with the right record before it, the repaired memory (eight versions of a 4B model and a hand-made calculation) had 0.77 (0.65 to 0.93) of the cost of a 35B thinking model that always asks the first three times, but two of four marks were missed: fewer silent mistakes are not shown (64 against 114; 0.56, 0.29 to 1.02), and a lower cost is not shown for helpers' sayings of kinds it never practised (0.88, 0.71 to 1.12), nor on the helpers' half as a whole (0.82, 0.67 to 1.01). Cost means questions + 10 x silent mistakes, not money. If every reply of the big model that ran out of room counted as right, the share would be 0.84 (0.69 to 1.01). One saying was applied wrongly ten times without a question, as in 031; it holds 10 of the 64 silent mistakes. Ordinary messages are within the mark (97.15% against 97.65%, difference -0.50, -0.96 to 0.00), because the pair's two readers now settle doubts inside the memory; on the five messages with a saying where they did so, the record was wrong. Against the unchanged memory of 030 the cost is 0.76 (0.67 to 0.86) on all sayings, but the gain comes from our generator's half; on the helpers' half it is 0.98 (0.88 to 1.11). That unchanged memory had 0.72, 0.78 and 1.02 of the big model's cost in the three tests: 0.69, 0.77 and 0.84 on the helpers' half, 0.75, 0.79 and 1.44 on the generator's half. One threshold was changed after the plan was first fixed; it added two silent mistakes, and without them mark 2 would lie exactly on its limit (upper end 1.00). This was the third final test in one night, and each memory was changed after reading the failures of the one before.",
+ "marks": {
+  "1 cost at most 0.80 of the big model, upper end below 1": {
+   "value": [
+    0.773,
+    0.65,
+    0.926
+   ],
+   "met": true,
+   "note": "not met if every reply of the big model that ran out of room counts as right"
+  },
+  "2 fewer silent mistakes, upper end below 1": {
+   "value": [
+    0.561,
+    0.292,
+    1.024
+   ],
+   "met": false,
+   "note": "missed by very little: 1.012 to 1.018 with many more draws; the way of drawing was fixed before the test"
+  },
+  "3 cheaper on helpers' sayings of new kinds, upper end below 1": {
+   "value": [
+    0.883,
+    0.706,
+    1.115
+   ],
+   "met": false
+  },
+  "4 ordinary messages at most 1 point below the pair": {
+   "value": {
+    "new": 97.15,
+    "old": 97.65,
+    "difference": [
+     -0.5,
+     -0.96,
+     0.0
+    ]
+   },
+   "met": true
+  }
+ },
+ "final_test": {
+  "workplaces": 80,
+  "sayings": 480,
+  "uses": 4696,
+  "always_asking": 9.78,
+  "all": {
+   "sayings": 480,
+   "teams": {
+    "core": {
+     "questions": 1860,
+     "silent_mistakes": 64,
+     "cost": 5.21
+    },
+    "big": {
+     "questions": 2094,
+     "silent_mistakes": 114,
+     "cost": 6.74
+    },
+    "memory_030": {
+     "questions": 1917,
+     "silent_mistakes": 138,
+     "cost": 6.87
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.773,
+      0.65,
+      0.926
+     ],
+     "cost at price 5": [
+      0.818,
+      0.738,
+      0.911
+     ],
+     "cost at price 20": [
+      0.718,
+      0.548,
+      0.949
+     ],
+     "questions": [
+      0.888,
+      0.855,
+      0.925
+     ],
+     "silent mistakes": [
+      0.561,
+      0.292,
+      1.024
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.758,
+      0.666,
+      0.864
+     ],
+     "cost at price 5": [
+      0.836,
+      0.774,
+      0.902
+     ],
+     "cost at price 20": [
+      0.671,
+      0.551,
+      0.819
+     ],
+     "questions": [
+      0.97,
+      0.939,
+      1.003
+     ],
+     "silent mistakes": [
+      0.464,
+      0.283,
+      0.697
+     ]
+    }
+   }
+  },
+  "helpers": {
+   "sayings": 320,
+   "teams": {
+    "core": {
+     "questions": 1320,
+     "silent_mistakes": 53,
+     "cost": 5.78
+    },
+    "big": {
+     "questions": 1391,
+     "silent_mistakes": 86,
+     "cost": 7.03
+    },
+    "memory_030": {
+     "questions": 1379,
+     "silent_mistakes": 50,
+     "cost": 5.87
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.822,
+      0.674,
+      1.009
+     ],
+     "cost at price 5": [
+      0.87,
+      0.773,
+      0.985
+     ],
+     "cost at price 20": [
+      0.765,
+      0.56,
+      1.044
+     ],
+     "questions": [
+      0.949,
+      0.905,
+      0.997
+     ],
+     "silent mistakes": [
+      0.616,
+      0.287,
+      1.155
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.985,
+      0.884,
+      1.105
+     ],
+     "cost at price 5": [
+      0.973,
+      0.915,
+      1.041
+     ],
+     "cost at price 20": [
+      1.0,
+      0.837,
+      1.197
+     ],
+     "questions": [
+      0.957,
+      0.92,
+      0.997
+     ],
+     "silent mistakes": [
+      1.06,
+      0.648,
+      1.625
+     ]
+    }
+   }
+  },
+  "generator": {
+   "sayings": 160,
+   "teams": {
+    "core": {
+     "questions": 540,
+     "silent_mistakes": 11,
+     "cost": 4.06
+    },
+    "big": {
+     "questions": 703,
+     "silent_mistakes": 28,
+     "cost": 6.14
+    },
+    "memory_030": {
+     "questions": 538,
+     "silent_mistakes": 88,
+     "cost": 8.86
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.661,
+      0.516,
+      0.827
+     ],
+     "cost at price 5": [
+      0.706,
+      0.612,
+      0.8
+     ],
+     "cost at price 20": [
+      0.602,
+      0.408,
+      0.873
+     ],
+     "questions": [
+      0.768,
+      0.72,
+      0.818
+     ],
+     "silent mistakes": [
+      0.393,
+      0.128,
+      1.214
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.458,
+      0.351,
+      0.619
+     ],
+     "cost at price 5": [
+      0.608,
+      0.504,
+      0.743
+     ],
+     "cost at price 20": [
+      0.331,
+      0.231,
+      0.497
+     ],
+     "questions": [
+      1.004,
+      0.956,
+      1.054
+     ],
+     "silent mistakes": [
+      0.125,
+      0.046,
+      0.267
+     ]
+    }
+   }
+  },
+  "helpers, practised kinds": {
+   "sayings": 85,
+   "teams": {
+    "core": {
+     "questions": 300,
+     "silent_mistakes": 3,
+     "cost": 3.88
+    },
+    "big": {
+     "questions": 340,
+     "silent_mistakes": 19,
+     "cost": 6.24
+    },
+    "memory_030": {
+     "questions": 309,
+     "silent_mistakes": 2,
+     "cost": 3.87
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.623,
+      0.482,
+      0.833
+     ],
+     "cost at price 5": [
+      0.724,
+      0.615,
+      0.859
+     ],
+     "cost at price 20": [
+      0.5,
+      0.341,
+      0.804
+     ],
+     "questions": [
+      0.882,
+      0.814,
+      0.956
+     ],
+     "silent mistakes": [
+      0.158,
+      0.0,
+      0.667
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      1.003,
+      0.897,
+      1.127
+     ],
+     "cost at price 5": [
+      0.987,
+      0.909,
+      1.078
+     ],
+     "cost at price 20": [
+      1.032,
+      0.859,
+      1.254
+     ],
+     "questions": [
+      0.971,
+      0.894,
+      1.054
+     ],
+     "silent mistakes": [
+      1.5,
+      0.0,
+      null
+     ]
+    }
+   }
+  },
+  "helpers, new kinds": {
+   "sayings": 235,
+   "teams": {
+    "core": {
+     "questions": 1020,
+     "silent_mistakes": 50,
+     "cost": 6.47
+    },
+    "big": {
+     "questions": 1051,
+     "silent_mistakes": 67,
+     "cost": 7.32
+    },
+    "memory_030": {
+     "questions": 1070,
+     "silent_mistakes": 48,
+     "cost": 6.6
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.883,
+      0.706,
+      1.115
+     ],
+     "cost at price 5": [
+      0.916,
+      0.803,
+      1.059
+     ],
+     "cost at price 20": [
+      0.845,
+      0.599,
+      1.188
+     ],
+     "questions": [
+      0.971,
+      0.919,
+      1.029
+     ],
+     "silent mistakes": [
+      0.746,
+      0.345,
+      1.421
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.981,
+      0.861,
+      1.129
+     ],
+     "cost at price 5": [
+      0.969,
+      0.901,
+      1.055
+     ],
+     "cost at price 20": [
+      0.995,
+      0.805,
+      1.229
+     ],
+     "questions": [
+      0.953,
+      0.909,
+      1.001
+     ],
+     "silent mistakes": [
+      1.042,
+      0.625,
+      1.654
+     ]
+    }
+   }
+  },
+  "generator, without has and after": {
+   "sayings": 131,
+   "teams": {
+    "core": {
+     "questions": 426,
+     "silent_mistakes": 8,
+     "cost": 3.86
+    },
+    "big": {
+     "questions": 565,
+     "silent_mistakes": 10,
+     "cost": 5.08
+    },
+    "memory_030": {
+     "questions": 430,
+     "silent_mistakes": 34,
+     "cost": 5.88
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.761,
+      0.646,
+      0.9
+     ],
+     "cost at price 5": [
+      0.758,
+      0.686,
+      0.838
+     ],
+     "cost at price 20": [
+      0.766,
+      0.576,
+      1.021
+     ],
+     "questions": [
+      0.754,
+      0.703,
+      0.809
+     ],
+     "silent mistakes": [
+      0.8,
+      0.182,
+      2.5
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.657,
+      0.487,
+      0.878
+     ],
+     "cost at price 5": [
+      0.777,
+      0.64,
+      0.922
+     ],
+     "cost at price 20": [
+      0.528,
+      0.344,
+      0.819
+     ],
+     "questions": [
+      0.991,
+      0.94,
+      1.045
+     ],
+     "silent mistakes": [
+      0.235,
+      0.056,
+      0.615
+     ]
+    }
+   }
+  },
+  "generator, with has or after": {
+   "sayings": 29,
+   "teams": {
+    "core": {
+     "questions": 114,
+     "silent_mistakes": 3,
+     "cost": 4.97
+    },
+    "big": {
+     "questions": 138,
+     "silent_mistakes": 18,
+     "cost": 10.97
+    },
+    "memory_030": {
+     "questions": 108,
+     "silent_mistakes": 54,
+     "cost": 22.34
+    }
+   },
+   "shares": {
+    "big": {
+     "cost": [
+      0.453,
+      0.257,
+      0.957
+     ],
+     "cost at price 5": [
+      0.566,
+      0.384,
+      0.901
+     ],
+     "cost at price 20": [
+      0.349,
+      0.163,
+      1.057
+     ],
+     "questions": [
+      0.826,
+      0.7,
+      0.962
+     ],
+     "silent mistakes": [
+      0.167,
+      0.0,
+      2.0
+     ]
+    },
+    "memory_030": {
+     "cost": [
+      0.222,
+      0.143,
+      0.404
+     ],
+     "cost at price 5": [
+      0.341,
+      0.243,
+      0.535
+     ],
+     "cost at price 20": [
+      0.146,
+      0.083,
+      0.309
+     ],
+     "questions": [
+      1.056,
+      0.882,
+      1.24
+     ],
+     "silent mistakes": [
+      0.056,
+      0.0,
+      0.184
+     ]
+    }
+   }
+  },
+  "messages that change nothing": {
+   "core": {
+    "n": 480,
+    "asked": 11,
+    "wrong": 7,
+    "cost_of_a_saying_with_them": 5.38
+   },
+   "big": {
+    "n": 480,
+    "asked": 3,
+    "wrong": 2,
+    "cost_of_a_saying_with_them": 6.79
+   },
+   "memory_030": {
+    "n": 480,
+    "asked": 10,
+    "wrong": 10,
+    "cost_of_a_saying_with_them": 7.1
+   }
+  },
+  "all, with the messages that change nothing": {
+   "big": {
+    "cost": [
+     0.792,
+     0.667,
+     0.946
+    ],
+    "silent mistakes": [
+     0.612,
+     0.335,
+     1.082
+    ]
+   },
+   "memory_030": {
+    "cost": [
+     0.758,
+     0.668,
+     0.861
+    ],
+    "silent mistakes": [
+     0.48,
+     0.307,
+     0.701
+    ]
+   }
+  }
+ },
+ "ordinary_messages": {
+  "messages": 3019,
+  "all": {
+   "messages": 3019,
+   "right": {
+    "new": 97.15,
+    "old": 97.65,
+    "difference": [
+     -0.5,
+     -0.96,
+     0.0
+    ]
+   },
+   "ask": {
+    "new": 2.48,
+    "old": 2.02,
+    "difference": [
+     0.46,
+     -0.03,
+     0.96
+    ]
+   },
+   "wrong": {
+    "new": 0.36,
+    "old": 0.33,
+    "difference": [
+     0.03,
+     -0.17,
+     0.23
+    ]
+   }
+  },
+  "empty notebook": {
+   "messages": 109,
+   "right": {
+    "new": 97.25,
+    "old": 96.33,
+    "difference": [
+     0.92,
+     -1.94,
+     4.3
+    ]
+   },
+   "ask": {
+    "new": 1.83,
+    "old": 2.75,
+    "difference": [
+     -0.92,
+     -4.17,
+     2.0
+    ]
+   },
+   "wrong": {
+    "new": 0.92,
+    "old": 0.92,
+    "difference": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "notebook that does not fit": {
+   "messages": 2910,
+   "right": {
+    "new": 97.15,
+    "old": 97.7,
+    "difference": [
+     -0.55,
+     -1.03,
+     -0.07
+    ]
+   },
+   "ask": {
+    "new": 2.51,
+    "old": 1.99,
+    "difference": [
+     0.52,
+     -0.03,
+     1.03
+    ]
+   },
+   "wrong": {
+    "new": 0.34,
+    "old": 0.31,
+    "difference": [
+     0.03,
+     -0.17,
+     0.24
+    ]
+   }
+  }
+ },
+ "corrections_for_the_big_model": {
+  "old value written by program": {
+   "all": [
+    0.795,
+    0.665,
+    0.956
+   ],
+   "helpers, new kinds": [
+    0.914,
+    0.727,
+    1.159
+   ],
+   "mark 1": "met"
+  },
+  "every reply that ran out of room counts as right": {
+   "all": [
+    0.836,
+    0.696,
+    1.011
+   ],
+   "helpers, new kinds": [
+    0.958,
+    0.758,
+    1.226
+   ],
+   "mark 1": "not met"
+  },
+  "both": {
+   "all": [
+    0.861,
+    0.715,
+    1.044
+   ],
+   "helpers, new kinds": [
+    0.994,
+    0.784,
+    1.28
+   ],
+   "mark 1": "not met"
+  }
+ },
+ "the_repairs": {
+  "what they did": "Ordinary messages are back within the mark, because two readers of 029 now settle doubts. On the five messages with a saying where they did so the record was wrong. 18 of the 64 silent mistakes are on messages where the memory did not notice that a private saying was used; 10 of them are one saying, wrong every time without a question. This is the fault of 031 by another route, and the repairs do not cover it",
+  "not shown": "that the repairs of 032 help by themselves: the memory of 031 was not run on these messages",
+  "the late change": "0% instead of 5% added two silent mistakes and settled two ordinary messages instead of the 13 expected. With 5% the upper end of mark 2 would lie on its limit (1.00)"
+ },
+ "the_unchanged_memory_of_030_in_three_tests": {
+  "note": "after the fact; cost against the big model",
+  "all": {
+   "030": 0.716,
+   "031": 0.781,
+   "032": 1.019,
+   "together": [
+    0.843,
+    0.771,
+    0.924
+   ]
+  },
+  "helpers": {
+   "030": 0.686,
+   "031": 0.774,
+   "032": 0.835,
+   "together": [
+    0.773,
+    0.696,
+    0.862
+   ]
+  },
+  "helpers, new kinds": {
+   "030": 0.781,
+   "031": 0.777,
+   "032": 0.901,
+   "together": [
+    0.831,
+    0.737,
+    0.941
+   ]
+  },
+  "generator": {
+   "030": 0.751,
+   "031": 0.786,
+   "032": 1.443,
+   "together": [
+    0.936,
+    0.805,
+    1.087
+   ]
+  }
+ },
+ "new_kinds_031_and_032_together": {
+  "newest memory, two versions": [
+   0.868,
+   0.726,
+   1.045
+  ],
+  "memory of 030": [
+   0.85,
+   0.746,
+   0.973
+  ]
+ },
+ "order_of_events": [
+  "the big model began with the generator half at 06:20:27 UTC, about half a minute before the changed threshold was committed; nobody had looked at its replies",
+  "the ordinary messages were worded on another server than intended and after the reading of the sayings had begun, because a program file was missing on the first one"
+ ],
+ "checked": "three independent readers recounted every number from the raw rows, rebuilt the right change for the rows and tried to refute the wording. The conclusion above is the wording they could not refute",
+ "say_openly": [
+  "This is the third final test of this kind in one night and the second with these four marks. The repairs were chosen after reading the failures of 031. All three tests are reported",
+  "The numbers under development come from data that had been read. They are not results",
+  "The big model runs exactly as in 030, with two known handicaps: replies that run out of room at 16,000 tokens count as questions, and in one answer form it must copy the old value itself. If mark 1 or 3 fails when the old value is written by program, the claim says so",
+  "The calculation's list of places a value can come from was made by a writer who knows the generator; the helpers' half is the fairer half",
+  "The new helpers are the same kind of helpers with the same brief as in 030",
+  "The big model does not get the calculation. The new memory uses the whole stored record of every answer; the big model sees at most 8 cases and 3,200 characters. The comparison is of two systems, not of two models",
+  "Every message is read alone with the right record before it. No memory was run through a whole history, and silent mistakes do not add up here",
+  "The big model was not run on ordinary messages, so nothing is said about the cost of a whole memory",
+  "Everything in always_say of the plan of 030 also holds here",
+  "The thresholds, the overrule level, the 50% and 0% of the second repair and the way of combining both sides were chosen on known data after trying the ways listed under development in 031 and here. The rival's rule was chosen in 030 and was not tuned again",
+  "Words that were waved through are remembered per saying in the test of sayings, and per workplace, among the sampled messages, in the test of ordinary messages. In real use the two would meet"
+ ]
+}
