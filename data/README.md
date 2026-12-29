@@ -11,4 +11,4 @@ Everything here was written for this project, by hand or by our own programs. Th
 
 The answers are worked out by program and checked by a second way of calculating. `python -m core1 validate-seeds` and `python -m core1 validate-evaluation` repeat these checks.
 
-The public datasets used from 022 on are listed, with their licences, in [Models and data](../docs/models-and-data.md). They are not stored here. No licence for reusing the files in this folder has been chosen yet.
+The public datasets used from 022 on are listed, with their licences, in [Models and data](../docs/models-and-data.md). They are not stored here. No licence for reusing the files in this folder has been chosen yet. The Apache License in the main folder covers the code only.

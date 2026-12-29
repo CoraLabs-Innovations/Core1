@@ -123,7 +123,7 @@ For 029 to 032 a program or a helper decides what happens, and a language model 
 
 **Two corrections to the plans.** Plan 030 says that practice never contained two of the building blocks kept for the final test. That is wrong: about 4 to 6% of the practice examples for rules contained them. Plan 029 says that a quarter of the changes in the final test are of new kinds. It was 8.7%. Both corrections are in the reports.
 
-**No licence for reuse has been chosen yet,** for the data or for the code. You may read them here. Please ask before you reuse them. The data files carry the same note: "release license undecided".
+**The code is under the [Apache License 2.0](../LICENSE)** since 29 December 2026. **For the data files no licence for reuse has been chosen yet.** You may read them here. Please ask before you reuse them. The data files carry the same note: "release license undecided".
 
 ## 4. What is not in this repository, and why
 

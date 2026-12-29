@@ -85,4 +85,4 @@ Trained adapters, raw answers and test material are not in the repository, becau
 
 ## Licence
 
-No licence has been chosen yet. Until there is one, you may read the code on GitHub, but you have no general permission to reuse it. The models and datasets we used keep their own licences, listed in [Models and data](docs/models-and-data.md).
+The code is free to use, change and share under the [Apache License 2.0](LICENSE). That covers the programs in `core1/` and `tests/` and the files that set them up. The documents, plans, reports and data files have no licence for reuse yet, so please ask first. The models and datasets we used keep their own licences, listed in [Models and data](docs/models-and-data.md).
