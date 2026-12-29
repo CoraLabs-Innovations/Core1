@@ -1,8 +1,8 @@
 {
  "id": "032",
- "status": "fixed before any method read a final message",
+ "status": "marks and rival fixed before any method read a final message; one threshold of Core 1 changed before Core 1 read one, see changed_once",
  "fixed_at": "2026-12-29T06:20Z",
- "changed_once": "first fixed at 06:15 UTC (commit 4b9a270) with 5% instead of 0% in the second repair. Changed at this time, while the messages were still being written and before any method had read one: a complete replay on the known messages of 031 gave 96.9% right with 5%, 0.7 points below the pair. With 0% about 13 more of 3,107 ordinary messages are settled, against about 5 more silent mistakes in 816 known sayings",
+ "changed_once": "first fixed at 06:15 UTC (commit 4b9a270) with 5% instead of 0% in the second repair. Changed at 06:20 UTC (commit 31b65e9), before Core 1 had read any final message. The big model had begun with the generator's half at 06:20:27, about half a minute before that commit; its program and setting did not change and nobody has looked at its replies: a complete replay on the known messages of 031 gave 96.9% right with 5%, 0.7 points below the pair. With 0% about 13 more of 3,107 ordinary messages are settled, against about 5 more silent mistakes in 816 known sayings",
  "question": "Experiment 031 met two of its four marks. Its two faults were found after the test. Does the memory meet all four marks on new workplaces when only these faults are repaired?",
  "what_031_showed": [
   "Mark 3 (helpers' sayings of kinds that Core 1 never practised) was missed at 0.846 (0.632 to 1.155). One saying was waved through as an ordinary message ten times without a question; it holds 10 of the 49 silent mistakes",
