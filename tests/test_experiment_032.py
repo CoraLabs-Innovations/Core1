@@ -43,7 +43,7 @@ class Repairs(unittest.TestCase):
         new, see, own, _ = self.go(FakeBook(None), .2, pair=same_); self.assertTrue(new is not None and same(new, own)); self.assertTrue(see["pair"])
         self.assertIsNone(self.go(FakeBook(None), .2, pair=[same_[0], "ask"])[0])               # one of the two is unsure
         self.assertIsNone(self.go(FakeBook(None), .2, pair=[same_[0], "set wicks = 3"])[0])     # they differ
-        self.assertIsNone(self.go(FakeBook(None), .01, pair=same_)[0])                           # the direct versions have hardly any weight behind it
+        self.assertIsNone(self.go(FakeBook(None), -.1, pair=same_)[0])                           # the direct versions have more weight behind other records
         self.assertIsNotNone(self.go(FakeBook(None), .6)[0])                                     # the direct versions are sure on their own
 
     def test_a_waved_through_expression_is_asked_about_the_second_time(self):

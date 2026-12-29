@@ -21,7 +21,7 @@ import re
 
 from . import experiment_029 as e29, experiment_030 as x3, experiment_031 as x4
 
-PAIR, SET = {}, argparse.Namespace(sure=.5, least=.05, answers=2)
+PAIR, SET = {}, argparse.Namespace(sure=.5, least=.0, answers=2)
 
 
 def name_of(setting, w, message):

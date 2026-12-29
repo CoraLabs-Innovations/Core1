@@ -1,7 +1,8 @@
 {
  "id": "032",
  "status": "fixed before any method read a final message",
- "fixed_at": "2026-12-29T06:15Z",
+ "fixed_at": "2026-12-29T06:20Z",
+ "changed_once": "first fixed at 06:15 UTC (commit 4b9a270) with 5% instead of 0% in the second repair. Changed at this time, while the messages were still being written and before any method had read one: a complete replay on the known messages of 031 gave 96.9% right with 5%, 0.7 points below the pair. With 0% about 13 more of 3,107 ordinary messages are settled, against about 5 more silent mistakes in 816 known sayings",
  "question": "Experiment 031 met two of its four marks. Its two faults were found after the test. Does the memory meet all four marks on new workplaces when only these faults are repaired?",
  "what_031_showed": [
   "Mark 3 (helpers' sayings of kinds that Core 1 never practised) was missed at 0.846 (0.632 to 1.155). One saying was waved through as an ordinary message ten times without a question; it holds 10 of the 49 silent mistakes",
@@ -10,7 +11,7 @@
  ],
  "repairs": [
   "Words that were waved through once are noted. When they come up again in the same workplace, the memory asks",
-  "When the direct versions are not sure about a message without a saying, the two readers of 029 may settle it, but only if both write the record that the direct versions like best and that record has at least 5% of the weight. From 50% on the direct versions decide alone (45% before)",
+  "When the direct versions are not sure about a message without a saying, the two readers of 029 may settle it, but only if both write the record that the direct versions like best and that record has at least as much weight as all other records together. From 50% on the direct versions decide alone (45% before)",
   "A change is never written after a single answer"
  ],
  "not_new": "Nothing was trained. The six versions of Core 1 are those of 030, the two extra readers are those of 029. All eight come from the same 4B model. The calculation and its weights are those of 031",
@@ -32,7 +33,7 @@
    ],
    "overrule": 75,
    "sure": 0.5,
-   "least": 0.05,
+   "least": 0,
    "answers": 2
   },
   "big": "duo3 of experiment 030, unchanged: Qwen4-35B-A3B, high thinking, 8,000 tokens and once more with 16,000, reads twice, always asks the first three times. It was the best (in 030) of the ways that were tried in 030, and it was not tuned again",
@@ -65,7 +66,7 @@
   "Every message is read alone with the right record before it. No memory was run through a whole history, and silent mistakes do not add up here",
   "The big model was not run on ordinary messages, so nothing is said about the cost of a whole memory",
   "Everything in always_say of the plan of 030 also holds here",
-  "The thresholds, the overrule level, the 50% and 5% of the second repair and the way of combining both sides were chosen on known data after trying the ways listed under development in 031 and here. The rival's rule was chosen in 030 and was not tuned again",
+  "The thresholds, the overrule level, the 50% and 0% of the second repair and the way of combining both sides were chosen on known data after trying the ways listed under development in 031 and here. The rival's rule was chosen in 030 and was not tuned again",
   "Words that were waved through are remembered per saying in the test of sayings, and per workplace, among the sampled messages, in the test of ordinary messages. In real use the two would meet"
  ],
  "always_say_of_030": [
@@ -151,19 +152,20 @@
    "messages_of_029": "93.6% right, pair 93.4%",
    "why_not_the_pair_alone": "on 41 uses of a saying that Core 1 did not notice the pair alone writes 29 wrong records, the direct versions 4"
   },
-  "first_repair": "of 798 first uses on known data the overrule waves 5 through wrongly"
+  "first_repair": "of 798 first uses on known data the overrule waves 5 through wrongly",
+  "replay_on_the_ordinary_messages_of_031": "with 5%: 96.88% right, 2.80% asked, 0.32% wrong; pair 97.59 / 2.19 / 0.23. The numbers under replay_on_the_final_test_of_031 were made with 5% too"
  },
  "checksums": {
   "data": {
    "c-fo-own.json": null,
-   "c-fo-gen.json": null,
+   "c-fo-gen.json": "abb3e1bcd748081097043b6efc997c648cb958dfa56bdeea538b7308e46ec69e",
    "w-fo.json": null
   },
   "kinds": null,
   "examples_for_big": "a3399bae965ca3ae44410720d913fed05e855fd843edb91803c4262f038bdd03",
   "written": "af7f6e9e8762eacc34e281ed5b4447f2393aec16bd76219d96e83f97c693f01d",
   "program": {
-   "experiment_032.py": "446c0ecc0d1f4833eb5d072e01ee50dc29d4602945ae66f77e4cca112aeb0038",
+   "experiment_032.py": "5ff0b3b919ccaabad56b0d6e90cf20a08eccbb614a74f4b863041d07a708ca46",
    "experiment_031.py": "b03647acd90163bcb00dbe803c46c1f22cfdf4243c5284fb48ee7550422f65c2",
    "other_rules.py": "8b39e3337951e916d4788b1ef9121e60b2809f703f23f29e430e0bdf0e039e54",
    "rule_memory.py": "2a7319f333145487dca460a56dcd92d4fa12dcdabe2738401f5a22fd4512bc8c",
