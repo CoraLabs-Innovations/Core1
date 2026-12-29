@@ -157,11 +157,11 @@
  },
  "checksums": {
   "data": {
-   "c-fo-own.json": null,
+   "c-fo-own.json": "f6f414ef053c6a4e22959a44569f9f865a79a010e755df2f1b94a9cd07d22674",
    "c-fo-gen.json": "abb3e1bcd748081097043b6efc997c648cb958dfa56bdeea538b7308e46ec69e",
-   "w-fo.json": null
+   "w-fo.json": "52a6d2da07ae5b48c317b5a21114f04e4ff1fa56c799b903935e221805f4c70a"
   },
-  "kinds": null,
+  "kinds": "747950fdfed615ea598444bfbd8c1642fbca9ad4a5724b7c11711aca7293587f",
   "examples_for_big": "a3399bae965ca3ae44410720d913fed05e855fd843edb91803c4262f038bdd03",
   "written": "af7f6e9e8762eacc34e281ed5b4447f2393aec16bd76219d96e83f97c693f01d",
   "program": {
@@ -175,5 +175,6 @@
    "house_sayings.py": "4b8c41b31f70bda916acc48d401721cf2a3495000727965d2be9408d75f843ae",
    "changing_world.py": "e20c0c8d4ad87f0118123f47a0d13c635405ec1e3a1136faafe652516c582cc3"
   }
- }
+ },
+ "data_checksums_added_at": "2026-12-29T07:01Z"
 }
