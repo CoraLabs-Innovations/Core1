@@ -654,6 +654,105 @@
    },
    "sayings": "each unrecognised message by itself: 15 of 21 would be written down wrongly instead of 2; cost about 5.9 instead of 5.6 per saying",
    "meaning": "this does not repair mark 4: most of the loss comes from the 57 of 3,024 messages in which a saying is wrongly found"
+  },
+  "big_model_with_the_same_memory": {
+   "question": "Is it the memory around the model, or Core 1's practice? The big model with the same rule-testing memory",
+   "added": "29 December 2026, after the report was first published; exploratory, on 16 finished workplaces of each half",
+   "how": "Qwen4-35B-A3B with high thinking names the saying and writes up to five rules per reply; the program tests them on every remembered answer exactly as for Core 1. 60, 75 and 90 = percent of its surviving rules that must agree. Compared on the same uses",
+   "stopped": "the runs were stopped at about 82% of the uses to free the servers. The missing uses are mostly the last ones of a saying",
+   "results": {
+    "60": {
+     "uses": 1012,
+     "of_uses": 1244,
+     "sayings_begun": 128,
+     "big model with the memory of 030": {
+      "questions": 372,
+      "silent_mistakes": 76,
+      "cost_so_far_per_saying": 8.84
+     },
+     "Core 1 with it": {
+      "questions": 445,
+      "silent_mistakes": 15,
+      "cost_so_far_per_saying": 4.65
+     },
+     "big model, always asks the first three times": {
+      "questions": 466,
+      "silent_mistakes": 52,
+      "cost_so_far_per_saying": 7.7
+     },
+     "share: Core 1 / big model, both with the memory": [
+      0.526,
+      0.413,
+      0.664
+     ],
+     "share: big model with the memory / big model with the simple rule": [
+      1.148,
+      0.966,
+      1.37
+     ]
+    },
+    "75": {
+     "uses": 1028,
+     "of_uses": 1244,
+     "sayings_begun": 128,
+     "big model with the memory of 030": {
+      "questions": 374,
+      "silent_mistakes": 79,
+      "cost_so_far_per_saying": 9.09
+     },
+     "Core 1 with it": {
+      "questions": 443,
+      "silent_mistakes": 14,
+      "cost_so_far_per_saying": 4.55
+     },
+     "big model, always asks the first three times": {
+      "questions": 461,
+      "silent_mistakes": 44,
+      "cost_so_far_per_saying": 7.04
+     },
+     "share: Core 1 / big model, both with the memory": [
+      0.501,
+      0.369,
+      0.713
+     ],
+     "share: big model with the memory / big model with the simple rule": [
+      1.292,
+      0.962,
+      1.757
+     ]
+    },
+    "90": {
+     "uses": 1012,
+     "of_uses": 1244,
+     "sayings_begun": 128,
+     "big model with the memory of 030": {
+      "questions": 387,
+      "silent_mistakes": 60,
+      "cost_so_far_per_saying": 7.71
+     },
+     "Core 1 with it": {
+      "questions": 440,
+      "silent_mistakes": 12,
+      "cost_so_far_per_saying": 4.38
+     },
+     "big model, always asks the first three times": {
+      "questions": 463,
+      "silent_mistakes": 40,
+      "cost_so_far_per_saying": 6.74
+     },
+     "share: Core 1 / big model, both with the memory": [
+      0.567,
+      0.421,
+      0.768
+     ],
+     "share: big model with the memory / big model with the simple rule": [
+      1.144,
+      0.889,
+      1.512
+     ]
+    }
+   },
+   "reading": "With the same memory the big model costs about twice as much as Core 1 (share of Core 1 0.50 to 0.57, every interval below 0.78). There is no sign that the memory helps the big model over its simple rule (1.14 to 1.29, intervals include 1). So the lead of 030 comes from the memory together with Core 1's practice in writing rules, not from the memory alone"
   }
  },
  "always_say": [
