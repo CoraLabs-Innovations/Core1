@@ -14,7 +14,7 @@ Core 1 is a research project of Cora Labs. Language models handle the text in fr
 4. **When the surviving guesses disagree, it asks a person,** and remembers the answer.
 
 ```mermaid
-flowchart LR
+flowchart TD
     M[New message] --> G[Small model writes<br/>many possible rules]
     G --> T[Program tests each rule on all<br/>remembered cases of that phrase]
     T --> S{Do the<br/>survivors agree?}
@@ -64,6 +64,7 @@ reports/   the recorded result of each experiment
 docs/      the documents above, and one page per experiment
 data/      questions we wrote ourselves
 tests/     checks of the programs
+artifacts/ empty here. Downloaded models go into it
 ```
 
 ## Try it
