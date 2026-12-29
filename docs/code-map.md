@@ -4,7 +4,7 @@ All programs are in [`core1/`](../core1). They sit in one flat folder on purpose
 
 Every file except `__main__.py` starts with a short explanation of what it does. For that one, run `.venv/bin/python -m core1 --help`. The groups below say where to look first.
 
-## The memory (experiments 029 to 032)
+## The memory (experiments 029 to 035)
 
 | File | What it does |
 |---|---|
@@ -18,6 +18,11 @@ Every file except `__main__.py` starts with a short explanation of what it does.
 | [experiment_029_train.py](../core1/experiment_029_train.py), [_packs](../core1/experiment_029_packs.py), [_script](../core1/experiment_029_script.py), [_compare](../core1/experiment_029_compare.py) | Training the two readers, inventing settings, a rival without a language model, comparing methods |
 | [experiment_030.py](../core1/experiment_030.py), [_wide](../core1/experiment_030_wide.py), [_after](../core1/experiment_030_after.py) | Learning sayings from answers, its third round of practice, and one check made after the test |
 | [experiment_031.py](../core1/experiment_031.py), [experiment_032.py](../core1/experiment_032.py) | The memory with the calculation, and with three repairs |
+| [experiment_033.py](../core1/experiment_033.py), [experiment_033_count.py](../core1/experiment_033_count.py) | Core 1 and the big model check each other |
+| [experiment_034.py](../core1/experiment_034.py) | One stream of ordinary messages and sayings, without help for anybody |
+| [version_store.py](../core1/version_store.py) | Keeps every version of a text with its date |
+| [lookup.py](../core1/lookup.py) | Lets a model look things up in that store with short programs, in a closed sandbox |
+| [experiment_035.py](../core1/experiment_035.py) | The public test about the past, and practice for the small model |
 
 ## Rule changes (026 to 028)
 

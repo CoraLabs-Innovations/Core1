@@ -10,6 +10,9 @@ Invented workplaces, a simulated person who is never wrong. "Cost" means questio
 
 | No. | Question | Outcome | Verdict |
 |---|---|---|---|
+| [035](035.md) | On a public test about the past, does a store of every version beat rereading everything? | Practice half only: a 35B model gets 87% with the store and 86% rereading everything, with about 8 times less text to read. A trained 4B model gets 59% | Running, no result yet |
+| [034](034.md) | Who remembers a workplace better when nobody gets help? | Rehearsal on known workplaces: about 15% lower cost than the 35B model, level on private sayings | Final test not run |
+| [033](033.md) | Is the memory better when Core 1 and the big model check each other? | Less than half of the calculated gain was real | Stopped, no final test |
 | [032](032.md) | Does the memory of 031 pass after three repairs? | 0.77 of the cost of a 35B model (0.65 to 0.93). Fewer silent mistakes (64 against 114) and a lead on never-practised kinds are not shown | Partly met, 2 of 4 marks |
 | [031](031.md) | Can it know when its own rule might be wrong? | 0.65 of the cost (0.56 to 0.77), 49 silent mistakes against 128. No lead shown on never-practised kinds. Worse on ordinary messages | Partly met, 2 of 4 marks |
 | [030](030.md) | How many answers until it knows a private saying? | 0.72 of the cost (0.61 to 0.84), 62 silent mistakes against 137. Worse on ordinary messages | Partly met, 3 of 4 marks |
@@ -55,10 +58,6 @@ Public complaints about four banks.
 | [006 to 017](006-017-diagnostics.md) | Why does the small model score 1 of 12 on our own test? | Many causes ruled out, none proven. No learning result | Diagnostic |
 | [001 to 005](001-005-first-baseline.md) | Does a small model run, train and improve on a laptop? | It runs and trains. The first adapter brought no gain | Diagnostic, then missed |
 | [P008 to P015](thinking-branch-008-015.md) | Does letting the model think longer help? | An unmerged branch with **its own numbers 008 to 015**. They are not the experiments with the same numbers above. Longer thinking helped on a few questions. One small test (P014) met its own mark, 5 of 12 against 0 | Mostly missed or exploratory |
-
-## In progress
-
-033 was stopped in development, 034 has only been rehearsed, and 035 is running on practice data. None of them is a result. See [what we work on now](../goal.md#what-we-work-on-now).
 
 ## Adding one
 

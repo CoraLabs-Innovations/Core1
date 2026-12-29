@@ -15,7 +15,7 @@ Language models are good at the text in front of them and bad at everything afte
 | **Last** | Stay right through hundreds of changes without rereading the past | [029](experiments/029.md) | Partly. Core 1 together with a 35B model made fewer mistakes than the two rivals named in the plan. The lead over a third rival, added after the test, is not certain. One of three marks was missed. Core 1 without the 35B model was not good enough |
 | **Learn from answers** | Need few answers from a person to learn something new | [030](experiments/030.md) to [032](experiments/032.md) | Partly. Counting a silent mistake as ten questions, Core 1 needed less than a 35B model in three tests (0.72, 0.65 and 0.77 of it). No lead shown on kinds of saying it had never practised |
 | **Know its doubt** | Ask a person, and do not write down something wrong in silence | [029](experiments/029.md) to [032](experiments/032.md) | Partly. Fewer silent mistakes than a 35B model in 030 and 031, not shown in 032. In 029 the team with a 35B model made fewer than the 35B model reading three times (9 against 51), and Core 1 without it made more (122). The mistakes that remain are repeated, because nobody notices them |
-| **Look back** | Say what was true at an earlier date | Not published yet | In progress, see below |
+| **Look back** | Say what was true at an earlier date | [035](experiments/035.md), running | No result yet, see below |
 
 **We have not solved memory.** Thirteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance (005, 018, 019, 022 to 027, and 029 to 032). None met all of its marks. [Findings](findings.md) says what we do know, and how sure we are.
 
@@ -33,11 +33,9 @@ This is the bar we propose to hold ourselves to. It is deliberately higher than 
 
 | Work | Status |
 |---|---|
-| 033: Core 1 and the 35B model check each other | Stopped in development. Less than half of the gain we had calculated was real. No final test was run |
-| 034: one stream of ordinary messages and private sayings, where no method is told which is which | Rehearsal only, on workplaces that were already used. The final test has not been run |
-| 035: a public memory test made by other researchers ([MINTEval](https://arxiv.org/abs/2605.18565), two of its four parts), with a store that keeps every past version | In progress, on the practice half only. This is not a result. A 35B open model, not Core 1, scores about 87% with our store and 86% when it reads the whole history, which is a tie. These figures cannot be compared with the scores in the paper, because we chose the questions and the scoring ourselves |
-
-The code and reports for these three are not in the repository yet. Each will get a page in [the experiment index](experiments/README.md) when it is published.
+| [033](experiments/033.md): Core 1 and the 35B model check each other | Stopped in development. Less than half of the gain we had calculated was real. No final test was run |
+| [034](experiments/034.md): one stream of ordinary messages and private sayings, where no method is told which is which | Rehearsal only, on workplaces that were already used. The final test has not been run |
+| [035](experiments/035.md): a public memory test made by other researchers ([MINTEval](https://arxiv.org/abs/2605.18565), two of its four parts), with a store that keeps every past version | Running, on the practice half only. This is not a result. A 35B open model, not Core 1, scores about 87% with our store and 86% when it reads the whole history, which is a tie. A 4B model that we trained scores 59%. These figures cannot be compared with the scores in the paper, because we chose the questions and the scoring ourselves |
 
 **The question behind all of this:** can a small model with the right memory around it come close to a model many times its size? The answer is not known yet.
 
