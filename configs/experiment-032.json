@@ -1,0 +1,177 @@
+{
+ "id": "032",
+ "status": "fixed before any method read a final message",
+ "fixed_at": "2026-12-29T06:15Z",
+ "question": "Experiment 031 met two of its four marks. Its two faults were found after the test. Does the memory meet all four marks on new workplaces when only these faults are repaired?",
+ "what_031_showed": [
+  "Mark 3 (helpers' sayings of kinds that Core 1 never practised) was missed at 0.846 (0.632 to 1.155). One saying was waved through as an ordinary message ten times without a question; it holds 10 of the 49 silent mistakes",
+  "Mark 4 (ordinary messages) was missed by 1.67 points against 1 allowed. 105 of the 115 questions came from the four direct versions that read messages without a saying, not from the memory",
+  "Looked at after the test: the unchanged memory of 030 cost 0.78 (0.64 to 0.97) of the big model on the same new kinds"
+ ],
+ "repairs": [
+  "Words that were waved through once are noted. When they come up again in the same workplace, the memory asks",
+  "When the direct versions are not sure about a message without a saying, the two readers of 029 may settle it, but only if both write the record that the direct versions like best and that record has at least 5% of the weight. From 50% on the direct versions decide alone (45% before)",
+  "A change is never written after a single answer"
+ ],
+ "not_new": "Nothing was trained. The six versions of Core 1 are those of 030, the two extra readers are those of 029. All eight come from the same 4B model. The calculation and its weights are those of 031",
+ "measure": "As in 030 and 031: cost per saying = questions + 10 x silent mistakes over about ten uses. It is not money or computing. Prices 5 and 20 are reported",
+ "final_test": {
+  "workplaces": "80 new settings with four sayings each, invented on 29 December 2026 by four independent helpers (Claude agents) with the brief of 030 and 031, checked and repaired by four others. The writer of the memory has not read them. None of the settings was used before. 6 of the 320 sayings have the same words and 6 have the same code as one of the last test",
+  "halves": "helpers = their own sayings in all 80 settings; generator = four sayings drawn by program in each of the first 40 settings, with the two building blocks `has` and `after`. The helpers' half is twice as large because the open question is there",
+  "messages": "worded by gpt-oss-120b and cleared as in 030",
+  "ordinary": "up to 40 everyday messages from each of the 80 histories of the helpers' half, newly worded by gpt-oss-120b and checked by program only, each with a fixed notebook: the first up to three answers of every saying used before it",
+  "track": "every saying on its own, the right record before each use, as in 030",
+  "new_kinds": "decided by program before any result, as in 031"
+ },
+ "teams": {
+  "core": {
+   "program": "core1/experiment_032.py",
+   "readers": [
+    "rules,128,8006+8007,20/93/95/99",
+    "vote,operations,8001+8003+8004+8005e,45"
+   ],
+   "overrule": 75,
+   "sure": 0.5,
+   "least": 0.05,
+   "answers": 2
+  },
+  "big": "duo3 of experiment 030, unchanged: Qwen4-35B-A3B, high thinking, 8,000 tokens and once more with 16,000, reads twice, always asks the first three times. It was the best (in 030) of the ways that were tried in 030, and it was not tuned again",
+  "pair": "for the ordinary messages: the two readers of experiment 029 (ad-e, ad-q); both have to agree"
+ },
+ "marks": [
+  "1: core costs at most 0.80 of big on all sayings, and the upper end of the 95% interval over workplaces is below 1",
+  "2: core makes fewer silent mistakes than big, and the upper end of the interval of that share is below 1",
+  "3: on the helpers' sayings of new kinds core costs less than big, and the upper end of the interval is below 1",
+  "4: ordinary messages: the share answered rightly without a question is at most 1 point below that of the pair, by point value; the interval is shown"
+ ],
+ "claims": {
+  "all_met": "In invented workplaces, with a simulated person who is never wrong and with the right record before every message, a memory made of eight versions of a 4B model and a calculation learns private sayings at a lower cost than a 35B thinking model with the best simple rule we tried, also for helpers' sayings that behave like nothing it practised, and with at most 1 point fewer ordinary messages answered rightly than our pair of 029. This was the second try at these four marks: 031 missed two of them",
+  "missed": "every missed mark is named in the same sentence, as in 031. A half with a share of 1 or more, or a share of 1 or more at price 5 or 20, is named too. If the share on the helpers' half as a whole has an upper end of 1 or more, that is said as well",
+  "the_repairs": "The repairs are said to help only where the new memory beats the unchanged memory of 030 on these same messages with an interval below 1"
+ },
+ "also_reported": [
+  "the memory of 030, unchanged, on the same messages",
+  "both halves, helpers' practised kinds, and the generator's sayings with `has` or `after` (without a mark: the calculation holds both by hand)",
+  "messages that mention a saying but change nothing: questions and mistakes, and both main shares with them",
+  "the share against big once more with the old value written by program, and once more with every reply that ran out of room counted as right"
+ ],
+ "say_openly": [
+  "This is the third final test of this kind in one night and the second with these four marks. The repairs were chosen after reading the failures of 031. All three tests are reported",
+  "The numbers under development come from data that had been read. They are not results",
+  "The big model runs exactly as in 030, with two known handicaps: replies that run out of room at 16,000 tokens count as questions, and in one answer form it must copy the old value itself. If mark 1 or 3 fails when the old value is written by program, the claim says so",
+  "The calculation's list of places a value can come from was made by a writer who knows the generator; the helpers' half is the fairer half",
+  "The new helpers are the same kind of helpers with the same brief as in 030",
+  "The big model does not get the calculation. The new memory uses the whole stored record of every answer; the big model sees at most 8 cases and 3,200 characters. The comparison is of two systems, not of two models",
+  "Every message is read alone with the right record before it. No memory was run through a whole history, and silent mistakes do not add up here",
+  "The big model was not run on ordinary messages, so nothing is said about the cost of a whole memory",
+  "Everything in always_say of the plan of 030 also holds here",
+  "The thresholds, the overrule level, the 50% and 5% of the second repair and the way of combining both sides were chosen on known data after trying the ways listed under development in 031 and here. The rival's rule was chosen in 030 and was not tuned again",
+  "Words that were waved through are remembered per saying in the test of sayings, and per workplace, among the sampled messages, in the test of ordinary messages. In real use the two would meet"
+ ],
+ "always_say_of_030": [
+  "invented workplaces; about 58% of the uses are worded by a model and 42% are bare sentences (49% in the helpers' half)",
+  "the practice routines for the helpers' half were invented by the same kind of helpers (Claude agents) with a similar brief, and some final routines may behave like practised ones (their number is reported); the other half comes from the same kind of generator as part of the practice",
+  "the person is simulated and never wrong, and gives only the right change, never the reason. With one explanation in words a big model alone may need fewer questions (about 5.3 per saying by a rough estimate from single messages)",
+  "single messages with the right record before each: no memory was run through a whole history and mistakes do not add up here",
+  "the rivals see at most 8 cases and 3,200 characters of text, chosen by shared words. The new memory tests its rules on every case of the saying with the whole stored record of that moment, also lines the rivals are not shown. That is part of the design, not of the model",
+  "the big model was not trained for this task. Without a finished run of the big model with the same memory we cannot say how much of a gain comes from the design",
+  "the page and the solved examples given to the big model describe the program's family of routines. For the helpers' half they may not fit well, while Core 1 practised on helpers' routines",
+  "for sayings written as code the case text shows, for every method, the single lines that the true routine looked at. A real answer would not carry that hint, so all costs on the helpers' half are somewhat too low",
+  "the thresholds of Core 1 were tuned on development data; the big model has a simple rule tuned on the same data. More readings of the big model were not tested enough",
+  "silent mistakes per 100 uses and the share asked at uses 6 to 10 stand next to any pass",
+  "earlier systems also learn from answers, also write programs from examples and also ask when unsure; we found no earlier work on the narrow combination tested here",
+  "checks by models are not human approval",
+  "a pass is not a claim that memory is solved"
+ ],
+ "development": {
+  "replay_on_the_final_test_of_031": {
+   "note": "run with the same program on the 416 sayings of 031, after its failures had been read",
+   "questions_and_silent_mistakes": {
+    "core": [
+     1537,
+     36
+    ],
+    "memory_of_031": [
+     1511,
+     49
+    ],
+    "memory_of_030": [
+     1678,
+     72
+    ],
+    "big": [
+     1792,
+     128
+    ]
+   },
+   "cost_against_big": {
+    "all": [
+     0.618,
+     0.55,
+     0.694
+    ],
+    "helpers": [
+     0.717,
+     0.611,
+     0.858
+    ],
+    "helpers_new_kinds": [
+     0.733,
+     0.61,
+     0.9
+    ]
+   },
+   "cost_against_memory_of_030": {
+    "all": [
+     0.791,
+     0.682,
+     0.912
+    ],
+    "helpers": [
+     0.926,
+     0.797,
+     1.069
+    ]
+   },
+   "messages_that_change_nothing": {
+    "core": [
+     15,
+     14
+    ],
+    "big": [
+     10,
+     2
+    ]
+   }
+  },
+  "second_repair": {
+   "note": "worked out from logged votes; where the pair and the direct versions are both wrong they are counted as wrong in the same way",
+   "ways": "sure 45, 50, 60, 75% x least 0, 5, 10, 20, 30%",
+   "messages_of_031": "97.0% right, pair 97.6%",
+   "messages_of_029": "93.6% right, pair 93.4%",
+   "why_not_the_pair_alone": "on 41 uses of a saying that Core 1 did not notice the pair alone writes 29 wrong records, the direct versions 4"
+  },
+  "first_repair": "of 798 first uses on known data the overrule waves 5 through wrongly"
+ },
+ "checksums": {
+  "data": {
+   "c-fo-own.json": null,
+   "c-fo-gen.json": null,
+   "w-fo.json": null
+  },
+  "kinds": null,
+  "examples_for_big": "a3399bae965ca3ae44410720d913fed05e855fd843edb91803c4262f038bdd03",
+  "written": "af7f6e9e8762eacc34e281ed5b4447f2393aec16bd76219d96e83f97c693f01d",
+  "program": {
+   "experiment_032.py": "446c0ecc0d1f4833eb5d072e01ee50dc29d4602945ae66f77e4cca112aeb0038",
+   "experiment_031.py": "b03647acd90163bcb00dbe803c46c1f22cfdf4243c5284fb48ee7550422f65c2",
+   "other_rules.py": "8b39e3337951e916d4788b1ef9121e60b2809f703f23f29e430e0bdf0e039e54",
+   "rule_memory.py": "2a7319f333145487dca460a56dcd92d4fa12dcdabe2738401f5a22fd4512bc8c",
+   "experiment_030.py": "6420bef9656b20297aeafe65e532b5c321431a27199121f98adca175a9421dc3",
+   "experiment_030_after.py": "bc7edae4eba8c92e075a07020d275771a18eafe617f1cef5de72906b039d1fd3",
+   "experiment_029.py": "44552fe9713f6c4c7797efa6120e3ac251a1fefbcd77a37a1e8adf5b798aa3d2",
+   "house_sayings.py": "4b8c41b31f70bda916acc48d401721cf2a3495000727965d2be9408d75f843ae",
+   "changing_world.py": "e20c0c8d4ad87f0118123f47a0d13c635405ec1e3a1136faafe652516c582cc3"
+  }
+ }
+}
