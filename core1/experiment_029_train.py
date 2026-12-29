@@ -41,7 +41,7 @@ def learn(a):
              get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, target_modules="all-linear", task_type="CAUSAL_LM")))
     weights = [w for w in model.parameters() if w.requires_grad]
     head, tail = tok.apply_chat_template([dict(role="user", content="\u241f")], add_generation_prompt=True, enable_thinking=False, tokenize=False).split("\u241f")
-    data = ([tuple(x) for x in json.loads(Path(a.pairs).read_text())] if a.pairs else examples(a.data, a.seed, a.how, a.clean))[:a.limit or None]; enc = lambda t: tok.encode(t, add_special_tokens=False)  # noqa: E731
+    data = ([tuple(x) for x in json.loads(Path(a.pairs).read_text())] if a.pairs else examples(a.data, a.seed, a.how, a.clean))[a.skip:][:a.limit or None]; enc = lambda t: tok.encode(t, add_special_tokens=False)  # noqa: E731
     data = [(enc(head + p + tail), enc(e) + [tok.convert_tokens_to_ids("<|im_end|>")]) for p, e in data]
     batches = []
     for i in range(0, len(data), 512):  # texts of like length together, at most `room` places in a batch
@@ -107,5 +107,5 @@ def fold(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("what", choices=("learn", "fold")); p.add_argument("--data", nargs="*"); p.add_argument("--out", required=True)
     p.add_argument("--start"); p.add_argument("--pairs", help="ready (instruction, answer) pairs in place of --data"); p.add_argument("--how", default="edit"); p.add_argument("--rank", type=int, default=32); p.add_argument("--rate", type=float, default=2e-4); p.add_argument("--room", type=int, default=9000); p.add_argument("--clean", action="store_true", help="leave out the damaged records, to see what they are worth")
-    p.add_argument("--limit", type=int, default=0); p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--limit", type=int, default=0); p.add_argument("--skip", type=int, default=0); p.add_argument("--seed", type=int, default=1)
     a = p.parse_args(); globals()[a.what](a)

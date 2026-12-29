@@ -4,6 +4,19 @@ Core 1 is Cora Labs' first local model-adaptation experiment, focused on **conti
 
 This is the research direction adopted October 8, 2026, not an achieved capability. On October 23 the immediate milestone was narrowed to **learning one task before testing forgetting**. Sequential orchestration, replay, execution expansion and CRI work are deferred.
 
+## Memory experiments, December 2026
+
+The current direction is memory: keep a record right through many changes, and learn from each answer a person gives. All worlds in 029 and 030 are invented, the person is simulated, and none of this shows that memory is solved.
+
+| Experiment | Question | Outcome |
+|---|---|---|
+| [022](reports/experiment-022.json) to [025](reports/experiment-025.json) | Learn five decisions in turn on public bank complaints | Forgetting fixed. About 2.5 points better than word counting, below the 3-point mark |
+| [026](reports/experiment-026.json) to [028](reports/experiment-028.json) | Work out a changed rule from 30 reviewed cases | Best score in both tests, but the 5-point mark was missed twice (1.5 and 4.6) |
+| [029](reports/experiment-029.json) | Keep a small record through 300 changes | Two of three marks met: 9 mistakes against 51 and 24, and 20 for a rival added afterwards |
+| [030](reports/experiment-030.json) | How many answers until it knows a private saying? | Three of four marks met: 62 silent mistakes against 137, with about as many questions. The mark for ordinary messages was missed |
+
+In 030 Core 1 writes many possible rules for a saying as short Python functions, a program runs each rule on every remembered answer and throws away those that fail, and Core 1 acts only when the surviving rules agree (`core1/rule_memory.py`). The plan was fixed before the final test in [its configuration](configs/experiment-030.json).
+
 ## Active milestone: learn one task
 
 [Experiment 018](configs/experiment-018.json) tests exact probability calculation from integer counts and weights. It uses the ten unchanged founder-approved probability examples, forty new numerical/wording development cases and the existing pinned 4-bit Qwen3.5-2B base. No larger model is introduced. A single rank-4 adapter on four final MLP down projections is capped at 262,144 trainable parameters and 2 MiB of adapter weights; training is capped at 100 updates.

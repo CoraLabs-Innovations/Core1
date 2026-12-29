@@ -125,14 +125,15 @@ class View:
     """What a routine written as code may look at: the record as it is before the message."""
 
     def __init__(self, w):
-        self._w = w; self.people = list(w.people.values()); self.items, self.meetings, self.stocks, self.duties, self.groups = (list(w.every_of(k)) for k in ("item", "meeting", "stock", "duty", "group"))
+        self._w = w; self._seen = []; self.people = list(w.people.values()); self.items, self.meetings, self.stocks, self.duties, self.groups = (list(w.every_of(k)) for k in ("item", "meeting", "stock", "duty", "group"))
 
-    def who(self, name): return self._w.now[name]
-    def before(self, name): return self._w.before[name]
-    def count(self, stock): return self._w.now[stock]
-    def day(self, meeting): return self._w.now[meeting] // 24
-    def hour(self, meeting): return self._w.now[meeting] % 24
-    def members(self, group): return [x for x in self._w.now[group].split(", ") if x != "nobody"]
+    def _see(self, name): self._seen.append(name); return self._w.now[name]
+    def who(self, name): return self._see(name)
+    def before(self, name): self._see(name); return self._w.before[name]
+    def count(self, stock): return self._see(stock)
+    def day(self, meeting): return self._see(meeting) // 24
+    def hour(self, meeting): return self._see(meeting) % 24
+    def members(self, group): return [x for x in self._see(group).split(", ") if x != "nobody"]
     def items_of(self, person): return [s for s in self.items if self._w.now[s] == person]
     def duties_of(self, person): return [s for s in self.duties if self._w.now[s] == person]
     def time(self, day, hour): return clock(day * 24 + hour)
@@ -151,6 +152,16 @@ def compiled(source):
     room = {"__builtins__": SAFE}; exec(compile(tree, "routine", "exec"), room); return room["routine"]  # noqa: S102 - checked above
 
 
+def looked_at(source, w, a, most=4):
+    """The lines a routine written as code looked at one by one for this message, unless they are so many that it went through a whole list."""
+    v = View(w)
+    try:
+        compiled(source)(v, **a)
+    except Exception:  # noqa: BLE001
+        return []
+    out = list(dict.fromkeys(v._seen)); return out if len(out) <= most else []
+
+
 def coded(source, w, a):
     """The operation lines of a routine written as code, or None when it cannot be carried out now or writes something that gives its reason away."""
     try:
@@ -159,6 +170,9 @@ def coded(source, w, a):
         return None
     v = copy.deepcopy(w)
     if not out or v.run("\n".join(out)):
+        return None
+    aim = [re.sub(r"^(?:set (.+?) =.*|(?:add|remove) (.+)|(all \w+ \w+).*)$", lambda m: m[1] or m[2] or m[3] or "", x) for x in out]
+    if len(set(aim)) < len(aim):   # two steps on one line: only the last would count
         return None
     for x in out:   # persons, numbers and times from elsewhere are written out; a line may refer only to itself
         m = re.fullmatch(r"set (.+?) = (.+?)(?: [-+*/] \d+ ?[hd]?)?(?: until .+)?", x)

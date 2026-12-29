@@ -58,7 +58,7 @@ class Client:
         if self.think != "off" and temperature is None:
             body.update(temperature=1.0, top_p=.95, **({} if self.family == "oss" else {"top_k": 20}))
         async with self.gate:
-            for k in range(4):
+            for k in range(8):
                 try:
                     async with self.s.post(self.url, json=body) as r:
                         d = await r.json()
@@ -68,7 +68,7 @@ class Client:
                         self.used[2] += 1
                         return ""
                     return (c["message"].get("content") or "").split("</think>")[-1]
-                except Exception as e:  # noqa: BLE001 - keep the run alive, report after four tries
+                except Exception as e:  # noqa: BLE001 - keep the run alive, report after eight tries
                     err = repr(e) + str(locals().get("d"))[:300]; await asyncio.sleep(2 * k + 1)
             raise RuntimeError(err)
 
