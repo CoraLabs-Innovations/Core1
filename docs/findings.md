@@ -73,6 +73,12 @@ The official score of 019 (23 of 48 after training against 4 of 48 before) looks
 
 Chosen cases added 3.7 points in 026 and 3.2 in 027. We had said beforehand that we would claim a benefit only from 5 points up. Evidence: [026](experiments/026.md), [027](experiments/027.md).
 
+### 10. Looking things up in a store of every version did not beat rereading. Seen, against us.
+
+On a public test about the past, a 35B model was level with the store and without it (about 87% and 86%). An untrained 4B model that may think first did better by reading the whole history (65% against 56%). The store helped only when the 4B model had to answer without thinking (51% against 35%). What the store does save is reading, about 8 times less text for the 35B model. Evidence: [035](experiments/035.md).
+
+*Limits: this is the practice half, on which the method was also developed. The final test was not run. A first run seemed to favour the store, because long replies were cut off, and that hurt reading more.*
+
 ## Corrections we made
 
 We list these because a reader may meet the old figures in the plans, inside the reports or in older documents.

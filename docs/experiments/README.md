@@ -10,7 +10,7 @@ Invented workplaces, a simulated person who is never wrong. "Cost" means questio
 
 | No. | Question | Outcome | Verdict |
 |---|---|---|---|
-| [035](035.md) | On a public test about the past, does a store of every version beat rereading everything? | Practice half only: a 35B model gets 87% with the store and 86% rereading everything, with about 8 times less text to read. A trained 4B model gets 59% | Running, no result yet |
+| [035](035.md) | On a public test about the past, does a store of every version beat rereading everything? | Practice half only. A 35B model: a tie, 87% with the store and 86% rereading everything, with about 8 times less text to read. An untrained 4B model that thinks first: 56% with the store and 65% rereading | Stopped, no lead. Closed half not opened |
 | [034](034.md) | Who remembers a workplace better when nobody gets help? | Rehearsal on known workplaces: about 15% lower cost than the 35B model, level on private sayings | Final test not run |
 | [033](033.md) | Is the memory better when Core 1 and the big model check each other? | Less than half of the calculated gain was real | Stopped, no final test |
 | [032](032.md) | Does the memory of 031 pass after three repairs? | 0.77 of the cost of a 35B model (0.65 to 0.93). Fewer silent mistakes (64 against 114) and a lead on never-practised kinds are not shown | Partly met, 2 of 4 marks |
