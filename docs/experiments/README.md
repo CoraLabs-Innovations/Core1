@@ -6,10 +6,11 @@ Every experiment has one line here and a page behind it, whatever the outcome. T
 
 ## Learning from one person, and looking back as a skill (December 2026)
 
-Steps 1 and 2 of our plan for memory. Public data.
+Steps 1, 2 and 4 of our plan for memory. Public data.
 
 | No. | Question | Outcome | Verdict |
 |---|---|---|---|
+| [038](038.md) | Over one long life, can one memory learn from the record, use it, and take things back completely? | Not run yet. The marks are set | Planned |
 | [037](037.md) | Is looking things up a skill that carries over to a new kind of record? | On new histories of the practised kind the trained 4B gained 19 points (13 to 25). On chats it gained nothing (-3.0, -5.1 to -1.0), and every 4B model is at the level of guessing there. The 35B gets 73% without training | Missed. Of 3 marks, the main one is missed, and one is met only by the letter |
 | [036](036.md) | Does anything learned from one person's past help a reader that can already see it? | Films: 0.0 points (-0.6 to 0.5), needed 3. Ratings: 0.009 stars (0.005 to 0.014), needed 0.02. Weights are no better than simpler things | Missed. Reading the record is enough on both tests |
 
