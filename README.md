@@ -53,36 +53,14 @@ Experiments 030, 031 and 032 were three final tests in one night, each with new 
 | How far to trust a number here | [How we test](docs/method.md) |
 | What happened in one experiment | [Experiments](docs/experiments/README.md) |
 | Which models and data were used, and their licences | [Models and data](docs/models-and-data.md) |
-| How to run something | [Running it yourself](docs/reproduce.md) |
-| Where something is in the code | [Code map](docs/code-map.md) |
 | What a word means | [Glossary](docs/glossary.md) |
 
-```
-core1/     all programs
-configs/   the plan of each experiment, with its pass marks
-reports/   the recorded result of each experiment
-docs/      the documents above, and one page per experiment
-data/      questions we wrote ourselves
-tests/     checks of the programs
-artifacts/ empty here. Downloaded models go into it
-```
+## What is here, and what is not
 
-## Try it
+This repository holds the documents of the project: what we try, how we test it and what came out, including the misses.
 
-The checks need Linux or macOS, Python 3.14 and about a minute. No model is downloaded.
-
-```sh
-python3.14 -m venv .venv
-.venv/bin/python -m pip install -r requirements.checks.txt
-.venv/bin/python -m unittest discover -s tests
-```
-
-Training a small adapter on a Mac, and what is needed to repeat the larger experiments, is described in [Running it yourself](docs/reproduce.md).
-
-## What is not here
-
-Trained adapters, raw answers and test material are not in the repository, because they contain texts from other people's datasets or have not been cleared for release. The larger experiments can therefore be read and checked for logic, but not yet repeated from here alone.
+The programs, the plan files, the recorded results and the data are in a private repository. Trained adapters and raw answers are in neither, because they contain texts from other people's datasets or have not been cleared for release. You can therefore follow what we did and what we found here, but you cannot run it or check a number against its record. Where a page names a file, such as `core1/rule_memory.py`, it means a file in the private repository.
 
 ## Licence
 
-The code is free to use, change and share under the [Apache License 2.0](LICENSE). That covers the programs in `core1/` and `tests/` and the files that set them up. The documents, plans, reports and data files have no licence for reuse yet, so please ask first. The models and datasets we used keep their own licences, listed in [Models and data](docs/models-and-data.md).
+No licence for reuse has been chosen for these documents, so please ask first. The models and datasets we used keep their own licences, listed in [Models and data](docs/models-and-data.md).

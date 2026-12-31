@@ -13,15 +13,14 @@
 - [How we test](method.md): the rules, the words for results, and where we fall short
 - [Models and data](models-and-data.md): what was used, by whom it was made, and its licence
 
-**Working with the repository**
+**For looking up and writing**
 
-- [Running it yourself](reproduce.md)
-- [Code map](code-map.md)
 - [Glossary](glossary.md)
 - [Template for a new experiment](experiments/TEMPLATE.md)
 
 **Older documents**
 
 - [Research brief of October 2026](research-brief.md)
-- [Review of the thirty first training examples](seed-review.md)
 - [History](history/README.md): the former front page and index
+
+The programs and the documents about them are in a private repository. File names such as `core1/rule_memory.py` refer to it.

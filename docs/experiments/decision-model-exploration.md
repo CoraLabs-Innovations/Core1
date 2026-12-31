@@ -89,7 +89,9 @@ In December the settings of the last runs were taken unchanged to public bank co
 
 ## Files
 
+In our private code repository:
+
 - Plan: none. The targets are in the [front page of that time](../history/readme-until-2026-12-29.md)
 - Report: none in the repository
-- Code: [core1/quick.py](../../core1/quick.py), [core1/decide.py](../../core1/decide.py)
-- Tests: [tests/test_quick.py](../../tests/test_quick.py), [tests/test_decide.py](../../tests/test_decide.py)
+- Code: `core1/quick.py`, `core1/decide.py`
+- Tests: `tests/test_quick.py`, `tests/test_decide.py`

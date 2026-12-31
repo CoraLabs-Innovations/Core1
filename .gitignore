@@ -1,20 +1,7 @@
-.venv/
-path/
-__pycache__/
-*.pyc
-.DS_Store
-.env
-.env.*
-!.env.example
-secrets/
-*.pem
-*.key
-*.egg-info/
-build/
-dist/
-artifacts/*
-!artifacts/.gitkeep
-runs/
-data/train/
-data/validation/
-data/test/
+# This repository holds documents only. Code, plans, data and raw results go to
+# the private repository Core1-code. Everything except Markdown is ignored, so
+# that nothing else is added by accident.
+*
+!*/
+!*.md
+!.gitignore

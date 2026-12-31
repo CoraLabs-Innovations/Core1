@@ -15,7 +15,7 @@
 
 **Why the clash happened.** The branch starts from the main branch as it was on 8 October, when the last planned number was 007, and continued with 008. The main-branch experiments 008 to 016 had run on 8 October but were only added to Git on 24 October.
 
-**Status of the branch.** It was never merged. Pull request 1 is still an open draft (December 2026). The files exist only on the branch, so the links below go to a fixed version of it (commit `3f5bc27`).
+**Status of the branch.** It was never merged. The files named below exist only on that branch, at commit `3f5bc27`, in our private code repository.
 
 ## Results in short
 
@@ -64,7 +64,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Verdict: Missed.** The model runs within the memory limits, but neither format passed the gate. A first one-question trial failed on a software error while loading, and was repaired and run again.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-008.md), [settings](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/portable-cpu.json), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/portable-backend-008-009.md), [setup guide](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/docs/portable-backend.md). Code: [portable.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/portable.py). Tests: [test_portable.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_portable.py).
+**Files in our private code repository.** Plan `configs/experiment-008.md`, settings `configs/portable-cpu.json`, report `reports/portable-backend-008-009.md`, setup guide `docs/portable-backend.md`. Code: `core1/portable.py`. Tests: `tests/test_portable.py`.
 
 ## P009: does training work on Linux?
 
@@ -76,7 +76,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Verdict: Diagnostic.** The technical marks were met. Four steps say nothing about a better model.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-009.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/portable-backend-008-009.md). Code: [portable_training.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/portable_training.py), [torch_training.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/torch_training.py). Tests: [test_portable.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_portable.py).
+**Files in our private code repository.** Plan `configs/experiment-009.md`, report `reports/portable-backend-008-009.md`. Code: `core1/portable_training.py`, `core1/torch_training.py`. Tests: `tests/test_portable.py`.
 
 ## P010: does random word choice help?
 
@@ -91,7 +91,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Verdict: Exploratory.** Sampling was not better in any of the three runs. That does not prove greedy is better in general.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-010.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/decoding-diagnostic-010.md). Code: [decoding_diagnostic.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/decoding_diagnostic.py), [decoding.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/decoding.py). Tests: [test_portable.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_portable.py).
+**Files in our private code repository.** Plan `configs/experiment-010.md`, report `reports/decoding-diagnostic-010.md`. Code: `core1/decoding_diagnostic.py`, `core1/decoding.py`. Tests: `tests/test_portable.py`.
 
 ## P011: does thinking mode help?
 
@@ -108,7 +108,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Known problems.** These 12 questions had been used many times. The report calls the gain an effect of how the model is run, not of learning, and not statistically established.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-011.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/thinking-budget-011.md). Code: [thinking_diagnostic.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/thinking_diagnostic.py), [thinking.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/thinking.py). Tests: [test_thinking.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_thinking.py).
+**Files in our private code repository.** Plan `configs/experiment-011.md`, report `reports/thinking-budget-011.md`. Code: `core1/thinking_diagnostic.py`, `core1/thinking.py`. Tests: `tests/test_thinking.py`.
 
 ## P012: thinking mode on the retention questions
 
@@ -121,13 +121,13 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Verdict: Missed.** Both parts were needed. All six wrong replies ran out of tokens before giving an answer. All six finished answers were correct. The plan did not allow a second try or a higher limit on these questions, and none was made.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-012.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/thinking-retention-012.md). Code: [thinking_retention.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/thinking_retention.py). Tests: [test_thinking.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_thinking.py).
+**Files in our private code repository.** Plan `configs/experiment-012.md`, report `reports/thinking-retention-012.md`. Code: `core1/thinking_retention.py`. Tests: `tests/test_thinking.py`.
 
 ## P013: forcing a final answer
 
 **Question.** The main problem was unfinished reasoning. What if we stop the reasoning in time and make the model answer?
 
-**What we did.** A **controller** (a small program around the model) allows at most 703 tokens of reasoning. If the model is still reasoning, the controller adds the closing marker, and at least 64 tokens stay free for the answer. The total stays at 768. The idea comes from published work, which the branch lists in a [literature review](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/docs/literature-review-2026-10-11.md).
+**What we did.** A **controller** (a small program around the model) allows at most 703 tokens of reasoning. If the model is still reasoning, the controller adds the closing marker, and at least 64 tokens stay free for the answer. The total stays at 768. The idea comes from published work, which the branch lists in a literature review.
 
 | | Correct | Finished |
 |---|---:|---:|
@@ -138,7 +138,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 
 **Known problems.** The questions had been seen before. The comparison is with an earlier run, not one made side by side. The controller also reads the text twice, so an equal token limit is not an equal amount of computing.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-013.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/controlled-completion-013.md). Code: [budget_control.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/budget_control.py), [controlled_diagnostic.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/controlled_diagnostic.py). Tests: [test_budget_control.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_budget_control.py).
+**Files in our private code repository.** Plan `configs/experiment-013.md`, report `reports/controlled-completion-013.md`. Code: `core1/budget_control.py`, `core1/controlled_diagnostic.py`. Tests: `tests/test_budget_control.py`.
 
 ## P014: the controller on new questions
 
@@ -163,7 +163,7 @@ The reports give no confidence intervals. With 12 questions, one question is one
 - The same AI assistant wrote the questions and checked them, with a program that lists every possible outcome. Three wrong draft answers were found and corrected before the test. No independent person reviewed them.
 - The cloud computer was interrupted during the run. Nine finished replies were kept, and only the missing ones were run, under a note written before continuing. The computing time lost in the interruption is not known, so the recorded cost is too low.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-014.md), [note on the interruption](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-014-recovery.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/synthetic-transfer-014.md). Code: [transfer_diagnostic.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/transfer_diagnostic.py), [validation014.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/validation014.py). Tests: [test_validation014.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_validation014.py).
+**Files in our private code repository.** Plan `configs/experiment-014.md`, note on the interruption `configs/experiment-014-recovery.md`, report `reports/synthetic-transfer-014.md`. Code: `core1/transfer_diagnostic.py`, `core1/validation014.py`. Tests: `tests/test_validation014.py`.
 
 ## P015: can it be fast and right?
 
@@ -185,7 +185,7 @@ A setting had to meet every mark: at least 9 of 12 correct, at least one correct
 
 **Known problems.** The token limits were very tight on purpose, so this does not show the best the model can do. After the results, the founder withdrew the speed requirement. The marks and the result were left as they were.
 
-**Files.** [Plan](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/configs/experiment-015.md), [report](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/reports/latency-baselines-015.md). Code: [speed_diagnostic.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/core1/speed_diagnostic.py). Tests: [test_speed_profile.py](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/tests/test_speed_profile.py).
+**Files in our private code repository.** Plan `configs/experiment-015.md`, report `reports/latency-baselines-015.md`. Code: `core1/speed_diagnostic.py`. Tests: `tests/test_speed_profile.py`.
 
 ## What this shows, and what it does not
 
@@ -196,6 +196,6 @@ A setting had to meet every mark: at least 9 of 12 correct, at least one correct
 
 ## What happened next
 
-The branch stopped on 12 October with a [list of proposed next steps](https://github.com/CoraLabs-Innovations/Core1/blob/3f5bc273999215c1b2796e3f2daf0b45ac09c519/docs/research-next-steps.md), such as a larger set of new questions. No further experiment is on it. On 23 October the project turned to teaching the model one narrow skill, on the main branch and with the 4-bit version. That is [experiment 018](018.md).
+The branch stopped on 12 October with a list of proposed next steps, such as a larger set of new questions. No further experiment is on it. On 23 October the project turned to teaching the model one narrow skill, on the main branch and with the 4-bit version. That is [experiment 018](018.md).
 
 More words are explained in the [glossary](../glossary.md) and in [how we test](../method.md).

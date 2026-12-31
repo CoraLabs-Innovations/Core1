@@ -31,15 +31,15 @@ flowchart TD
     N --> W
 ```
 
-| Part | What it does | Model or program | Code |
+| Part | What it does | Model or program | File in our private code |
 |---|---|---|---|
-| **Record** | Holds the current facts, one thing per line, each with its value now and the value before the latest change | Program | [changing_world.py](../core1/changing_world.py) |
-| **Readers** | Turn an ordinary message into a change of the record. Four of them vote, and a change is written when it has enough weight. In 032 the two readers of 029 may settle a doubt | Core 1: small adapters on a 4B model | [experiment_030.py](../core1/experiment_030.py), [experiment_029.py](../core1/experiment_029.py), [experiment_032.py](../core1/experiment_032.py) |
-| **Notebook** | Keeps every answer a person gave, with the full record of that moment | Program | [experiment_030.py](../core1/experiment_030.py) |
-| **Rule writer** | Reads what a message names, and writes 128 possible rules for a saying at a time, each a few lines of Python. When few of them fit the remembered cases, it tries up to twice more | Core 1: small adapters on a 4B model | [rule_memory.py](../core1/rule_memory.py) |
-| **Rule tester** | Runs every rule on every remembered case of that saying and drops those that give a wrong answer | Program | [rule_memory.py](../core1/rule_memory.py) |
-| **Calculation** (since 031) | Weighs the rules from a fixed list of simple ones that also explain the answers, including ones the model did not think of. The list was written by somebody who knew our generator | Program with weights set by hand | [other_rules.py](../core1/other_rules.py) |
-| **Decision** | Writes the change if it is likely enough, otherwise asks | Program with thresholds chosen on development data | [experiment_031.py](../core1/experiment_031.py), [experiment_032.py](../core1/experiment_032.py) |
+| **Record** | Holds the current facts, one thing per line, each with its value now and the value before the latest change | Program | `core1/changing_world.py` |
+| **Readers** | Turn an ordinary message into a change of the record. Four of them vote, and a change is written when it has enough weight. In 032 the two readers of 029 may settle a doubt | Core 1: small adapters on a 4B model | `core1/experiment_030.py`, `core1/experiment_029.py`, `core1/experiment_032.py` |
+| **Notebook** | Keeps every answer a person gave, with the full record of that moment | Program | `core1/experiment_030.py` |
+| **Rule writer** | Reads what a message names, and writes 128 possible rules for a saying at a time, each a few lines of Python. When few of them fit the remembered cases, it tries up to twice more | Core 1: small adapters on a 4B model | `core1/rule_memory.py` |
+| **Rule tester** | Runs every rule on every remembered case of that saying and drops those that give a wrong answer | Program | `core1/rule_memory.py` |
+| **Calculation** (since 031) | Weighs the rules from a fixed list of simple ones that also explain the answers, including ones the model did not think of. The list was written by somebody who knew our generator | Program with weights set by hand | `core1/other_rules.py` |
+| **Decision** | Writes the change if it is likely enough, otherwise asks | Program with thresholds chosen on development data | `core1/experiment_031.py`, `core1/experiment_032.py` |
 
 ## Why the calculation was added
 

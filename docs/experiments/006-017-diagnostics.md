@@ -69,7 +69,7 @@ No confidence intervals were reported for any of these scores.
 
 **Verdict: Stopped.**
 
-**Files.** [Plan](../../configs/experiment-006.md), [the review behind it](../../reports/review-2026-10-08.md), [report](../../reports/continual-readiness-2026-10-08.json). Code: [trajectory.py](../../core1/trajectory.py), [supervision.py](../../core1/supervision.py). Tests: [test_loss_mlx.py](../../tests/test_loss_mlx.py), [test_review_fixes.py](../../tests/test_review_fixes.py).
+**Files in our private code repository.** Plan `configs/experiment-006.md`, the review behind it `reports/review-2026-10-08.md`, report `reports/continual-readiness-2026-10-08.json`. Code: `core1/trajectory.py`, `core1/supervision.py`. Tests: `tests/test_loss_mlx.py`, `tests/test_review_fixes.py`.
 
 ## 007: is the answer format the problem?
 
@@ -79,7 +79,7 @@ No confidence intervals were reported for any of these scores.
 
 **Verdict: Stopped.**
 
-**Files.** [Plan](../../configs/experiment-007.md), [report](../../reports/continual-readiness-2026-10-08.json). Code: [protocol_diagnostic.py](../../core1/protocol_diagnostic.py), [readiness.py](../../core1/readiness.py). Tests: [test_protocol_diagnostic.py](../../tests/test_protocol_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-007.md`, report `reports/continual-readiness-2026-10-08.json`. Code: `core1/protocol_diagnostic.py`, `core1/readiness.py`. Tests: `tests/test_protocol_diagnostic.py`.
 
 ## 008: 006 and 007 again, with more free disk
 
@@ -96,7 +96,7 @@ The training part saved two steps, restored, logged a third step, and was then s
 
 **Worth knowing.** One bare answer to (7 + 5) × 3 was 14. Three of the four lists had the right numbers in the right order and were marked wrong for forbidden spaces. We did not change the scoring afterwards.
 
-**Files.** [Declaration](../../configs/prerequisite-attempt-008.json), [report](../../reports/prerequisite-attempt-008.json).
+**Files in our private code repository.** Declaration `configs/prerequisite-attempt-008.json`, report `reports/prerequisite-attempt-008.json`.
 
 ## 009: which model are we really using?
 
@@ -108,7 +108,7 @@ The training part saved two steps, restored, logged a third step, and was then s
 
 **Verdict: Diagnostic.** The samples support the normal version. This is not a check of the whole model, and it does not prove which exact revision was converted.
 
-**Files.** [Plan](../../configs/experiment-009.json), [report](../../reports/diagnosis-009-011.json). Code: [provenance_audit.py](../../core1/provenance_audit.py). Tests: none of its own.
+**Files in our private code repository.** Plan `configs/experiment-009.json`, report `reports/diagnosis-009-011.json`. Code: `core1/provenance_audit.py`. Tests: none of its own.
 
 ## 010: training with less memory
 
@@ -125,7 +125,7 @@ The training part saved two steps, restored, logged a third step, and was then s
 
 **Verdict: Diagnostic.** All the technical marks were met. The trained adapter was not tested for quality. The report says we cannot credit the finish to our change alone, because the load on the computer also changed.
 
-**Files.** [Plan](../../configs/experiment-010.json), [report](../../reports/diagnosis-009-011.json). Code: [trajectory.py](../../core1/trajectory.py), [training.py](../../core1/training.py). Tests: [test_loss_mlx.py](../../tests/test_loss_mlx.py).
+**Files in our private code repository.** Plan `configs/experiment-010.json`, report `reports/diagnosis-009-011.json`. Code: `core1/trajectory.py`, `core1/training.py`. Tests: `tests/test_loss_mlx.py`.
 
 ## 011: is the way of generating text the problem?
 
@@ -145,7 +145,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Known problems.** The first run failed on a software error before any sampled reply. We wrote down the repair and ran all five settings again.
 
-**Files.** [Plan](../../configs/experiment-011.json), [repair note](../../configs/experiment-011-retry.json), [report](../../reports/diagnosis-009-011.json). Code: [inference_diagnostic.py](../../core1/inference_diagnostic.py). Tests: [test_inference_diagnostic.py](../../tests/test_inference_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-011.json`, repair note `configs/experiment-011-retry.json`, report `reports/diagnosis-009-011.json`. Code: `core1/inference_diagnostic.py`. Tests: `tests/test_inference_diagnostic.py`.
 
 ## 012: do more precise weights help?
 
@@ -158,7 +158,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Verdict: Stopped** by the swap limit (454.5 MiB growth). The mark was already out of reach. Even with three more correct answers it could reach only 5 of 12, and all four sums were wrong.
 
-**Files.** [Plan](../../configs/experiment-012.json), [report](../../reports/precision-012.json). Code: [precision_diagnostic.py](../../core1/precision_diagnostic.py). Tests: [test_precision_diagnostic.py](../../tests/test_precision_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-012.json`, report `reports/precision-012.json`. Code: `core1/precision_diagnostic.py`. Tests: `tests/test_precision_diagnostic.py`.
 
 ## 013: does another program give other answers?
 
@@ -170,7 +170,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Worth knowing.** All four sums and three of the four reversed words were wrong in substance. Three lists were wrong only because of spaces.
 
-**Files.** [Plan](../../configs/experiment-013.json), [report](../../reports/implementation-013.json). Code: [implementation_diagnostic.py](../../core1/implementation_diagnostic.py). Tests: [test_implementation_diagnostic.py](../../tests/test_implementation_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-013.json`, report `reports/implementation-013.json`. Code: `core1/implementation_diagnostic.py`. Tests: `tests/test_implementation_diagnostic.py`.
 
 ## 014: does another small model do better?
 
@@ -192,7 +192,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Worth knowing.** In its greedy runs Qwen3-1.7B worked out two more of the four sums correctly, but wrote an explanation where a bare answer was asked for, so they counted as wrong. All its reversed words and lists failed. The report says that format alone does not explain the score, and the marks were not changed.
 
-**Files.** [Plan](../../configs/experiment-014.json), [report](../../reports/checkpoint-014.json). Code: [checkpoint_diagnostic.py](../../core1/checkpoint_diagnostic.py). Tests: [test_checkpoint_diagnostic.py](../../tests/test_checkpoint_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-014.json`, report `reports/checkpoint-014.json`. Code: `core1/checkpoint_diagnostic.py`. Tests: `tests/test_checkpoint_diagnostic.py`.
 
 ## 015: are the text and the processor handled correctly?
 
@@ -207,7 +207,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Verdict: Stopped.** The text handling and the scoring are consistent. The comparison of processors has no result. A timeout does not mean the CPU was right or wrong.
 
-**Files.** [Plan](../../configs/experiment-015.json), [report](../../reports/backend-015.json). Code: [backend_diagnostic.py](../../core1/backend_diagnostic.py). Tests: [test_backend_diagnostic.py](../../tests/test_backend_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-015.json`, report `reports/backend-015.json`. Code: `core1/backend_diagnostic.py`. Tests: `tests/test_backend_diagnostic.py`.
 
 ## 016: is the basic arithmetic of the software right?
 
@@ -228,7 +228,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 
 **Known problems.** Swap grew by 627.57 MiB in the last sample. The run ended before the five-second rule could stop it, so the report does not call it a clean run.
 
-**Files.** [Plan](../../configs/experiment-016.json), [report](../../reports/kernel-016.json). Code: [kernel_diagnostic.py](../../core1/kernel_diagnostic.py). Tests: [test_kernel_diagnostic.py](../../tests/test_kernel_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-016.json`, report `reports/kernel-016.json`. Code: `core1/kernel_diagnostic.py`. Tests: `tests/test_kernel_diagnostic.py`.
 
 ## 017: explanation first, on the same 12 questions
 
@@ -247,7 +247,7 @@ A seed fixes the random choices. Sampling could pass only if all three seeds pas
 - This idea was not new. Experiments 004 and 005 had already used the same instruction on the same 12 questions and also got 0 of 12. The plan of 017 does not mention that. The [experiment index](../history/experiment-index-2026-10.md) corrects it: 017 must not be read as the first test of the idea.
 - The report says in one place that the run "failed to request" the order. The instruction printed in the same report does request it. The model did not follow it.
 
-**Files.** [Plan](../../configs/experiment-017.json), [report](../../reports/protocol-017.json). Code: [protocol_diagnostic.py](../../core1/protocol_diagnostic.py). Tests: [test_protocol_diagnostic.py](../../tests/test_protocol_diagnostic.py).
+**Files in our private code repository.** Plan `configs/experiment-017.json`, report `reports/protocol-017.json`. Code: `core1/protocol_diagnostic.py`. Tests: `tests/test_protocol_diagnostic.py`.
 
 ## What we did next
 

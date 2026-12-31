@@ -26,8 +26,8 @@ This is the bar we propose to hold ourselves to. It is deliberately higher than 
 1. **All abilities in one run.** One memory lives through long histories with its own mistakes in it. So far each message was judged alone, with the right record placed before it, except in 028 and 029.
 2. **Material we did not make.** Tests written by other people, about real events. So far the memory tests from 026 on use invented changes or invented worlds.
 3. **Fair rivals.** A much larger model gets the same memory, the same information and the same number of questions.
-4. **Marks fixed in public first.** The plan is committed to this repository before the test is run, and every mark is met.
-5. **Somebody else repeats it.** A person outside the project gets the same result from the published code and models.
+4. **Marks fixed in public first.** The marks are published in this repository before the test is run, and every one is met.
+5. **Somebody else repeats it.** A person outside the project gets the same result from our code and models.
 
 ## What we work on now
 

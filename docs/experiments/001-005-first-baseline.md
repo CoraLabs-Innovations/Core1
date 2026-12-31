@@ -47,7 +47,7 @@ A safety limit appears on many pages of this project. It stops a run when **swap
 
 **Known problems.** Several replies contradicted themselves: the explanation reached the right result and the answer field said something else. The very first attempt was stopped by the swap limit, and the run was repeated with smaller reading steps.
 
-**Files.** [Plan](../../configs/experiment-001.md), [settings](../../configs/baseline.json), [report](../../reports/baseline-001.md), [numbers](../../reports/baseline-001.json). Code: [data.py](../../core1/data.py), [worker.py](../../core1/worker.py), [prompts.py](../../core1/prompts.py). Tests: [test_data.py](../../tests/test_data.py), [test_resources.py](../../tests/test_resources.py).
+**Files in our private code repository.** Plan `configs/experiment-001.md`, settings `configs/baseline.json`, report `reports/baseline-001.md`, numbers `reports/baseline-001.json`. Code: `core1/data.py`, `core1/worker.py`, `core1/prompts.py`. Tests: `tests/test_data.py`, `tests/test_resources.py`.
 
 ## 002: does explaining before answering help?
 
@@ -68,7 +68,7 @@ Four questions became correct and none became wrong.
 
 **Known problems.** The model followed the requested order in only half of the replies, so we cannot say the order itself caused the gain. The 12 questions had already been seen in 001, so this is not a test on new questions. In 004 and 005 the same instruction did not beat the plain one. A first attempt was stopped by the swap limit after two replies.
 
-**Files.** [Plan](../../configs/experiment-002.md), [report](../../reports/prompt-control-002.md), [numbers](../../reports/prompt-control-002.json). Code: [prompts.py](../../core1/prompts.py). Tests: [test_prompts.py](../../tests/test_prompts.py).
+**Files in our private code repository.** Plan `configs/experiment-002.md`, report `reports/prompt-control-002.md`, numbers `reports/prompt-control-002.json`. Code: `core1/prompts.py`. Tests: `tests/test_prompts.py`.
 
 ## 003: can we train a small adapter on this laptop?
 
@@ -90,7 +90,7 @@ Four questions became correct and none became wrong.
 - It took five attempts. Two were stopped by the swap limit and two failed on software errors in saving and restoring. After the two swap stops we chose a smaller adapter and a shorter limit on example length, and wrote that down in a separate plan before trying again.
 - Only 18 of the 30 examples were short enough to be used. All 10 repair examples were left out, so this adapter never trained on that kind of task.
 
-**Files.** [Plan](../../configs/experiment-003.md), [reduced plan](../../configs/experiment-003-retry.md), [report](../../reports/training-smoke-003.md), [numbers](../../reports/training-smoke-003.json), [the 30 examples](../seed-review.md). Code: [training.py](../../core1/training.py), [seed_data.py](../../core1/seed_data.py). Tests: [test_training.py](../../tests/test_training.py), [test_seed_data.py](../../tests/test_seed_data.py).
+**Files in our private code repository.** Plan `configs/experiment-003.md`, reduced plan `configs/experiment-003-retry.md`, report `reports/training-smoke-003.md`, numbers `reports/training-smoke-003.json`, the 30 examples `docs/seed-review.md`. Code: `core1/training.py`, `core1/seed_data.py`. Tests: `tests/test_training.py`, `tests/test_seed_data.py`.
 
 ## 004: is the trained model better on new questions?
 
@@ -108,7 +108,7 @@ We tested both models with both instructions, plain and explanation first.
 
 **Verdict: Stopped.** The report records this comparison as incomplete.
 
-**Files.** [Plan](../../configs/experiment-004.md), [report](../../reports/independent-evaluation-004.md), [numbers](../../reports/independent-evaluation-004.json), [check of the question bank](../../reports/evaluation-bank-verification.json). Code: [evaluation.py](../../core1/evaluation.py), [evaluation_data.py](../../core1/evaluation_data.py), [fixtures.py](../../core1/fixtures.py). Tests: [test_evaluation.py](../../tests/test_evaluation.py), [test_fixtures.py](../../tests/test_fixtures.py).
+**Files in our private code repository.** Plan `configs/experiment-004.md`, report `reports/independent-evaluation-004.md`, numbers `reports/independent-evaluation-004.json`, check of the question bank `reports/evaluation-bank-verification.json`. Code: `core1/evaluation.py`, `core1/evaluation_data.py`, `core1/fixtures.py`. Tests: `tests/test_evaluation.py`, `tests/test_fixtures.py`.
 
 ## 005: finishing the comparison from 004
 
@@ -143,7 +143,7 @@ The marks compare the adapter with the untouched model, both with explanation fi
 - The forgetting check passed with 0 correct answers. A later review called this a fault of the check, and new experiments had to show a useful starting score first.
 - That review on 8 October also found that cut-off replies could in principle receive credit. The stricter rule was applied to 196 stored replies and changed no grade.
 
-**Files.** [Plan](../../configs/experiment-005.md), [report](../../reports/evaluation-continuation-005.md), [numbers](../../reports/evaluation-continuation-005.json), [the review of 8 October](../../reports/review-2026-10-08.md). Code: [continuation.py](../../core1/continuation.py). Tests: [test_review_fixes.py](../../tests/test_review_fixes.py).
+**Files in our private code repository.** Plan `configs/experiment-005.md`, report `reports/evaluation-continuation-005.md`, numbers `reports/evaluation-continuation-005.json`, the review of 8 October `reports/review-2026-10-08.md`. Code: `core1/continuation.py`. Tests: `tests/test_review_fixes.py`.
 
 ## What we did next
 

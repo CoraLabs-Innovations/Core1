@@ -1,3 +1,0 @@
-# Enough for the tests and the data checks. Training and inference need requirements.lock.txt (Apple Silicon).
-numpy==2.5.3
-scikit-learn==1.10.0

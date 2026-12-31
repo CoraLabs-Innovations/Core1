@@ -1,9 +1,9 @@
 # Models and data
 
-This page lists the models and outside datasets used in the published experiments 001 to 032, who made them, and under which licence. It also says which data we wrote ourselves and what is missing from this repository.
+This page lists the models and outside datasets used in the published experiments 001 to 032, who made them, and under which licence. It also says which data we wrote ourselves and what is not public.
 
 - **We did not build a language model from nothing.** Core 1 is made of small sets of extra weights, called adapters, that we trained on top of Qwen3.5-2B and Qwen3.5-4B, together with the programs around them.
-- **No model file and no text from an outside dataset is stored in this repository.**
+- **No model file and no text from an outside dataset is stored in this repository or in our private code repository.**
 - **Licences were looked up on 29 December 2026** at the source linked next to each one. Where a licence could not be confirmed, the table says so. This is a careful reading, not legal advice.
 
 ## 1. Models
@@ -30,7 +30,7 @@ Notes on this table:
 - **029 calls its large model "Qwen4-35B".** The later reports give the full name Qwen4-35B-A3B.
 - **Qwen4-35B-A3B is larger on disk than its name says.** Its page counts 35B weights "plus 20B n-gram embedding and 2B MTP", which are a large lookup table for word sequences and a part that makes writing faster. The files hold 57B in all.
 - **The size of GLiNER2.5-Decide** is the figure in the text of its page. The file details on the same page show 0.5B.
-- **Smaller methods were made with standard tools,** without training a language model: word counting (022 to 025), and the simple methods and the practised scorer (026 to 028). Those of 026 to 028 work on numbers that the untrained Qwen3.5-2B makes from each text. Their code is in [experiment_023.py](../core1/experiment_023.py) and [experiment_026.py](../core1/experiment_026.py).
+- **Smaller methods were made with standard tools,** without training a language model: word counting (022 to 025), and the simple methods and the practised scorer (026 to 028). Those of 026 to 028 work on numbers that the untrained Qwen3.5-2B makes from each text. Their code is in `core1/experiment_023.py` and `core1/experiment_026.py`.
 
 ### Exact versions
 
@@ -38,21 +38,21 @@ A revision is the fingerprint of one exact version on Hugging Face, the public s
 
 | Copy | Revision | Where it is fixed |
 |---|---|---|
-| [mlx-community/Qwen3.5-2B-4bit](https://huggingface.co/mlx-community/Qwen3.5-2B-4bit), Apache 2.0 | `674aaa7240b91e8012fcad5d791b7dfe5ba90207` | [baseline.json](../configs/baseline.json). Used for 001 to 019, the decision model and Core 1 in 022 |
-| [mlx-community/Qwen3.5-2B-8bit](https://huggingface.co/mlx-community/Qwen3.5-2B-8bit), Apache 2.0 | `562fb8ea19bbe7565a3ddf5b7d49899ea2c88d2b` | [Plan 012](../configs/experiment-012.json). That run was stopped before the end |
-| [mlx-community/Qwen3-1.7B-4bit](https://huggingface.co/mlx-community/Qwen3-1.7B-4bit), Apache 2.0 | `3b1b1768f8f8cf8351c712464f906e86c2b8269e` | [Plan 014](../configs/experiment-014.json) |
-| Qwen/Qwen3.5-2B | `15852e8c16360a2fea060d615a32b45270f8a8fc` | [Plan 009](../configs/experiment-009.json), [experiment_023.py](../core1/experiment_023.py) for 023 to 025, and the unmerged branch of P008 to P015 |
-| Qwen/Qwen3.5-2B-Base | `b1485b2fa6dfa1287294f269f5fb618e03d52d7c` | [Plan 009](../configs/experiment-009.json) |
-| Qwen/Qwen3.5-4B | `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | [experiment_023.py](../core1/experiment_023.py) for 023 to 025. Later programs do not fix it. The unpublished run files of 026, 027, 029 and 030 name the same revision |
-| fastino/GLiNER2.5-Decide | `9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90` | [Plan 022](../configs/experiment-022.json), [experiment_023.py](../core1/experiment_023.py) |
-| google/gemma-4-12B-it | Not fixed in this repository | The unpublished run files of 026 and 027 name `43c9d014b231474fa7212dbb48a762566c2b255d` |
+| [mlx-community/Qwen3.5-2B-4bit](https://huggingface.co/mlx-community/Qwen3.5-2B-4bit), Apache 2.0 | `674aaa7240b91e8012fcad5d791b7dfe5ba90207` | `configs/baseline.json`. Used for 001 to 019, the decision model and Core 1 in 022 |
+| [mlx-community/Qwen3.5-2B-8bit](https://huggingface.co/mlx-community/Qwen3.5-2B-8bit), Apache 2.0 | `562fb8ea19bbe7565a3ddf5b7d49899ea2c88d2b` | Plan 012. That run was stopped before the end |
+| [mlx-community/Qwen3-1.7B-4bit](https://huggingface.co/mlx-community/Qwen3-1.7B-4bit), Apache 2.0 | `3b1b1768f8f8cf8351c712464f906e86c2b8269e` | Plan 014 |
+| Qwen/Qwen3.5-2B | `15852e8c16360a2fea060d615a32b45270f8a8fc` | Plan 009, `core1/experiment_023.py` for 023 to 025, and the unmerged branch of P008 to P015 |
+| Qwen/Qwen3.5-2B-Base | `b1485b2fa6dfa1287294f269f5fb618e03d52d7c` | Plan 009 |
+| Qwen/Qwen3.5-4B | `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | `core1/experiment_023.py` for 023 to 025. Later programs do not fix it. The unpublished run files of 026, 027, 029 and 030 name the same revision |
+| fastino/GLiNER2.5-Decide | `9d1bfb848cd16d93ee56ccbc59cd92bf0f284d90` | Plan 022, `core1/experiment_023.py` |
+| google/gemma-4-12B-it | Not fixed in the programs | The unpublished run files of 026 and 027 name `43c9d014b231474fa7212dbb48a762566c2b255d` |
 | Qwen4-35B-A3B, Qwen3.8-27B, gpt-oss-120b | Not recorded | |
 
 **One open question about our 4-bit copy.** The text of its page names Qwen3.5-2B as the source, and the details on the same page name Qwen3.5-2B-Base. In 009 the four pieces we compared matched Qwen3.5-2B and not the Base version. That supports the text, but it is not a check of the whole model.
 
 ## 2. Datasets made by others
 
-None of these texts is stored in this repository. We changed all of them for our tests: long texts were shortened or left out, repeats were removed, and in 026 to 028 the rule changes on top are our invention.
+None of these texts is stored in our repositories. We changed all of them for our tests: long texts were shortened or left out, repeats were removed, and in 026 to 028 the rule changes on top are our invention.
 
 | Dataset | What it is | What we used it for | Licence | Credit it asks for |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ Things to know about these sources:
 - **CLINC150 appears with two licences.** Its authors' own repository has CC BY 3.0. The [UCI archive](https://archive.ics.uci.edu/dataset/570/clinc150) lists CC BY 4.0. We follow the authors.
 - **Experiment 028 trained nothing new.** It uses the adapters of 027, so the practice data of 027 counts for it too.
 - **Practice and test overlap a little.** 102 of 8,722 MASSIVE texts also appear in CLINC150. See [027](experiments/027.md).
-- **Exact versions.** The benchmark copy of the complaints is fixed at revision `2299c2b2cc02bdaa2f98573593891ab48a467920` in [plan 022](../configs/experiment-022.json). For CLINC150, Banking77, ABCD and LEDGAR the copy and version are not recorded. For DBpedia classes and MASSIVE (version 1.0) they are named only in unpublished run files.
+- **Exact versions.** The benchmark copy of the complaints is fixed at revision `2299c2b2cc02bdaa2f98573593891ab48a467920` in plan 022. For CLINC150, Banking77, ABCD and LEDGAR the copy and version are not recorded. For DBpedia classes and MASSIVE (version 1.0) they are named only in unpublished run files.
 - **Real histories, for one check during the development of 029.** They were made from two public files and their change notes: the list of maintainers of [Zephyr](https://github.com/zephyrproject-rtos/zephyr) and the list of fixed package versions of [Home Assistant](https://github.com/home-assistant/core), both Apache 2.0. The scores on the first one are on the page of [029](experiments/029.md#what-this-shows-and-what-it-does-not). The files contain account names of real people, so they are not published here. The plan only calls them "the people files". Their origin comes from working notes.
 - **Named but never used.** Web of Science was planned for 027, but its site refused the download. A comparison with a model called Strands Decider 2B and the CRI reasoning test appear in older documents. Neither was run.
 
@@ -87,53 +87,54 @@ Things to know about these sources:
 - SLURP: Bastianelli and others, "SLURP: A Spoken Language Understanding Resource Package", 2020.
 - DBpedia classes: the DBpedia project and the authors of Wikipedia.
 
-### How we checked that no text was copied into this repository
+### How we checked that no text was copied into our repository
 
-All checks were made on 29 December 2026.
+All checks were made on 29 December 2026, when programs and documents were still in one repository.
 
 | Data | Check | Found |
 |---|---|---|
 | Complaints | Every file version in the repository's history was compared with our local copies, about 190,000 texts. We looked for any run of nine words that occurs in both | No shared text |
-| Complaints, second check | The same with a separate program, on 291 file versions and 135,867 different texts. Why the two counts of texts differ was not looked into. One program file, [changing_world_final.py](../core1/changing_world_final.py), was left out | No customer's story. One phrase is shared: a category name of the complaint form, in [experiment_023.py](../core1/experiment_023.py). A few complaints contain the same words |
+| Complaints, second check | The same with a separate program, on 291 file versions and 135,867 different texts. Why the two counts of texts differ was not looked into. One program file, `core1/changing_world_final.py`, was left out | No customer's story. One phrase is shared: a category name of the complaint form, in `core1/experiment_023.py`. A few complaints contain the same words |
 | The other datasets | We had no local copies, so there was **no word by word comparison**. We listed the longer texts in the programs and tests and read those of the memory programs, the dataset programs and the tests, except the one program file left out above. We listed the text fields of the plans, reports and data files. We searched all file versions for about 35 typical names of kinds from these datasets | No example text and no list of kinds |
 
-The programs do contain category names of the complaint form, such as "Managing an account", because they have to read those files. The 100 short support messages in [decide.py](../core1/decide.py) were written for this project. We tried to compare them online with CLINC150 and Banking77, but the search service did not answer. We found no note, licence text or comment that points to program code copied from elsewhere.
+The programs do contain category names of the complaint form, such as "Managing an account", because they have to read those files. The 100 short support messages in `core1/decide.py` were written for this project. We tried to compare them online with CLINC150 and Banking77, but the search service did not answer. We found no note, licence text or comment that points to program code copied from elsewhere.
 
-## 3. Data we wrote ourselves, stored here
+## 3. Data we wrote ourselves
+
+These files and programs are in our private code repository.
 
 | Files | What it is | How it was made | Checked by a person? |
 |---|---|---|---|
-| [data/development](../data/development/probes.jsonl) | 12 questions on probability and decisions | By a program, with exact arithmetic | No, marked as pending |
-| [data/seed](../data/seed/candidates.jsonl) | 30 training examples: 10 on probability, 10 on arguments, 10 on repairing a pretend configuration | Written in a program, answers worked out and checked by program | Yes. The founder accepted all 30 on 6 October 2026. The [list of decisions](../data/seed/reviews.json) counts, not the older note inside each example |
-| [data/evaluation](../data/evaluation/pilot.jsonl) | 30 questions for comparing before and after training: 18 for new skills, 12 for old ones | By a program, checked by a second way of calculating | No, marked as pending |
-| [data/generated](../data/generated/probability-019.jsonl) | 280 probability questions for 019: 240 for training, 40 for tuning | By a program from fixed sentence patterns | Partly. The founder read the program and a sample of 28 questions, and accepted the set on 23 October 2026 |
+| `data/development` | 12 questions on probability and decisions | By a program, with exact arithmetic | No, marked as pending |
+| `data/seed` | 30 training examples: 10 on probability, 10 on arguments, 10 on repairing a pretend configuration | Written in a program, answers worked out and checked by program | Yes. The founder accepted all 30 on 6 October 2026. The list of decisions counts, not the older note inside each example |
+| `data/evaluation` | 30 questions for comparing before and after training: 18 for new skills, 12 for old ones | By a program, checked by a second way of calculating | No, marked as pending |
+| `data/generated` | 280 probability questions for 019: 240 for training, 40 for tuning | By a program from fixed sentence patterns | Partly. The founder read the program and a sample of 28 questions, and accepted the set on 23 October 2026 |
 
 More invented material sits inside the programs:
 
 | Program | What it invents |
 |---|---|
-| [quick.py](../core1/quick.py), [experiment_021.py](../core1/experiment_021.py) | Made-up labels for everyday words |
-| [decide.py](../core1/decide.py) | 100 support messages on five topics, and five made-up team names |
-| [probability_bank.py](../core1/probability_bank.py) | The questions of 019, including its 48 test questions |
-| [memory_world.py](../core1/memory_world.py), [changing_world.py](../core1/changing_world.py) | Small groups of people whose facts keep changing. The program works out the true record |
-| [changing_world_final.py](../core1/changing_world_final.py) | The 12 new kinds of change for the final test of 029 |
-| [house_sayings.py](../core1/house_sayings.py) | Private sayings of a workplace, and the small routine each one stands for |
+| `core1/quick.py`, `core1/experiment_021.py` | Made-up labels for everyday words |
+| `core1/decide.py` | 100 support messages on five topics, and five made-up team names |
+| `core1/probability_bank.py` | The questions of 019, including its 48 test questions |
+| `core1/memory_world.py`, `core1/changing_world.py` | Small groups of people whose facts keep changing. The program works out the true record |
+| `core1/changing_world_final.py` | The 12 new kinds of change for the final test of 029 |
+| `core1/house_sayings.py` | Private sayings of a workplace, and the small routine each one stands for |
 
-For 029 to 032 a program or a helper decides what happens, and a language model puts it into words. Only the programs are here. The worded messages are not.
+For 029 to 032 a program or a helper decides what happens, and a language model puts it into words. Only the programs are in the code repository. The worded messages are not.
 
 **Two corrections to the plans.** Plan 030 says that practice never contained two of the building blocks kept for the final test. That is wrong: about 4 to 6% of the practice examples for rules contained them. Plan 029 says that a quarter of the changes in the final test are of new kinds. It was 8.7%. Both corrections are in the reports.
-
-**The code is under the [Apache License 2.0](../LICENSE)** since 29 December 2026. **For the data files no licence for reuse has been chosen yet.** You may read them here. Please ask before you reuse them. The data files carry the same note: "release license undecided".
 
 ## 4. What is not in this repository, and why
 
 | Missing | Why |
 |---|---|
+| Programs, plan files, recorded results, and the data of section 3 | They are in a private repository since 31 December 2026 |
 | Model files | Their makers publish them. Use the links and revisions above |
 | Trained adapters | No decision to publish them has been made. Before that, the terms of everything they were trained on have to be checked: the credits asked for by the CC BY datasets, the open question about LEDGAR, and Anthropic's terms for the practice routines written by Claude agents |
 | Outside datasets | They belong to others. Use the links above |
-| Practice messages for 029 and 030 | They are generated files. The generators are here. Publishing the files has not been decided |
+| Practice messages for 029 and 030 | They are generated files. Publishing them has not been decided |
 | Raw answers of every method | For 022 to 028 they go together with texts from other people's datasets. For 029 to 032 they contain test material |
-| Final test worlds and messages of 029 to 032 | They were kept apart so that they could not slip into practice. These tests are finished, so this material now counts as known. Publishing it has not been decided. The plans of [030](../configs/experiment-030.json), [031](../configs/experiment-031.json) and [032](../configs/experiment-032.json) contain checksums, which are fingerprints that would show any later change to the files |
+| Final test worlds and messages of 029 to 032 | They were kept apart so that they could not slip into practice. These tests are finished, so this material now counts as known. Publishing it has not been decided. The plans of 030, 031 and 032 contain checksums, which are fingerprints that would show any later change to the files |
 
-What this means for repeating our work is explained in [Running it yourself](reproduce.md).
+What this means: a reader can follow what we did and found, but cannot repeat it from this repository.

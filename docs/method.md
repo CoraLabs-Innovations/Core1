@@ -4,7 +4,7 @@ It is easy to fool oneself with a small model and a home-made test. These are th
 
 ## The rules
 
-1. **The plan comes first.** Before a final test we write down the question, the data, the rivals and the pass marks in `configs/experiment-NNN.json`. A mark is a number, for example "at most 0.80 of the rival's cost, and the upper end of the interval below 1".
+1. **The plan comes first.** Before a final test we write down the question, the data, the rivals and the pass marks in a plan file. A mark is a number, for example "at most 0.80 of the rival's cost, and the upper end of the interval below 1".
 2. **Missing a mark is a miss.** A lead of 4.6 where 5 was asked for is written as missed.
 3. **Final test data is used once.** After that it is known data and can only be used for practice or for choosing settings.
 4. **Rivals are taken seriously.** We aim for at least one simple method and one strong model in every test, with settings chosen for the rivals too. We did not always manage it. In 018 and 019 the only comparison was the untouched model. In the final tests of 024 and 025 it was counting words. In 029 to 032 the rivals were large models, with no simple method except the cost of always asking. If we find a stronger rival later, we add it, even when it makes our result worse.
@@ -35,16 +35,16 @@ It is easy to fool oneself with a small model and a home-made test. These are th
 
 ## Where we fall short
 
-- **For most experiments, nobody outside can check that the plan came first.** [The commits](https://github.com/CoraLabs-Innovations/Core1/commits/main) show the plan before the result only for 006, 007, 031 and 032, and for P012, P014 and P015 on the side branch. The plans of P014 and P015 were committed less than half a minute before their runs began. The plan of P012 was committed about 40 seconds after its run had begun. In 032 one threshold was changed about five minutes after the plan was fixed. The big model had started half a minute earlier, and nobody had looked at its replies. The checksums of the test data were added later still. The plans of 022 to 030 reached the repository together with the results, so the times written inside those files are our own word. Commit times are weak evidence in any case, because the author's computer sets them, and the repository was private until the end of December 2026.
+- **For most experiments, nobody outside can check that the plan came first.** The commits show the plan before the result only for 006, 007, 031 and 032, and for P012, P014 and P015 on the side branch. The plans of P014 and P015 were committed less than half a minute before their runs began. The plan of P012 was committed about 40 seconds after its run had begun. In 032 one threshold was changed about five minutes after the plan was fixed. The big model had started half a minute earlier, and nobody had looked at its replies. The checksums of the test data were added later still. The plans of 022 to 030 reached the repository together with the results, so the times written inside those files are our own word. Commit times are weak evidence in any case, because the author's computer sets them, and the repository was private for nearly all of that time.
 - **030, 031 and 032 were three final tests in one night.** Each used new workplaces, and each memory was changed after reading the failures of the one before. The more tries, the likelier a lucky one.
 - **Two goals were changed before the final test, after we had seen development results.** The draft of 029 said to stop if a large model alone kept the facts right. It did, and we changed the question instead of stopping. An early note for 030 allowed at most 1 silent mistake per 100 uses. That limit was left out of the plan, and Core 1 later made 1.65.
 - **Some rivals ran on final data before Core 1's settings were fixed,** in 026 and in 030. By our own record nobody had looked at their results.
 - **We write our own exams.** From 029 on the worlds, the messages and the marks are ours. In 030 to 032 half or more of the test sayings were invented by AI helpers who had not tuned the memory. That helps, but it is not the same as a test made by other people.
-- **The raw results are not public.** They contain texts from other people's datasets and sealed test material. The reports hold the totals.
+- **The programs, plan files, reports and raw results are not public.** The raw results contain texts from other people's datasets and sealed test material. The rest has been in a private repository since 31 December 2026. These pages give the totals, and nobody outside can check them against the records without access.
 
 ## Adding an experiment
 
 1. Copy [the template](experiments/TEMPLATE.md) to `docs/experiments/NNN.md`. Use the next free number. The numbers 008 to 015 exist twice for historical reasons, see [the thinking branch](experiments/thinking-branch-008-015.md).
-2. Write `configs/experiment-NNN.json` with question, data, rivals and marks. **Commit and push it before the final test.**
-3. Run the test once. Write `reports/experiment-NNN.json`.
+2. Write `configs/experiment-NNN.json` in the private code repository, with question, data, rivals and marks. Put the same marks on the page here. **Push both before the final test,** so that everybody can see that the marks came first.
+3. Run the test once. Write `reports/experiment-NNN.json` in the code repository.
 4. Finish the page, add one row to [the index](experiments/README.md), and update [Findings](findings.md) if something we believed has changed.
