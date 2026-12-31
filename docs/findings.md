@@ -1,8 +1,8 @@
 # Findings
 
-What we have learned so far, with how sure we are and where the evidence is. The state of this page is 29 December 2026, after experiment 032.
+What we have learned so far, with how sure we are and where the evidence is. The state of this page is 31 December 2026, after experiment 037.
 
-**The short version:** no proven win yet. Thirteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. Some parts look good enough to build on. We know one fault that causes some of the remaining mistakes, 18 of 64 in 032. We do not know whether repairing it would be enough.
+**The short version:** no proven win yet. Fifteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. Some parts look good enough to build on. We know one fault that causes some of the remaining mistakes, 18 of 64 in 032. We do not know whether repairing it would be enough.
 
 How sure we are is given in three steps:
 
@@ -78,6 +78,18 @@ Chosen cases added 3.7 points in 026 and 3.2 in 027. We had said beforehand that
 On a public test about the past, a 35B model was level with the store and without it (about 87% and 86%). An untrained 4B model that may think first did better by reading the whole history (65% against 56%). The store helped only when the 4B model had to answer without thinking (51% against 35%). What the store does save is reading, about 8 times less text for the 35B model. Evidence: [035](experiments/035.md).
 
 *Limits: this is the practice half, on which the method was also developed. The final test was not run. A first run seemed to favour the store, because long replies were cut off, and that hurt reading more.*
+
+### 11. Weights trained for one person add almost nothing to a reader that sees that person's record. Shown, against us.
+
+On two public tests with 400 people, nothing learned from a person met its mark: not counts, not fitted scores, not a written profile and not weights. The gain was 0.0 points on film tags (-0.6 to 0.5, needed 3) and 0.009 stars on ratings (0.005 to 0.014, needed 0.02). The learning itself worked. Without the record in view, the weights brought back most of what the record gives. So the two hold much the same, and the record is easier to correct. Evidence: [036](experiments/036.md).
+
+*Limits: this is about taste, with records that nearly all have 400 items or fewer, and with a reader that was schooled on other people. On ratings the reader saw only the part of the record that fitted. A look afterwards suggests that fitted scores do help where much of the record does not fit. That is a lead and not a result.*
+
+### 12. Practice in looking things up works on the practised kind of record, and did not carry over to another kind. The first half is seen, the second half is shown, against us.
+
+A 4B model that practised on Wikipedia and code histories went from 66.5% to 84% and 87% on new histories of that kind. Its 35B teacher gets 90%. On chats over years it stayed at the level of guessing, like the untrained model. The 35B got 73% there without any training. Looking afterwards, we saw that the 4B does not follow a reference from one chat to the next, and that our lessons had hardly shown it. Evidence: [037](experiments/037.md).
+
+*Limits: the chat test was too hard for every 4B model, so it cannot show a small gain. It does not show that a 4B cannot learn this from better lessons.*
 
 ## Corrections we made
 
