@@ -10,8 +10,8 @@ Steps 1 and 2 of our plan for memory. Public data.
 
 | No. | Question | Outcome | Verdict |
 |---|---|---|---|
-| [037](037.md) | Is looking things up a skill that carries over to a new kind of record? | Marks set, not run yet | Planned |
-| [036](036.md) | Does anything learned from one person's past help a reader that can already see it? | Marks set, not run yet | Planned |
+| [037](037.md) | Is looking things up a skill that carries over to a new kind of record? | Marks set, running | Running |
+| [036](036.md) | Does anything learned from one person's past help a reader that can already see it? | Marks set, running | Running |
 
 ## Memory: keep a record right, learn from answers (December 2026)
 
