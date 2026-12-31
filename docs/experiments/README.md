@@ -4,6 +4,15 @@ Every experiment has one line here and a page behind it, whatever the outcome. T
 
 "Core 1" means our trained adapters on Qwen3.5 (2B until 025, 4B from 023 on) and the programs around them.
 
+## Learning from one person, and looking back as a skill (December 2026)
+
+Steps 1 and 2 of our plan for memory. Public data.
+
+| No. | Question | Outcome | Verdict |
+|---|---|---|---|
+| [037](037.md) | Is looking things up a skill that carries over to a new kind of record? | Marks set, not run yet | Planned |
+| [036](036.md) | Does anything learned from one person's past help a reader that can already see it? | Marks set, not run yet | Planned |
+
 ## Memory: keep a record right, learn from answers (December 2026)
 
 Invented workplaces, a simulated person who is never wrong. "Cost" means questions plus ten times silent mistakes (wrong changes written down without asking). It is not money. The numbers in brackets are 95% intervals, explained in [How we test](../method.md#reading-the-numbers).
