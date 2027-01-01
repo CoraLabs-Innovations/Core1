@@ -1,8 +1,8 @@
 # Findings
 
-What we have learned so far, with how sure we are and where the evidence is. The state of this page is 31 December 2026, after experiment 037.
+What we have learned so far, with how sure we are and where the evidence is. The state of this page is 1 January 2027, after experiment 038.
 
-**The short version:** no proven win yet. Fifteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. Some parts look good enough to build on. We know one fault that causes some of the remaining mistakes, 18 of 64 in 032. We do not know whether repairing it would be enough.
+**The short version:** no proven win yet. Sixteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. Some parts look good enough to build on. We know one fault that causes some of the remaining mistakes, 18 of 64 in 032. We do not know whether repairing it would be enough.
 
 How sure we are is given in three steps:
 
@@ -49,47 +49,59 @@ Core 1 writes many possible rules, and a program throws away those that do not f
 - *The calculation added in 031 was not shown to be better than the memory of 030 (0.83, 0.70 to 1.00).*
 - *In 032 the share is 0.84 (0.70 to 1.01), so not shown, if every reply of the large model that ran out of room counts as right.*
 
+### 5. What was learned from chats can be taken back, if everything made from them is written again. Shown.
+
+In 038 a 35B model, used as it is, read 90 invented lives of 124 to 540 chats and wrote short cards about each person. Then some chats were taken back. Erasing the chats alone was not enough: the cards still gave the old answer. When every card that had been written from these chats was written again from the rest, the answers came out like those of copies that had never seen the chats. All limits were set before the run. It cost a fifth of sorting the notes and writing all cards again, and answers to other questions did not get worse. Evidence: [038](experiments/038.md).
+
+*Limits: up to about 1 part in 9 of what was learned could still be there, and the test cannot see less. Questions with four choices only, and nobody tried to draw the erased things out with tricks. A program chose the chats to erase. Other answers were checked only where the model could also search the chats. Nothing in this memory was trained by us.*
+
 ## What does not work, or is not shown
 
-### 5. Core 1 is not clearly better on things it never practised. Not shown.
+### 6. Core 1 is not clearly better on things it never practised. Not shown.
 
 On kinds of saying it had not practised, the share of the 35B model's cost was 0.91 (0.70 to 1.20) in 030, by a split made after the test. It was 0.85 (0.63 to 1.16) in 031 and 0.88 (0.71 to 1.12) in 032. All three intervals include "no better". This is the most important open question, because a memory has to deal with what is new. Evidence: [030](experiments/030.md), [031](experiments/031.md), [032](experiments/032.md).
 
-### 6. The remaining mistakes repeat. Seen.
+### 7. The remaining mistakes repeat. Seen.
 
 In 030 all 62 silent mistakes were on 25 of 384 sayings. In 031 and again in 032, one single saying was applied wrongly ten times without a question. The cause in 032: the first reader did not notice that a private saying was used, so the careful part of the memory never saw it.
 
-### 7. As a plain decision model Core 1 is hardly better than counting words. Shown, against us.
+### 8. As a plain decision model Core 1 is hardly better than counting words. Shown, against us.
 
 With 62,000 examples, Core 1 scored 76.2% and simple word counting scored 76.2%. Our plan had said beforehand what this would mean: stop building Core 1 as a standalone decision model. After the fix for forgetting the lead was 2.4 and 2.5 points. We had asked for 3 points each time. In 022 Core 1 also did not beat GLiNER2.5-Decide, a ready-made model with 340 million weights. With practice on old examples it was a tie, and without it Core 1 forgot far more. Evidence: [022](experiments/022.md) to [025](experiments/025.md).
 
-### 8. Training on short reasoning answers did not help, and may have hurt. Seen.
+### 9. Training on short reasoning answers did not help, and may have hurt. Seen.
 
 The official score of 019 (23 of 48 after training against 4 of 48 before) looks like a gain and is not one. The strict format rules had rejected most right answers of the untrained model. Graded by the final answer, the untrained model had 30 of 48 and the trained one 23 of 48. Evidence: [019](experiments/019.md).
 
 *Limits: this holds when the untrained model may write up to 512 tokens. With the 128 tokens the trained model had, the untrained one finished only 3 answers and the trained one is ahead, 23 against 3. The gap of 7 questions was not tested for chance.*
 
-### 9. Choosing which cases a person reviews helps less than we expected. Not shown.
+### 10. Choosing which cases a person reviews helps less than we expected. Not shown.
 
 Chosen cases added 3.7 points in 026 and 3.2 in 027. We had said beforehand that we would claim a benefit only from 5 points up. Evidence: [026](experiments/026.md), [027](experiments/027.md).
 
-### 10. Looking things up in a store of every version did not beat rereading. Seen, against us.
+### 11. Looking things up in a store of every version did not beat rereading. Seen, against us.
 
 On a public test about the past, a 35B model was level with the store and without it (about 87% and 86%). An untrained 4B model that may think first did better by reading the whole history (65% against 56%). The store helped only when the 4B model had to answer without thinking (51% against 35%). What the store does save is reading, about 8 times less text for the 35B model. Evidence: [035](experiments/035.md).
 
 *Limits: this is the practice half, on which the method was also developed. The final test was not run. A first run seemed to favour the store, because long replies were cut off, and that hurt reading more.*
 
-### 11. Weights trained for one person add almost nothing to a reader that sees that person's record. Shown, against us.
+### 12. Weights trained for one person add almost nothing to a reader that sees that person's record. Shown, against us.
 
 On two public tests with 400 people, nothing learned from a person met its mark: not counts, not fitted scores, not a written profile and not weights. The gain was 0.0 points on film tags (-0.6 to 0.5, needed 3) and 0.009 stars on ratings (0.005 to 0.014, needed 0.02). The learning itself worked. Without the record in view, the weights brought back most of what the record gives. So the two hold much the same, and the record is easier to correct. Evidence: [036](experiments/036.md).
 
 *Limits: this is about taste, with records that nearly all have 400 items or fewer, and with a reader that was schooled on other people. On ratings the reader saw only the part of the record that fitted. A look afterwards suggests that fitted scores do help where much of the record does not fit. That is a lead and not a result.*
 
-### 12. Practice in looking things up works on the practised kind of record, and did not carry over to another kind. The first half is seen, the second half is shown, against us.
+### 13. Practice in looking things up works on the practised kind of record, and did not carry over to another kind. The first half is seen, the second half is shown, against us.
 
 A 4B model that practised on Wikipedia and code histories went from 66.5% to 84% and 87% on new histories of that kind. Its 35B teacher gets 90%. On chats over years it stayed at the level of guessing, like the untrained model. The 35B got 73% there without any training. Looking afterwards, we saw that the 4B does not follow a reference from one chat to the next, and that our lessons had hardly shown it. Evidence: [037](experiments/037.md).
 
 *Limits: the chat test was too hard for every 4B model, so it cannot show a small gain. It does not show that a 4B cannot learn this from better lessons.*
+
+### 14. What a 35B model learns from a life adds little to a 35B model that searches that life. The gain is seen, and it is smaller than we asked for.
+
+In 038 cards about a person brought 1.7 more right answers in 100 than searching the same chats with as much reading (0.4 to 3.1). We had asked for 3. Most of it comes from one kind of question about food, for which we had written a rule during practice. Reading the whole life in the prompt did as well as the memory. On 100 short lives of a second public test, MEME, the cards brought nothing. Together with 036 this is the second test in which the record itself is nearly enough. Evidence: [038](experiments/038.md), [036](experiments/036.md).
+
+*Limits: these lives fit into a prompt. Lives that do not are not tested. Most of the loss seems to lie in what the cards say and how the model uses them, so better cards could still bring more.*
 
 ## Corrections we made
 

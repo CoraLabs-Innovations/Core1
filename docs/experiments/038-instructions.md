@@ -4,7 +4,7 @@ These are the exact words that the model gets in the test of [038](038.md). They
 
 ## The general advice, `{COMMON}`
 
-It says how choices show in chats. We wrote it with the practice people in mind, see [the limits](038.md#problems-we-know-about-before-the-start).
+It says how choices show in chats. We wrote it with the practice people in mind, see [the limits](038.md#problems-we-knew-about-before-the-start).
 
 ````text
 A standing choice can be spread over two chats: first the options, later the pick. Chats can point to each other by a reference; references that end in the same words belong to one matter, but each reference has its own list. "The second one" means the second way in the list with exactly the same reference. If a matter is opened again, the pick of the later round replaces the earlier one from its day on; for an earlier date the earlier one holds. A settled choice stays settled, also when a chat after it calls it open. A proposal the person did not take is not a choice. A wish that only steers today's task is not a way.
