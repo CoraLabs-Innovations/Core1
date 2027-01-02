@@ -25,7 +25,7 @@ Language models are good at the text in front of them and bad at everything afte
 This is the bar we propose to hold ourselves to. It is deliberately higher than any test we have run.
 
 1. **All abilities in one run.** One memory lives through long histories with its own mistakes in it. In most tests so far each message was judged alone, with the right record placed before it. 028 and 029 were longer runs. In 038 one memory did live through long histories and built itself from them, but it was not our own model, and it did not cover all abilities.
-2. **Material we did not make.** Tests written by other people, about real events. So far the memory tests from 026 on use invented changes or invented worlds.
+2. **Material we did not make.** Tests written by other people, about real events. So far the memory tests from 026 on use invented changes, worlds or people, except 036, which used films and ratings of real people, and the practice of 035 and 037, which used real histories of web pages and code. The material of 036 to 038 was made or collected by others.
 3. **Fair rivals.** A much larger model gets the same memory, the same information and the same number of questions.
 4. **Marks fixed in public first.** The marks are published in this repository before the test is run, and every one is met.
 5. **Somebody else repeats it.** A person outside the project gets the same result from our code and models.

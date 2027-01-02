@@ -1,6 +1,6 @@
 # How the memory works
 
-This page describes the memory of experiments [030](experiments/030.md) to [032](experiments/032.md), the newest one with published results. The words in **bold** name its parts. Most of them are also in the [glossary](glossary.md). One word has two meanings in this repository: on this page a decision is the choice to write a change or to ask. In 022 to 025 a decision is one of five questions about a bank complaint.
+We have built two memories. The first part of this page describes the memory of experiments [030](experiments/030.md) to [032](experiments/032.md), which learns the private phrases of a workplace with our own small model. The second part describes the [memory of 038](#the-memory-of-038-notes-and-cards-from-a-long-life), which learns a person's ways from years of chats with a 35B model that we did not train. The words in **bold** name the parts. Most of them are also in the [glossary](glossary.md). One word has two meanings in this repository: on this page a decision is the choice to write a change or to ask. In 022 to 025 a decision is one of five questions about a bank complaint.
 
 ## The setting
 
@@ -51,7 +51,7 @@ Suppose the ladder went to Oskar twice. Two rules explain that: "it goes to Oska
 
 In 029 the best team was Core 1 **together with** a 35B model. When we quote that result, we name both.
 
-## What we know is weak
+## What we know is weak in this memory
 
 - **It does not always notice a saying.** If the first reader does not recognise that a private saying is used, the message is treated as an ordinary one, and the rest of the memory never sees it. 18 of the 64 silent mistakes in 032 came from this, 10 of them from one saying.
 - **It can take a new saying for an ordinary message.** Since 031, four small readers may write a change without a question when they are at least 75% sure, even if nobody has explained the saying. In 031 one saying slipped through ten times this way. Since 032 the memory notes such words and asks when they come up again.
@@ -59,3 +59,43 @@ In 029 the best team was Core 1 **together with** a 35B model. When we quote tha
 - **The assumption about rules is narrow.** Rules are short programs over the record. Reasons, exceptions explained in words, and judgement are outside it.
 - **Each message was tested with the right record before it.** How mistakes pile up over a long history was measured in 029 for ordinary messages, but not yet for sayings.
 - **The person is simulated and never wrong.** Real people are.
+
+## The memory of 038: notes and cards from a long life
+
+Here the memory reads 124 to 540 dated chats between one person and an assistant, and learns how this person wants things done. The reader and writer is Qwen4-35B-A3B as it is. None of our trained parts are in it.
+
+```mermaid
+flowchart TD
+    C[Chats, all kept with their dates] --> N[Each chat is read once, alone. The model notes what it shows about this person]
+    N --> M[The model sorts all notes under at most 16 matters]
+    M --> K[For each matter the model writes one short card]
+    K --> L[A program keeps a list: which notes, and so which chats, each card was written from]
+    Q[Question] --> S[The model searches the chats with small programs and gives a first answer]
+    S --> A[It reads all the cards, may search again, and gives the answer that counts]
+    K --> A
+    W[Chats are taken back] --> E[These chats and their notes are erased]
+    E --> X[Every card on the list that was written from them is thrown away]
+    X --> Y[New cards are written from the notes that stay]
+    Y --> K
+```
+
+| Part | What it does | Model or program |
+|---|---|---|
+| **Record of chats** | Keeps every chat, exact and dated | Program |
+| **Note** | What one chat shows about how this person wants things done, or nothing | 35B model |
+| **Matter** | A group of notes about the same thing, for example how this person books flights | 35B model |
+| **Card** | About 150 words on one matter: the usual way, since when, and in which cases something else holds | 35B model |
+| **List of sources** | Says which notes and chats each card was written from | Program |
+
+**Taking back** works because nothing is learned in a place that cannot be found again. Everything learned is a text that was made from chats we can name. So we erase the chats, throw away what was made from them, and make it again from the rest. Erasing the chats alone is not enough: the cards still gave the old answer.
+
+**What is weak in this memory:**
+
+- **It hardly makes the answers better.** The cards brought 1.7 more right answers in 100 than searching the chats with as much reading. Reading the whole life at once did as well as the memory.
+- **Cards can mislead.** When somebody changed their mind, some cards give both the old and the new way as the usual one.
+- **The model does not always see that a card applies,** even if the right way stands on it.
+- **Up to about 1 part in 9 of what was taken back could still be there,** because the test cannot see less. Nobody tried to draw it out with tricks.
+- **These lives still fit into a prompt.** Longer ones are not tested.
+- **The people are invented,** by the makers of the public test.
+
+All numbers are on the page of [experiment 038](experiments/038.md). The programs are in `core1/experiment_038.py`.

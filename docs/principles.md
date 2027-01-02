@@ -100,7 +100,7 @@ Two copies of the same part share the same weak spots. Parts made in different w
 
 Version control keeps every version that was saved, so an earlier one can always be looked up. Many databases write each change to a log before they change the data, so that they can rebuild the data after a crash.
 
-**In Core 1:** a store that keeps every past version is being tested now. It is not published yet, see [what we work on now](goal.md#what-we-work-on-now).
+**In Core 1:** we built a store that keeps every past version. In [035](experiments/035.md) a 35B model scored about 87% with it and 86% when it read the whole history, which is a tie. In [038](experiments/038.md) every chat is kept with its date, and a list says which chats each learned card was written from. That made it possible to take chats back together with what was learned from them.
 
 ### 11. Moving data costs more than calculating
 
@@ -108,7 +108,7 @@ Version control keeps every version that was saved, so an earlier one can always
 
 **For memory:** rereading the whole past for every answer is the expensive way, even where it works.
 
-**In Core 1:** the memory of 029 to 032 reads a small record and the few cases that matter. Whether a memory of this kind keeps up with reading everything is not shown yet.
+**In Core 1:** the memory of 029 to 032 reads a small record and the few cases that matter. In [038](experiments/038.md) a memory of another kind kept up with reading a whole life of up to 540 chats, but it was not clearly cheaper: most of its cost was searching. Its cards alone cost an eighth and gave 9.8 fewer right answers in 100.
 
 ## The design in one paragraph
 

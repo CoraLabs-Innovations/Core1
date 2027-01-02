@@ -4,7 +4,7 @@
 
 Core 1 is a research project of Cora Labs. Language models handle the text in front of them well and handle memory badly. What they learned in training is hard to correct, and what they read in a conversation is gone when it ends. We want a memory that lasts, can be corrected, and applies what it learned to new cases, on a model small enough to run on a company's own hardware.
 
-> **Where we are on 1 January 2027: no proven win yet.** Sixteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. The closest were 026 and 027: each met six of seven and missed the main one. For most of the sixteen, only our own record shows that the marks came first ([How we test](docs/method.md#where-we-fall-short)). The memory tests use invented workplaces and a simulated person who is never wrong. We publish the misses next to the good numbers, so that you can judge for yourself.
+> **Where we are on 1 January 2027: no proven win yet.** Sixteen experiments that test whether Core 1 learns or remembers were run to the end against pass marks set in advance. None met all of its marks. The closest were 026 and 027: each met six of seven and missed the main one. For most of the sixteen, only our own record shows that the marks came first ([How we test](docs/method.md#where-we-fall-short)). Most of the memory tests use invented workplaces or invented people, and a simulated person who is never wrong. We publish the misses next to the good numbers, so that you can judge for yourself.
 
 ## The idea
 

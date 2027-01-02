@@ -121,7 +121,10 @@ We list these because a reader may meet the old figures in the plans, inside the
 
 - **Real tickets or real rule changes of a company.** We do not have any. The only check on real histories went badly. It was made while 029 was being developed, on 168 real changes from the public list of who looks after which part of the open source project [Zephyr](https://github.com/zephyrproject-rtos/zephyr). Two development versions of the small reader got 6.0% and 53.6% right. A simple keyword script got about 82%. We found no run of the final readers on it. See [029](experiments/029.md#what-this-shows-and-what-it-does-not).
 - **A person who explains a saying in words.** By a rough estimate from single messages, the 35B model alone would then cost about 5.3 per saying. Core 1 cost 5.55 in 030, without explanations.
-- A person who makes mistakes, forgets or changes their mind.
+- A person who makes mistakes or forgets. Invented people who change their mind were in 038.
+- Lives that no longer fit into a prompt.
+- Whether things that were taken back can be drawn out with trick questions.
+- Any way in which learning from a person's record clearly beats searching it.
 - Sayings inside a long history, where the memory lives with its own earlier mistakes.
 - The large model with the same memory, run fairly to the end.
 - Any result repeated by somebody outside the project.
