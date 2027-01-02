@@ -7,7 +7,7 @@ What we have learned so far, with how sure we are and where the evidence is. The
 How sure we are is given in three steps:
 
 - **Shown:** met a mark that was fixed before the test, on data that had not been used.
-- **Seen:** clear in the numbers, but the mark was missed, there was no mark, or it was noticed afterwards.
+- **Seen:** clear in the numbers, but the mark was missed, there was no mark, it was noticed afterwards, or the data had been used before.
 - **Not shown:** we looked for it and did not find it, or the test cannot tell.
 
 ## What works
@@ -47,11 +47,12 @@ Core 1 writes many possible rules, and a program throws away those that do not f
 - *On the sayings invented by helpers, the fairer half, a lower cost was not shown in 031 (0.81, 0.63 to 1.06) or in 032 (0.82, 0.67 to 1.01).*
 - *On ordinary messages the memory gave 1.8 points fewer right answers than our older readers in 030, 1.7 fewer in 031 and 0.5 fewer in 032. The large model was not run on them, so the cost of a whole memory is not known.*
 - *The calculation added in 031 was not shown to be better than the memory of 030 (0.83, 0.70 to 1.00).*
+- *Two attempts to go further ended without a result. In [033](experiments/033.md) Core 1 and the large model checked each other, and less than half of the calculated gain was real. In [034](experiments/034.md) nobody was told which messages use a private saying. On workplaces that were already used, Core 1 cost 543 and the large model 642, nearly all of the difference on ordinary messages and none on sayings. The final test has not been run.*
 - *In 032 the share is 0.84 (0.70 to 1.01), so not shown, if every reply of the large model that ran out of room counts as right.*
 
-### 5. What was learned from chats can be taken back, if everything made from them is written again. Shown.
+### 5. What was learned from chats can be taken back, if everything made from them is written again. Seen.
 
-In 038 a 35B model, used as it is, read 90 invented lives of 124 to 540 chats and wrote short cards about each person. Then some chats were taken back. Erasing the chats alone was not enough: the cards still gave the old answer. When every card that had been written from these chats was written again from the rest, the answers came out like those of copies that had never seen the chats. All limits were set before the run. It cost a fifth of sorting the notes and writing all cards again, and answers to other questions did not get worse. Evidence: [038](experiments/038.md).
+In 038 a 35B model, used as it is, read 90 invented lives of 124 to 540 chats and wrote short cards about each person. Then some chats were taken back. Erasing the chats alone was not enough: the cards still gave the old answer. When every card that had been written from these chats was written again from the rest, the answers came out like those of copies that had never seen the chats. All limits were set before the run and met. We still say "seen" and not "shown", because the people were not new: in 037 other models, and for 42 of the 90 lives the same one, had already answered questions about them. Nobody had built this memory from their chats or taken anything back before. It cost a fifth of sorting the notes and writing all cards again, and answers to other questions did not get worse. Evidence: [038](experiments/038.md).
 
 *Limits: up to about 1 part in 9 of what was learned could still be there, and the test cannot see less. Questions with four choices only, and nobody tried to draw the erased things out with tricks. A program chose the chats to erase. Other answers were checked only where the model could also search the chats. Nothing in this memory was trained by us.*
 
@@ -89,13 +90,13 @@ On a public test about the past, a 35B model was level with the store and withou
 
 On two public tests with 400 people, nothing learned from a person met its mark: not counts, not fitted scores, not a written profile and not weights. The gain was 0.0 points on film tags (-0.6 to 0.5, needed 3) and 0.009 stars on ratings (0.005 to 0.014, needed 0.02). The learning itself worked. Without the record in view, the weights brought back most of what the record gives. So the two hold much the same, and the record is easier to correct. Evidence: [036](experiments/036.md).
 
-*Limits: this is about taste, with records that nearly all have 400 items or fewer, and with a reader that was schooled on other people. On ratings the reader saw only the part of the record that fitted. A look afterwards suggests that fitted scores do help where much of the record does not fit. That is a lead and not a result.*
+*Limits: this is about taste, with records that nearly all have 400 items or fewer, and with a reader that was schooled on other people. The ratings were new data. The film tags had been used before, for tests with plain counting programs. On ratings the reader saw only the part of the record that fitted. A look afterwards suggests that fitted scores do help where much of the record does not fit. That is a lead and not a result.*
 
 ### 13. Practice in looking things up works on the practised kind of record, and did not carry over to another kind. The first half is seen, the second half is shown, against us.
 
 A 4B model that practised on Wikipedia and code histories went from 66.5% to 84% and 87% on new histories of that kind. Its 35B teacher gets 90%. On chats over years it stayed at the level of guessing, like the untrained model. The 35B got 73% there without any training. Looking afterwards, we saw that the 4B does not follow a reference from one chat to the next, and that our lessons had hardly shown it. Evidence: [037](experiments/037.md).
 
-*Limits: the chat test was too hard for every 4B model, so it cannot show a small gain. It does not show that a 4B cannot learn this from better lessons.*
+*Limits: the chat test was too hard for every 4B model, so it cannot show a small gain. It does not show that a 4B cannot learn this from better lessons. A plain program that we wrote by hand for this test gets 87% to 89% of it.*
 
 ### 14. What a 35B model learns from a life adds little to a 35B model that searches that life. The gain is seen, and it is smaller than we asked for.
 
@@ -116,10 +117,14 @@ We list these because a reader may meet the old figures in the plans, inside the
 | [029](experiments/029.md) | A quarter of the changes are of new kinds | 8.7%. At a true quarter, the mark for questions would have been missed |
 | [030](experiments/030.md) | Practice never contained the two rule parts held back for the test | Practice by helpers did contain them, in about 4 to 6% of the rule examples |
 | [030](experiments/030.md) | No sign that the same memory helps the large model | No longer supported. A program fault threw away sayings that the large model had read correctly, because its reply used bold type |
+| [035](experiments/035.md) | Training brought about 7 points | The two scores in the table, 53.0 and 59.4, are 6.4 apart. The range (0.9 to 13.4) was calculated in another way that we did not write down |
+| [038](experiments/038.md) | The page called the long life new | Others had measured forgetting in lives as long or longer |
+| [038](experiments/038.md), side check | Asked 484 questions of MEME one chat too early | Asked again. No mark hangs on them |
+| This page, finding 5 | "Shown", for a few hours on 1 and 2 January 2027 | "Seen", because the people had been used before |
 
 ## What we have not tested
 
-- **Real tickets or real rule changes of a company.** We do not have any. The only check on real histories went badly. It was made while 029 was being developed, on 168 real changes from the public list of who looks after which part of the open source project [Zephyr](https://github.com/zephyrproject-rtos/zephyr). Two development versions of the small reader got 6.0% and 53.6% right. A simple keyword script got about 82%. We found no run of the final readers on it. See [029](experiments/029.md#what-this-shows-and-what-it-does-not).
+- **Real tickets or real rule changes of a company.** We do not have any. The only check of our small readers on a real list of duties went badly. It was made while 029 was being developed, on 168 real changes from the public list of who looks after which part of the open source project [Zephyr](https://github.com/zephyrproject-rtos/zephyr). Two development versions of the small reader got 6.0% and 53.6% right. A simple keyword script got about 82%. We found no run of the final readers on it. See [029](experiments/029.md#what-this-shows-and-what-it-does-not).
 - **A person who explains a saying in words.** By a rough estimate from single messages, the 35B model alone would then cost about 5.3 per saying. Core 1 cost 5.55 in 030, without explanations.
 - A person who makes mistakes or forgets. Invented people who change their mind were in 038.
 - Lives that no longer fit into a prompt.

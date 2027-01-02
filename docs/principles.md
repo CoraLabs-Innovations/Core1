@@ -102,7 +102,15 @@ Version control keeps every version that was saved, so an earlier one can always
 
 **In Core 1:** we built a store that keeps every past version. In [035](experiments/035.md) a 35B model scored about 87% with it and 86% when it read the whole history, which is a tie. In [038](experiments/038.md) every chat is kept with its date, and a list says which chats each learned card was written from. That made it possible to take chats back together with what was learned from them.
 
-### 11. Moving data costs more than calculating
+### 11. What was calculated can be calculated again
+
+If everything learned is a calculation over a record, and the record says which entries each result came from, then an entry can be taken out and its results made again without it. Databases do this with lists that are derived from other lists. In machine learning the idea is called [exact unlearning](https://arxiv.org/abs/1912.03817): train in parts, and train only the parts again that saw the withdrawn data.
+
+**For memory:** what was learned into the weights of one model in one go cannot be taken out like this. What was written down with its sources can.
+
+**In Core 1:** in [038](experiments/038.md) a card is thrown away when one of its chats is taken back, and it is written again from the rest. The model then answered like copies that had never seen these chats, within what the test can see.
+
+### 12. Moving data costs more than calculating
 
 [Over 20 years](https://arxiv.org/abs/2403.14123) the peak computing speed of server hardware grew about 60,000 times, while memory bandwidth grew about 100 times.
 

@@ -47,7 +47,7 @@ Suppose the ladder went to Oskar twice. Two rules explain that: "it goes to Oska
 
 ## What Core 1 is
 
-"Core 1" is the name of our trained parts, not of a model made from nothing. In 022 to 025 it is Qwen3.5-2B or Qwen3.5-4B with one small adapter. In 026 to 028 it is Qwen3.5-4B with one small adapter. From 029 on it is several small adapters on Qwen3.5-4B that work together (two in 029, six in 030 and 031, eight in 032). The programs in the table belong to 030 to 032. An **adapter** is a small set of extra weights that is trained while the original model stays frozen. The trained adapters are not published yet.
+"Core 1" is the name of our trained parts, not of a model made from nothing. In 022 to 025 it is Qwen3.5-2B or Qwen3.5-4B with one small adapter. In 026 to 028 it is Qwen3.5-4B with one small adapter. From 029 to 034 it is several small adapters on Qwen3.5-4B that work together (two in 029, six in 030 and 031, eight in 032). From 035 on the page of each experiment says what the name means there, and in 038 nothing was trained by us. The programs in the table belong to 030 to 032. An **adapter** is a small set of extra weights that is trained while the original model stays frozen. The trained adapters are not published yet.
 
 In 029 the best team was Core 1 **together with** a 35B model. When we quote that result, we name both.
 

@@ -28,7 +28,7 @@ More in [how the memory works](docs/how-the-memory-works.md) and in [the princip
 
 ## Results so far
 
-"Core 1" means our small trained parts on an open 2B or 4B model (Qwen3.5) and the programs around them. "4B" means 4 billion weights, the adjustable numbers inside a model. A 35B model is about nine times larger. Where a larger model was part of the team, the table says so.
+"Core 1" means our small trained parts on an open 2B or 4B model (Qwen3.5) and the programs around them. "4B" means 4 billion weights, the adjustable numbers inside a model. A 35B model is about nine times larger. Where a larger model was part of the team, or was used in place of ours, the table says so.
 
 | Question | What happened | Verdict |
 |---|---|---|

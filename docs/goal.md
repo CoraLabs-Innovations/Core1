@@ -40,12 +40,13 @@ This is the bar we propose to hold ourselves to. It is deliberately higher than 
 | [036](experiments/036.md): does anything learned from one person help a reader that sees that person's record | Finished, missed. Reading the record is enough on both public tests |
 | [037](experiments/037.md): does the skill of looking things up carry over to a new kind of record | Finished, missed. It helps on the practised kind only |
 | [038](experiments/038.md): one memory over one long life that learns, uses what it learned, and takes things back | Finished, 3 of 4 marks met. Taking back works. What was learned adds only 1.7 points over searching the record, and 3 were needed |
+| The next step | Not decided yet. Two tests, 036 and 038, now say that a good reader with the whole record in reach hardly needs learned memory. We are looking for the cases where learning does beat looking things up, and for people or histories that nobody has used yet. Before any test runs, its marks will be published here |
 
 **The question behind all of this:** can a small model with the right memory around it come close to a model many times its size? The answer is not known yet.
 
 ## What we leave out
 
-- We do not train a model from nothing. Core 1 is a small open model (Qwen3.5, 2B or 4B) with small trained parts on top.
+- We do not train a model from nothing. Core 1 is a small open model (Qwen3.5, 2B or 4B) with small trained parts on top. In 038 we tested a memory around a 35B model that we did not train, because the small one could not do that test.
 - We do not claim general intelligence, better reasoning than large models, or safety for important decisions.
 - We do not learn from anybody's live conversations, and no company gave us its customers' data. In 022 to 025 we did train on public complaints that bank customers had sent to a US government office, see [Models and data](models-and-data.md).
 
